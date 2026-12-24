@@ -16,6 +16,7 @@ func userTokenIndexKey(uid int) string {
 }
 
 // AddTokenIndex 将 token ID 添加到用户的 token 索引中
+// 若索引中最旧的 token 在 cache 中已不存在, 则先将其从索引中移除
 func AddTokenIndex(ctx context.Context, c cache.Cache, uid int, tokenID string, ttl time.Duration) error {
 	if c == nil {
 		return nil
@@ -25,6 +26,10 @@ func AddTokenIndex(ctx context.Context, c cache.Cache, uid int, tokenID string, 
 	var tokens []string
 	if err := c.Get(ctx, key, &tokens); err != nil {
 		tokens = []string{}
+	}
+
+	if len(tokens) > 0 && !c.Has(ctx, tokens[0]) {
+		tokens = tokens[1:]
 	}
 
 	tokens = append(tokens, tokenID)
