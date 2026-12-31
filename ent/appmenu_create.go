@@ -37,14 +37,6 @@ func (_c *AppMenuCreate) SetCreatedAt(v time.Time) *AppMenuCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *AppMenuCreate) SetNillableCreatedAt(v *time.Time) *AppMenuCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *AppMenuCreate) SetUpdatedBy(v int) *AppMenuCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -270,13 +262,6 @@ func (_c *AppMenuCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *AppMenuCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if appmenu.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized appmenu.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := appmenu.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.Status(); !ok {
 		v := appmenu.DefaultStatus
 		_c.mutation.SetStatus(v)

@@ -293,10 +293,6 @@ func (_u *AppRoleUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 				IDSpec: sqlgraph.NewFieldSpec(apppolicy.FieldID, field.TypeInt),
 			},
 		}
-		createE := &AppRolePolicyCreate{config: _u.config, mutation: newAppRolePolicyMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
 	if nodes := _u.mutation.RemovedPoliciesIDs(); len(nodes) > 0 && !_u.mutation.PoliciesCleared() {
@@ -313,10 +309,6 @@ func (_u *AppRoleUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &AppRolePolicyCreate{config: _u.config, mutation: newAppRolePolicyMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
 	if nodes := _u.mutation.PoliciesIDs(); len(nodes) > 0 {
@@ -333,10 +325,6 @@ func (_u *AppRoleUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &AppRolePolicyCreate{config: _u.config, mutation: newAppRolePolicyMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _u.mutation.AppRolePolicyCleared() {
@@ -697,10 +685,6 @@ func (_u *AppRoleUpdateOne) sqlSave(ctx context.Context) (_node *AppRole, err er
 				IDSpec: sqlgraph.NewFieldSpec(apppolicy.FieldID, field.TypeInt),
 			},
 		}
-		createE := &AppRolePolicyCreate{config: _u.config, mutation: newAppRolePolicyMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
 	if nodes := _u.mutation.RemovedPoliciesIDs(); len(nodes) > 0 && !_u.mutation.PoliciesCleared() {
@@ -717,10 +701,6 @@ func (_u *AppRoleUpdateOne) sqlSave(ctx context.Context) (_node *AppRole, err er
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &AppRolePolicyCreate{config: _u.config, mutation: newAppRolePolicyMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
 	if nodes := _u.mutation.PoliciesIDs(); len(nodes) > 0 {
@@ -737,10 +717,6 @@ func (_u *AppRoleUpdateOne) sqlSave(ctx context.Context) (_node *AppRole, err er
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &AppRolePolicyCreate{config: _u.config, mutation: newAppRolePolicyMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _u.mutation.AppRolePolicyCleared() {

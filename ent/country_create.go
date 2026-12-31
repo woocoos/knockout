@@ -36,14 +36,6 @@ func (_c *CountryCreate) SetCreatedAt(v time.Time) *CountryCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *CountryCreate) SetNillableCreatedAt(v *time.Time) *CountryCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *CountryCreate) SetUpdatedBy(v int) *CountryCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -192,13 +184,6 @@ func (_c *CountryCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *CountryCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if country.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized country.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := country.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.Status(); !ok {
 		v := country.DefaultStatus
 		_c.mutation.SetStatus(v)

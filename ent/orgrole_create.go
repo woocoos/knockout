@@ -37,14 +37,6 @@ func (_c *OrgRoleCreate) SetCreatedAt(v time.Time) *OrgRoleCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *OrgRoleCreate) SetNillableCreatedAt(v *time.Time) *OrgRoleCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *OrgRoleCreate) SetUpdatedBy(v int) *OrgRoleCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -213,13 +205,6 @@ func (_c *OrgRoleCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *OrgRoleCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if orgrole.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized orgrole.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := orgrole.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.ID(); !ok {
 		if orgrole.DefaultID == nil {
 			return fmt.Errorf("ent: uninitialized orgrole.DefaultID (forgotten import ent/runtime?)")
@@ -345,10 +330,6 @@ func (_c *OrgRoleCreate) createSpec() (*OrgRole, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &OrgRoleUserCreate{config: _c.config, mutation: newOrgRoleUserMutation(_c.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.OrgRoleUserIDs(); len(nodes) > 0 {

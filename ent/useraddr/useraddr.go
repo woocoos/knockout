@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"strconv"
-	"time"
 
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
@@ -107,8 +106,6 @@ func ValidColumn(column string) bool {
 //	import _ "github.com/woocoos/knockout/ent/runtime"
 var (
 	Hooks [2]ent.Hook
-	// DefaultCreatedAt holds the default value on creation for the "created_at" field.
-	DefaultCreatedAt func() time.Time
 	// EmailValidator is a validator for the "email" field. It is called by the builders before save.
 	EmailValidator func(string) error
 	// FaxValidator is a validator for the "fax" field. It is called by the builders before save.

@@ -36,14 +36,6 @@ func (_c *RegionCreate) SetCreatedAt(v time.Time) *RegionCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *RegionCreate) SetNillableCreatedAt(v *time.Time) *RegionCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *RegionCreate) SetUpdatedBy(v int) *RegionCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -252,13 +244,6 @@ func (_c *RegionCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *RegionCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if region.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized region.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := region.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.ParentID(); !ok {
 		v := region.DefaultParentID
 		_c.mutation.SetParentID(v)

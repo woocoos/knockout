@@ -396,10 +396,6 @@ func (_u *OrgUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 				IDSpec: sqlgraph.NewFieldSpec(orgrole.FieldID, field.TypeInt),
 			},
 		}
-		createE := &OrgRoleUserCreate{config: _u.config, mutation: newOrgRoleUserMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
 	if nodes := _u.mutation.RemovedOrgRolesIDs(); len(nodes) > 0 && !_u.mutation.OrgRolesCleared() {
@@ -416,10 +412,6 @@ func (_u *OrgUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &OrgRoleUserCreate{config: _u.config, mutation: newOrgRoleUserMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
 	if nodes := _u.mutation.OrgRolesIDs(); len(nodes) > 0 {
@@ -436,10 +428,6 @@ func (_u *OrgUserUpdate) sqlSave(ctx context.Context) (_node int, err error) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &OrgRoleUserCreate{config: _u.config, mutation: newOrgRoleUserMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _u.mutation.OrgRoleUserCleared() {
@@ -901,10 +889,6 @@ func (_u *OrgUserUpdateOne) sqlSave(ctx context.Context) (_node *OrgUser, err er
 				IDSpec: sqlgraph.NewFieldSpec(orgrole.FieldID, field.TypeInt),
 			},
 		}
-		createE := &OrgRoleUserCreate{config: _u.config, mutation: newOrgRoleUserMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
 	if nodes := _u.mutation.RemovedOrgRolesIDs(); len(nodes) > 0 && !_u.mutation.OrgRolesCleared() {
@@ -921,10 +905,6 @@ func (_u *OrgUserUpdateOne) sqlSave(ctx context.Context) (_node *OrgUser, err er
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &OrgRoleUserCreate{config: _u.config, mutation: newOrgRoleUserMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Clear = append(_spec.Edges.Clear, edge)
 	}
 	if nodes := _u.mutation.OrgRolesIDs(); len(nodes) > 0 {
@@ -941,10 +921,6 @@ func (_u *OrgUserUpdateOne) sqlSave(ctx context.Context) (_node *OrgUser, err er
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &OrgRoleUserCreate{config: _u.config, mutation: newOrgRoleUserMutation(_u.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges.Add = append(_spec.Edges.Add, edge)
 	}
 	if _u.mutation.OrgRoleUserCleared() {

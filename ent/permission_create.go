@@ -39,14 +39,6 @@ func (_c *PermissionCreate) SetCreatedAt(v time.Time) *PermissionCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *PermissionCreate) SetNillableCreatedAt(v *time.Time) *PermissionCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *PermissionCreate) SetUpdatedBy(v int) *PermissionCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -234,13 +226,6 @@ func (_c *PermissionCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *PermissionCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if permission.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized permission.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := permission.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.ID(); !ok {
 		if permission.DefaultID == nil {
 			return fmt.Errorf("ent: uninitialized permission.DefaultID (forgotten import ent/runtime?)")
