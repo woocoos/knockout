@@ -36,14 +36,6 @@ func (_c *UserAddrCreate) SetCreatedAt(v time.Time) *UserAddrCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *UserAddrCreate) SetNillableCreatedAt(v *time.Time) *UserAddrCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *UserAddrCreate) SetUpdatedBy(v int) *UserAddrCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -271,13 +263,6 @@ func (_c *UserAddrCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *UserAddrCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if useraddr.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized useraddr.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := useraddr.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.IsDefault(); !ok {
 		v := useraddr.DefaultIsDefault
 		_c.mutation.SetIsDefault(v)

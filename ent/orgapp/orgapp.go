@@ -3,8 +3,6 @@
 package orgapp
 
 import (
-	"time"
-
 	"entgo.io/ent"
 	"entgo.io/ent/dialect/sql"
 	"entgo.io/ent/dialect/sql/sqlgraph"
@@ -77,8 +75,6 @@ func ValidColumn(column string) bool {
 //	import _ "github.com/woocoos/knockout/ent/runtime"
 var (
 	Hooks [2]ent.Hook
-	// DefaultCreatedAt holds the default value on creation for the "created_at" field.
-	DefaultCreatedAt func() time.Time
 )
 
 // OrderOption defines the ordering options for the OrgApp queries.

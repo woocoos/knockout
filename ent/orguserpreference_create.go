@@ -37,14 +37,6 @@ func (_c *OrgUserPreferenceCreate) SetCreatedAt(v time.Time) *OrgUserPreferenceC
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *OrgUserPreferenceCreate) SetNillableCreatedAt(v *time.Time) *OrgUserPreferenceCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *OrgUserPreferenceCreate) SetUpdatedBy(v int) *OrgUserPreferenceCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -126,9 +118,6 @@ func (_c *OrgUserPreferenceCreate) Mutation() *OrgUserPreferenceMutation {
 
 // Save creates the OrgUserPreference in the database.
 func (_c *OrgUserPreferenceCreate) Save(ctx context.Context) (*OrgUserPreference, error) {
-	if err := _c.defaults(); err != nil {
-		return nil, err
-	}
 	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
@@ -152,18 +141,6 @@ func (_c *OrgUserPreferenceCreate) ExecX(ctx context.Context) {
 	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
-}
-
-// defaults sets the default values of the builder before save.
-func (_c *OrgUserPreferenceCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if orguserpreference.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized orguserpreference.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := orguserpreference.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
-	return nil
 }
 
 // check runs all checks and user-defined validators on the builder.
@@ -676,7 +653,6 @@ func (_c *OrgUserPreferenceCreateBulk) Save(ctx context.Context) ([]*OrgUserPref
 	for i := range _c.builders {
 		func(i int, root context.Context) {
 			builder := _c.builders[i]
-			builder.defaults()
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*OrgUserPreferenceMutation)
 				if !ok {

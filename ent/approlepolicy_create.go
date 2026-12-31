@@ -36,14 +36,6 @@ func (_c *AppRolePolicyCreate) SetCreatedAt(v time.Time) *AppRolePolicyCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *AppRolePolicyCreate) SetNillableCreatedAt(v *time.Time) *AppRolePolicyCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *AppRolePolicyCreate) SetUpdatedBy(v int) *AppRolePolicyCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -125,9 +117,6 @@ func (_c *AppRolePolicyCreate) Mutation() *AppRolePolicyMutation {
 
 // Save creates the AppRolePolicy in the database.
 func (_c *AppRolePolicyCreate) Save(ctx context.Context) (*AppRolePolicy, error) {
-	if err := _c.defaults(); err != nil {
-		return nil, err
-	}
 	return withHooks(ctx, _c.sqlSave, _c.mutation, _c.hooks)
 }
 
@@ -151,18 +140,6 @@ func (_c *AppRolePolicyCreate) ExecX(ctx context.Context) {
 	if err := _c.Exec(ctx); err != nil {
 		panic(err)
 	}
-}
-
-// defaults sets the default values of the builder before save.
-func (_c *AppRolePolicyCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if approlepolicy.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized approlepolicy.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := approlepolicy.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
-	return nil
 }
 
 // check runs all checks and user-defined validators on the builder.
@@ -615,7 +592,6 @@ func (_c *AppRolePolicyCreateBulk) Save(ctx context.Context) ([]*AppRolePolicy, 
 	for i := range _c.builders {
 		func(i int, root context.Context) {
 			builder := _c.builders[i]
-			builder.defaults()
 			var mut Mutator = MutateFunc(func(ctx context.Context, m Mutation) (Value, error) {
 				mutation, ok := m.(*AppRolePolicyMutation)
 				if !ok {

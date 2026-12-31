@@ -44,14 +44,6 @@ func (_c *AppCreate) SetCreatedAt(v time.Time) *AppCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *AppCreate) SetNillableCreatedAt(v *time.Time) *AppCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *AppCreate) SetUpdatedBy(v int) *AppCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -438,13 +430,6 @@ func (_c *AppCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *AppCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if app.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized app.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := app.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.Status(); !ok {
 		v := app.DefaultStatus
 		_c.mutation.SetStatus(v)
@@ -735,10 +720,6 @@ func (_c *AppCreate) createSpec() (*App, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &OrgAppCreate{config: _c.config, mutation: newOrgAppMutation(_c.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.DictsIDs(); len(nodes) > 0 {

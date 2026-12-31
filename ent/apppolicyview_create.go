@@ -36,14 +36,6 @@ func (_c *AppPolicyViewCreate) SetCreatedAt(v time.Time) *AppPolicyViewCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *AppPolicyViewCreate) SetNillableCreatedAt(v *time.Time) *AppPolicyViewCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *AppPolicyViewCreate) SetUpdatedBy(v int) *AppPolicyViewCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -263,13 +255,6 @@ func (_c *AppPolicyViewCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *AppPolicyViewCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if apppolicyview.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized apppolicyview.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := apppolicyview.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.ParentID(); !ok {
 		v := apppolicyview.DefaultParentID
 		_c.mutation.SetParentID(v)

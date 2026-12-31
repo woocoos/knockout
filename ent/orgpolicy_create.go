@@ -39,14 +39,6 @@ func (_c *OrgPolicyCreate) SetCreatedAt(v time.Time) *OrgPolicyCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *OrgPolicyCreate) SetNillableCreatedAt(v *time.Time) *OrgPolicyCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *OrgPolicyCreate) SetUpdatedBy(v int) *OrgPolicyCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -224,13 +216,6 @@ func (_c *OrgPolicyCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *OrgPolicyCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if orgpolicy.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized orgpolicy.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := orgpolicy.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.ID(); !ok {
 		if orgpolicy.DefaultID == nil {
 			return fmt.Errorf("ent: uninitialized orgpolicy.DefaultID (forgotten import ent/runtime?)")

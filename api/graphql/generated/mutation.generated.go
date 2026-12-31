@@ -5,7 +5,7 @@ package generated
 import (
 	"context"
 	"errors"
-	"fmt"
+	"math"
 	"strconv"
 	"sync/atomic"
 
@@ -138,4995 +138,2211 @@ type MutationResolver interface {
 func (ec *executionContext) field_Mutation_allotOrganizationUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_allotOrganizationUser_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateOrgUserInput, error) {
+			return ec.unmarshalNCreateOrgUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgUserInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_allotOrganizationUser_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateOrgUserInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateOrgUserInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateOrgUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgUserInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateOrgUserInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_assignAppRolePolicyView_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_assignAppRolePolicyView_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_assignAppRolePolicyView_argsRoleID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg1
-	arg2, err := ec.field_Mutation_assignAppRolePolicyView_argsAddAppPolicyIDs(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "addAppPolicyIDs",
+		func(ctx context.Context, v any) ([]int, error) {
+			return ec.unmarshalOID2ᚕintᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["addAppPolicyIDs"] = arg2
-	arg3, err := ec.field_Mutation_assignAppRolePolicyView_argsRmAppPolicyIDs(ctx, rawArgs)
+	arg3, err := graphql.ProcessArgField(ctx, rawArgs, "rmAppPolicyIDs",
+		func(ctx context.Context, v any) ([]int, error) {
+			return ec.unmarshalOID2ᚕintᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["rmAppPolicyIDs"] = arg3
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_assignAppRolePolicyView_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignAppRolePolicyView_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignAppRolePolicyView_argsAddAppPolicyIDs(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]int, error) {
-	if _, ok := rawArgs["addAppPolicyIDs"]; !ok {
-		var zeroVal []int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("addAppPolicyIDs"))
-	if tmp, ok := rawArgs["addAppPolicyIDs"]; ok {
-		return ec.unmarshalOID2ᚕintᚄ(ctx, tmp)
-	}
-
-	var zeroVal []int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignAppRolePolicyView_argsRmAppPolicyIDs(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]int, error) {
-	if _, ok := rawArgs["rmAppPolicyIDs"]; !ok {
-		var zeroVal []int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("rmAppPolicyIDs"))
-	if tmp, ok := rawArgs["rmAppPolicyIDs"]; ok {
-		return ec.unmarshalOID2ᚕintᚄ(ctx, tmp)
-	}
-
-	var zeroVal []int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_assignAppRolePolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_assignAppRolePolicy_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_assignAppRolePolicy_argsRoleID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg1
-	arg2, err := ec.field_Mutation_assignAppRolePolicy_argsPolicyIDs(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "policyIDs",
+		func(ctx context.Context, v any) ([]int, error) {
+			return ec.unmarshalOID2ᚕintᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["policyIDs"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_assignAppRolePolicy_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignAppRolePolicy_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignAppRolePolicy_argsPolicyIDs(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]int, error) {
-	if _, ok := rawArgs["policyIDs"]; !ok {
-		var zeroVal []int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("policyIDs"))
-	if tmp, ok := rawArgs["policyIDs"]; ok {
-		return ec.unmarshalOID2ᚕintᚄ(ctx, tmp)
-	}
-
-	var zeroVal []int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_assignOrgRolePolicyView_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_assignOrgRolePolicyView_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_assignOrgRolePolicyView_argsRoleID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg1
-	arg2, err := ec.field_Mutation_assignOrgRolePolicyView_argsAddOrgPolicyIDs(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "addOrgPolicyIDs",
+		func(ctx context.Context, v any) ([]int, error) {
+			return ec.unmarshalOID2ᚕintᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["addOrgPolicyIDs"] = arg2
-	arg3, err := ec.field_Mutation_assignOrgRolePolicyView_argsRmOrgPolicyIDs(ctx, rawArgs)
+	arg3, err := graphql.ProcessArgField(ctx, rawArgs, "rmOrgPolicyIDs",
+		func(ctx context.Context, v any) ([]int, error) {
+			return ec.unmarshalOID2ᚕintᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["rmOrgPolicyIDs"] = arg3
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_assignOrgRolePolicyView_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrgRolePolicyView_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrgRolePolicyView_argsAddOrgPolicyIDs(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]int, error) {
-	if _, ok := rawArgs["addOrgPolicyIDs"]; !ok {
-		var zeroVal []int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("addOrgPolicyIDs"))
-	if tmp, ok := rawArgs["addOrgPolicyIDs"]; ok {
-		return ec.unmarshalOID2ᚕintᚄ(ctx, tmp)
-	}
-
-	var zeroVal []int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrgRolePolicyView_argsRmOrgPolicyIDs(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]int, error) {
-	if _, ok := rawArgs["rmOrgPolicyIDs"]; !ok {
-		var zeroVal []int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("rmOrgPolicyIDs"))
-	if tmp, ok := rawArgs["rmOrgPolicyIDs"]; ok {
-		return ec.unmarshalOID2ᚕintᚄ(ctx, tmp)
-	}
-
-	var zeroVal []int
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_assignOrgUserPolicyView_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_assignOrgUserPolicyView_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_assignOrgUserPolicyView_argsUserID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg1
-	arg2, err := ec.field_Mutation_assignOrgUserPolicyView_argsAddOrgPolicyIDs(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "addOrgPolicyIDs",
+		func(ctx context.Context, v any) ([]int, error) {
+			return ec.unmarshalOID2ᚕintᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["addOrgPolicyIDs"] = arg2
-	arg3, err := ec.field_Mutation_assignOrgUserPolicyView_argsRmOrgPolicyIDs(ctx, rawArgs)
+	arg3, err := graphql.ProcessArgField(ctx, rawArgs, "rmOrgPolicyIDs",
+		func(ctx context.Context, v any) ([]int, error) {
+			return ec.unmarshalOID2ᚕintᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["rmOrgPolicyIDs"] = arg3
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_assignOrgUserPolicyView_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrgUserPolicyView_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrgUserPolicyView_argsAddOrgPolicyIDs(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]int, error) {
-	if _, ok := rawArgs["addOrgPolicyIDs"]; !ok {
-		var zeroVal []int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("addOrgPolicyIDs"))
-	if tmp, ok := rawArgs["addOrgPolicyIDs"]; ok {
-		return ec.unmarshalOID2ᚕintᚄ(ctx, tmp)
-	}
-
-	var zeroVal []int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrgUserPolicyView_argsRmOrgPolicyIDs(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]int, error) {
-	if _, ok := rawArgs["rmOrgPolicyIDs"]; !ok {
-		var zeroVal []int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("rmOrgPolicyIDs"))
-	if tmp, ok := rawArgs["rmOrgPolicyIDs"]; ok {
-		return ec.unmarshalOID2ᚕintᚄ(ctx, tmp)
-	}
-
-	var zeroVal []int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_assignOrganizationAppPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_assignOrganizationAppPolicy_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_assignOrganizationAppPolicy_argsAppPolicyID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "appPolicyID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appPolicyID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_assignOrganizationAppPolicy_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrganizationAppPolicy_argsAppPolicyID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appPolicyID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appPolicyID"))
-	if tmp, ok := rawArgs["appPolicyID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_assignOrganizationAppRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_assignOrganizationAppRole_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_assignOrganizationAppRole_argsAppRoleID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "appRoleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appRoleID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_assignOrganizationAppRole_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrganizationAppRole_argsAppRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appRoleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appRoleID"))
-	if tmp, ok := rawArgs["appRoleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_assignOrganizationApp_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_assignOrganizationApp_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_assignOrganizationApp_argsAppID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_assignOrganizationApp_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_assignOrganizationApp_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_assignRoleUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_assignRoleUser_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.AssignRoleUserInput, error) {
+			return ec.unmarshalNAssignRoleUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐAssignRoleUserInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_assignRoleUser_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.AssignRoleUserInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal model.AssignRoleUserInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNAssignRoleUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐAssignRoleUserInput(ctx, tmp)
-	}
-
-	var zeroVal model.AssignRoleUserInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_autoGrantApp_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_autoGrantApp_argsAppCode(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appCode",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNString2string(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appCode"] = arg0
-	arg1, err := ec.field_Mutation_autoGrantApp_argsOrgID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg1
-	arg2, err := ec.field_Mutation_autoGrantApp_argsUserID(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_autoGrantApp_argsAppCode(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (string, error) {
-	if _, ok := rawArgs["appCode"]; !ok {
-		var zeroVal string
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appCode"))
-	if tmp, ok := rawArgs["appCode"]; ok {
-		return ec.unmarshalNString2string(ctx, tmp)
-	}
-
-	var zeroVal string
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_autoGrantApp_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_autoGrantApp_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_bindUserIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_bindUserIdentity_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateUserIdentityInput, error) {
+			return ec.unmarshalNCreateUserIdentityInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserIdentityInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_bindUserIdentity_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateUserIdentityInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateUserIdentityInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateUserIdentityInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserIdentityInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateUserIdentityInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_changeOrgUserType_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_changeOrgUserType_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
-	arg1, err := ec.field_Mutation_changeOrgUserType_argsOrgID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg1
-	arg2, err := ec.field_Mutation_changeOrgUserType_argsUserType(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "userType",
+		func(ctx context.Context, v any) (orguser.UserType, error) {
+			return ec.unmarshalNOrgUserUserType2githubᚗcomᚋwoocoosᚋknockoutᚋentᚋorguserᚐUserType(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userType"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_changeOrgUserType_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_changeOrgUserType_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_changeOrgUserType_argsUserType(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (orguser.UserType, error) {
-	if _, ok := rawArgs["userType"]; !ok {
-		var zeroVal orguser.UserType
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userType"))
-	if tmp, ok := rawArgs["userType"]; ok {
-		return ec.unmarshalNOrgUserUserType2githubᚗcomᚋwoocoosᚋknockoutᚋentᚋorguserᚐUserType(ctx, tmp)
-	}
-
-	var zeroVal orguser.UserType
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_changePassword_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_changePassword_argsOldPwd(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "oldPwd",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNString2string(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["oldPwd"] = arg0
-	arg1, err := ec.field_Mutation_changePassword_argsNewPwd(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "newPwd",
+		func(ctx context.Context, v any) (string, error) {
+			return ec.unmarshalNString2string(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["newPwd"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_changePassword_argsOldPwd(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (string, error) {
-	if _, ok := rawArgs["oldPwd"]; !ok {
-		var zeroVal string
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("oldPwd"))
-	if tmp, ok := rawArgs["oldPwd"]; ok {
-		return ec.unmarshalNString2string(ctx, tmp)
-	}
-
-	var zeroVal string
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_changePassword_argsNewPwd(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (string, error) {
-	if _, ok := rawArgs["newPwd"]; !ok {
-		var zeroVal string
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("newPwd"))
-	if tmp, ok := rawArgs["newPwd"]; ok {
-		return ec.unmarshalNString2string(ctx, tmp)
-	}
-
-	var zeroVal string
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_createAppActions_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createAppActions_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_createAppActions_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) ([]*ent.CreateAppActionInput, error) {
+			return ec.unmarshalOCreateAppActionInput2ᚕᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppActionInputᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createAppActions_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createAppActions_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]*ent.CreateAppActionInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal []*ent.CreateAppActionInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalOCreateAppActionInput2ᚕᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppActionInputᚄ(ctx, tmp)
-	}
-
-	var zeroVal []*ent.CreateAppActionInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createAppDictItem_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createAppDictItem_argsDictID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "dictID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["dictID"] = arg0
-	arg1, err := ec.field_Mutation_createAppDictItem_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateAppDictItemInput, error) {
+			return ec.unmarshalNCreateAppDictItemInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppDictItemInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createAppDictItem_argsDictID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["dictID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("dictID"))
-	if tmp, ok := rawArgs["dictID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createAppDictItem_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateAppDictItemInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateAppDictItemInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateAppDictItemInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppDictItemInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateAppDictItemInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createAppDict_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createAppDict_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_createAppDict_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateAppDictInput, error) {
+			return ec.unmarshalNCreateAppDictInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppDictInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createAppDict_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createAppDict_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateAppDictInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateAppDictInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateAppDictInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppDictInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateAppDictInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createAppMenus_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createAppMenus_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_createAppMenus_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) ([]*ent.CreateAppMenuInput, error) {
+			return ec.unmarshalOCreateAppMenuInput2ᚕᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppMenuInputᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_createAppMenus_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createAppMenus_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]*ent.CreateAppMenuInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal []*ent.CreateAppMenuInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalOCreateAppMenuInput2ᚕᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppMenuInputᚄ(ctx, tmp)
-	}
-
-	var zeroVal []*ent.CreateAppMenuInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_createAppPolicyView_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createAppPolicyView_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateAppPolicyViewInput, error) {
+			return ec.unmarshalNCreateAppPolicyViewInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppPolicyViewInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_createAppPolicyView_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateAppPolicyViewInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateAppPolicyViewInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateAppPolicyViewInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppPolicyViewInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateAppPolicyViewInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_createAppPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createAppPolicy_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_createAppPolicy_argsAppPolicyViewID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "appPolicyViewID",
+		func(ctx context.Context, v any) (*int, error) {
+			return ec.unmarshalOID2ᚖint(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appPolicyViewID"] = arg1
-	arg2, err := ec.field_Mutation_createAppPolicy_argsInput(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateAppPolicyInput, error) {
+			return ec.unmarshalNCreateAppPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppPolicyInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_createAppPolicy_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createAppPolicy_argsAppPolicyViewID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (*int, error) {
-	if _, ok := rawArgs["appPolicyViewID"]; !ok {
-		var zeroVal *int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appPolicyViewID"))
-	if tmp, ok := rawArgs["appPolicyViewID"]; ok {
-		return ec.unmarshalOID2ᚖint(ctx, tmp)
-	}
-
-	var zeroVal *int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createAppPolicy_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateAppPolicyInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateAppPolicyInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateAppPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppPolicyInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateAppPolicyInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_createAppRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createAppRole_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_createAppRole_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateAppRoleInput, error) {
+			return ec.unmarshalNCreateAppRoleInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppRoleInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createAppRole_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createAppRole_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateAppRoleInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateAppRoleInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateAppRoleInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppRoleInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateAppRoleInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createApp_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createApp_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateAppInput, error) {
+			return ec.unmarshalNCreateAppInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createApp_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateAppInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateAppInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateAppInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateAppInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateAppInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createCountry_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createCountry_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateCountryInput, error) {
+			return ec.unmarshalNCreateCountryInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateCountryInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createCountry_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateCountryInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateCountryInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateCountryInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateCountryInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateCountryInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createCurrency_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createCurrency_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateCurrencyInput, error) {
+			return ec.unmarshalNCreateCurrencyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateCurrencyInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createCurrency_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateCurrencyInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateCurrencyInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateCurrencyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateCurrencyInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateCurrencyInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createFileIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createFileIdentity_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateFileIdentityInput, error) {
+			return ec.unmarshalNCreateFileIdentityInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateFileIdentityInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createFileIdentity_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateFileIdentityInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateFileIdentityInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateFileIdentityInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateFileIdentityInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateFileIdentityInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createFileSource_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createFileSource_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateFileSourceInput, error) {
+			return ec.unmarshalNCreateFileSourceInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateFileSourceInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createFileSource_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateFileSourceInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateFileSourceInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateFileSourceInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateFileSourceInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateFileSourceInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createOauthClient_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createOauthClient_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateOauthClientInput, error) {
+			return ec.unmarshalNCreateOauthClientInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOauthClientInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createOauthClient_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateOauthClientInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateOauthClientInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateOauthClientInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOauthClientInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateOauthClientInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createOrganizationAccount_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createOrganizationAccount_argsRootOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "rootOrgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["rootOrgID"] = arg0
-	arg1, err := ec.field_Mutation_createOrganizationAccount_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateUserInput, error) {
+			return ec.unmarshalNCreateUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_createOrganizationAccount_argsRootOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["rootOrgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("rootOrgID"))
-	if tmp, ok := rawArgs["rootOrgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createOrganizationAccount_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateUserInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateUserInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateUserInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_createOrganizationPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createOrganizationPolicy_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateOrgPolicyInput, error) {
+			return ec.unmarshalNCreateOrgPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgPolicyInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_createOrganizationPolicy_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateOrgPolicyInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateOrgPolicyInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateOrgPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgPolicyInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateOrgPolicyInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_createOrganizationUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createOrganizationUser_argsRootOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "rootOrgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["rootOrgID"] = arg0
-	arg1, err := ec.field_Mutation_createOrganizationUser_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateUserInput, error) {
+			return ec.unmarshalNCreateUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
-	arg2, err := ec.field_Mutation_createOrganizationUser_argsOrgUserType(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "orgUserType",
+		func(ctx context.Context, v any) (*orguser.UserType, error) {
+			return ec.unmarshalOOrgUserUserType2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚋorguserᚐUserType(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgUserType"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_createOrganizationUser_argsRootOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["rootOrgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("rootOrgID"))
-	if tmp, ok := rawArgs["rootOrgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createOrganizationUser_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateUserInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateUserInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateUserInput
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createOrganizationUser_argsOrgUserType(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (*orguser.UserType, error) {
-	if _, ok := rawArgs["orgUserType"]; !ok {
-		var zeroVal *orguser.UserType
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgUserType"))
-	if tmp, ok := rawArgs["orgUserType"]; ok {
-		return ec.unmarshalOOrgUserUserType2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚋorguserᚐUserType(ctx, tmp)
-	}
-
-	var zeroVal *orguser.UserType
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_createOrganization_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createOrganization_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateOrgInput, error) {
+			return ec.unmarshalNCreateOrgInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createOrganization_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateOrgInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateOrgInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateOrgInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateOrgInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createQuotaItem_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createQuotaItem_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateQuotaItemInput, error) {
+			return ec.unmarshalNCreateQuotaItemInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateQuotaItemInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createQuotaItem_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateQuotaItemInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateQuotaItemInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateQuotaItemInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateQuotaItemInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateQuotaItemInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createQuota_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createQuota_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateQuotaInput, error) {
+			return ec.unmarshalNCreateQuotaInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateQuotaInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createQuota_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateQuotaInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateQuotaInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateQuotaInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateQuotaInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateQuotaInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createRegion_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createRegion_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateRegionInput, error) {
+			return ec.unmarshalNCreateRegionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateRegionInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createRegion_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateRegionInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateRegionInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateRegionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateRegionInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateRegionInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createRole_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateOrgRoleInput, error) {
+			return ec.unmarshalNCreateOrgRoleInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgRoleInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_createRole_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateOrgRoleInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateOrgRoleInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateOrgRoleInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgRoleInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateOrgRoleInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_createRoot_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createRoot_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateOrgInput, error) {
+			return ec.unmarshalNCreateOrgInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_createRoot_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateOrgInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateOrgInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateOrgInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateOrgInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateOrgInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_createUserPasswordPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_createUserPasswordPolicy_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_createUserPasswordPolicy_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreateUserPasswordPolicyInput, error) {
+			return ec.unmarshalNCreateUserPasswordPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserPasswordPolicyInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_createUserPasswordPolicy_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_createUserPasswordPolicy_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateUserPasswordPolicyInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreateUserPasswordPolicyInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreateUserPasswordPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserPasswordPolicyInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateUserPasswordPolicyInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteAppAction_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteAppAction_argsActionID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "actionID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["actionID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteAppAction_argsActionID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["actionID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("actionID"))
-	if tmp, ok := rawArgs["actionID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteAppDictItem_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteAppDictItem_argsItemID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "itemID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["itemID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteAppDictItem_argsItemID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["itemID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("itemID"))
-	if tmp, ok := rawArgs["itemID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteAppDict_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteAppDict_argsDictID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "dictID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["dictID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteAppDict_argsDictID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["dictID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("dictID"))
-	if tmp, ok := rawArgs["dictID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteAppMenu_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteAppMenu_argsMenuID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "menuID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["menuID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteAppMenu_argsMenuID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["menuID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("menuID"))
-	if tmp, ok := rawArgs["menuID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteAppPolicyView_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteAppPolicyView_argsAppPolicyViewID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appPolicyViewID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appPolicyViewID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteAppPolicyView_argsAppPolicyViewID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appPolicyViewID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appPolicyViewID"))
-	if tmp, ok := rawArgs["appPolicyViewID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteAppPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteAppPolicy_argsPolicyID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "policyID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["policyID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteAppPolicy_argsPolicyID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["policyID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("policyID"))
-	if tmp, ok := rawArgs["policyID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteAppRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteAppRole_argsRoleID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteAppRole_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteApp_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteApp_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteApp_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteCountry_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteCountry_argsCountryID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "countryID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["countryID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteCountry_argsCountryID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["countryID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("countryID"))
-	if tmp, ok := rawArgs["countryID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteCurrency_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteCurrency_argsCurrencyID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "currencyID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["currencyID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteCurrency_argsCurrencyID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["currencyID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("currencyID"))
-	if tmp, ok := rawArgs["currencyID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteFileIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteFileIdentity_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteFileIdentity_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteFileSource_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteFileSource_argsFsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "fsID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["fsID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteFileSource_argsFsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["fsID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("fsID"))
-	if tmp, ok := rawArgs["fsID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteOauthClient_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteOauthClient_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteOauthClient_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteOrganizationPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteOrganizationPolicy_argsOrgPolicyID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgPolicyID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgPolicyID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteOrganizationPolicy_argsOrgPolicyID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgPolicyID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgPolicyID"))
-	if tmp, ok := rawArgs["orgPolicyID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteOrganization_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteOrganization_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteOrganization_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteQuotaItem_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteQuotaItem_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_deleteQuotaItem_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_deleteQuota_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteQuota_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteQuota_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteRegion_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteRegion_argsRegionID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "regionID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["regionID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteRegion_argsRegionID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["regionID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("regionID"))
-	if tmp, ok := rawArgs["regionID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteRole_argsRoleID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteRole_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteUserDevice_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteUserDevice_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
-	arg1, err := ec.field_Mutation_deleteUserDevice_argsDeviceID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "deviceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["deviceID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_deleteUserDevice_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_deleteUserDevice_argsDeviceID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["deviceID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("deviceID"))
-	if tmp, ok := rawArgs["deviceID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_deleteUserIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteUserIdentity_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_deleteUserIdentity_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_deleteUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_deleteUser_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_deleteUser_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_disableMFA_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_disableMFA_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_disableMFA_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_disableOauthClient_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_disableOauthClient_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_disableOauthClient_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_enableDirectory_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_enableDirectory_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.EnableDirectoryInput, error) {
+			return ec.unmarshalNEnableDirectoryInput2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐEnableDirectoryInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_enableDirectory_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.EnableDirectoryInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal model.EnableDirectoryInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNEnableDirectoryInput2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐEnableDirectoryInput(ctx, tmp)
-	}
-
-	var zeroVal model.EnableDirectoryInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_enableMFA_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_enableMFA_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_enableMFA_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_enableOauthClient_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_enableOauthClient_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_enableOauthClient_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_enableVerifyUserDevice_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_enableVerifyUserDevice_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
-	arg1, err := ec.field_Mutation_enableVerifyUserDevice_argsEnable(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "enable",
+		func(ctx context.Context, v any) (bool, error) {
+			return ec.unmarshalNBoolean2bool(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["enable"] = arg1
-	arg2, err := ec.field_Mutation_enableVerifyUserDevice_argsDeviceInfoInput(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "deviceInfoInput",
+		func(ctx context.Context, v any) (ent.CreateUserDeviceInput, error) {
+			return ec.unmarshalNCreateUserDeviceInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserDeviceInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["deviceInfoInput"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_enableVerifyUserDevice_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_enableVerifyUserDevice_argsEnable(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (bool, error) {
-	if _, ok := rawArgs["enable"]; !ok {
-		var zeroVal bool
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("enable"))
-	if tmp, ok := rawArgs["enable"]; ok {
-		return ec.unmarshalNBoolean2bool(ctx, tmp)
-	}
-
-	var zeroVal bool
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_enableVerifyUserDevice_argsDeviceInfoInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreateUserDeviceInput, error) {
-	if _, ok := rawArgs["deviceInfoInput"]; !ok {
-		var zeroVal ent.CreateUserDeviceInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("deviceInfoInput"))
-	if tmp, ok := rawArgs["deviceInfoInput"]; ok {
-		return ec.unmarshalNCreateUserDeviceInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserDeviceInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreateUserDeviceInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_grant_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_grant_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.CreatePermissionInput, error) {
+			return ec.unmarshalNCreatePermissionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreatePermissionInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_grant_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.CreatePermissionInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.CreatePermissionInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNCreatePermissionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreatePermissionInput(ctx, tmp)
-	}
-
-	var zeroVal ent.CreatePermissionInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_moveAppDictItem_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_moveAppDictItem_argsSourceID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "sourceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["sourceID"] = arg0
-	arg1, err := ec.field_Mutation_moveAppDictItem_argsTargetID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "targetID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["targetID"] = arg1
-	arg2, err := ec.field_Mutation_moveAppDictItem_argsAction(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "action",
+		func(ctx context.Context, v any) (model.TreeAction, error) {
+			return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["action"] = arg2
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_moveAppDictItem_argsSourceID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["sourceID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceID"))
-	if tmp, ok := rawArgs["sourceID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveAppDictItem_argsTargetID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["targetID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("targetID"))
-	if tmp, ok := rawArgs["targetID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveAppDictItem_argsAction(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.TreeAction, error) {
-	if _, ok := rawArgs["action"]; !ok {
-		var zeroVal model.TreeAction
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("action"))
-	if tmp, ok := rawArgs["action"]; ok {
-		return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, tmp)
-	}
-
-	var zeroVal model.TreeAction
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_moveAppMenu_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_moveAppMenu_argsSourceID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "sourceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["sourceID"] = arg0
-	arg1, err := ec.field_Mutation_moveAppMenu_argsTargetID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "targetID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["targetID"] = arg1
-	arg2, err := ec.field_Mutation_moveAppMenu_argsAction(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "action",
+		func(ctx context.Context, v any) (model.TreeAction, error) {
+			return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["action"] = arg2
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_moveAppMenu_argsSourceID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["sourceID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceID"))
-	if tmp, ok := rawArgs["sourceID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveAppMenu_argsTargetID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["targetID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("targetID"))
-	if tmp, ok := rawArgs["targetID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveAppMenu_argsAction(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.TreeAction, error) {
-	if _, ok := rawArgs["action"]; !ok {
-		var zeroVal model.TreeAction
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("action"))
-	if tmp, ok := rawArgs["action"]; ok {
-		return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, tmp)
-	}
-
-	var zeroVal model.TreeAction
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_moveAppPolicyView_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_moveAppPolicyView_argsSourceID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "sourceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["sourceID"] = arg0
-	arg1, err := ec.field_Mutation_moveAppPolicyView_argsTargetID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "targetID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["targetID"] = arg1
-	arg2, err := ec.field_Mutation_moveAppPolicyView_argsAction(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "action",
+		func(ctx context.Context, v any) (model.TreeAction, error) {
+			return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["action"] = arg2
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_moveAppPolicyView_argsSourceID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["sourceID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceID"))
-	if tmp, ok := rawArgs["sourceID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveAppPolicyView_argsTargetID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["targetID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("targetID"))
-	if tmp, ok := rawArgs["targetID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveAppPolicyView_argsAction(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.TreeAction, error) {
-	if _, ok := rawArgs["action"]; !ok {
-		var zeroVal model.TreeAction
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("action"))
-	if tmp, ok := rawArgs["action"]; ok {
-		return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, tmp)
-	}
-
-	var zeroVal model.TreeAction
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_moveCountry_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_moveCountry_argsSourceID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "sourceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["sourceID"] = arg0
-	arg1, err := ec.field_Mutation_moveCountry_argsTargetID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "targetId",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["targetId"] = arg1
-	arg2, err := ec.field_Mutation_moveCountry_argsAction(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "action",
+		func(ctx context.Context, v any) (model.ListAction, error) {
+			return ec.unmarshalNListAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐListAction(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["action"] = arg2
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_moveCountry_argsSourceID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["sourceID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceID"))
-	if tmp, ok := rawArgs["sourceID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveCountry_argsTargetID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["targetId"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("targetId"))
-	if tmp, ok := rawArgs["targetId"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveCountry_argsAction(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.ListAction, error) {
-	if _, ok := rawArgs["action"]; !ok {
-		var zeroVal model.ListAction
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("action"))
-	if tmp, ok := rawArgs["action"]; ok {
-		return ec.unmarshalNListAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐListAction(ctx, tmp)
-	}
-
-	var zeroVal model.ListAction
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_moveOrganization_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_moveOrganization_argsSourceID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "sourceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["sourceID"] = arg0
-	arg1, err := ec.field_Mutation_moveOrganization_argsTargetID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "targetId",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["targetId"] = arg1
-	arg2, err := ec.field_Mutation_moveOrganization_argsAction(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "action",
+		func(ctx context.Context, v any) (model.TreeAction, error) {
+			return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["action"] = arg2
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_moveOrganization_argsSourceID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["sourceID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceID"))
-	if tmp, ok := rawArgs["sourceID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveOrganization_argsTargetID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["targetId"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("targetId"))
-	if tmp, ok := rawArgs["targetId"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveOrganization_argsAction(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.TreeAction, error) {
-	if _, ok := rawArgs["action"]; !ok {
-		var zeroVal model.TreeAction
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("action"))
-	if tmp, ok := rawArgs["action"]; ok {
-		return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, tmp)
-	}
-
-	var zeroVal model.TreeAction
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_moveRegion_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_moveRegion_argsSourceID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "sourceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["sourceID"] = arg0
-	arg1, err := ec.field_Mutation_moveRegion_argsTargetID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "targetId",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["targetId"] = arg1
-	arg2, err := ec.field_Mutation_moveRegion_argsAction(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "action",
+		func(ctx context.Context, v any) (model.TreeAction, error) {
+			return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["action"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_moveRegion_argsSourceID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["sourceID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("sourceID"))
-	if tmp, ok := rawArgs["sourceID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveRegion_argsTargetID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["targetId"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("targetId"))
-	if tmp, ok := rawArgs["targetId"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_moveRegion_argsAction(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.TreeAction, error) {
-	if _, ok := rawArgs["action"]; !ok {
-		var zeroVal model.TreeAction
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("action"))
-	if tmp, ok := rawArgs["action"]; ok {
-		return ec.unmarshalNTreeAction2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐTreeAction(ctx, tmp)
-	}
-
-	var zeroVal model.TreeAction
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_recoverOrgUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_recoverOrgUser_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
-	arg1, err := ec.field_Mutation_recoverOrgUser_argsUserInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "userInput",
+		func(ctx context.Context, v any) (ent.UpdateUserInput, error) {
+			return ec.unmarshalNUpdateUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userInput"] = arg1
-	arg2, err := ec.field_Mutation_recoverOrgUser_argsPwdKind(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pwdKind",
+		func(ctx context.Context, v any) (userloginprofile.SetKind, error) {
+			return ec.unmarshalNUserLoginProfileSetKind2githubᚗcomᚋwoocoosᚋknockoutᚋentᚋuserloginprofileᚐSetKind(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["pwdKind"] = arg2
-	arg3, err := ec.field_Mutation_recoverOrgUser_argsPwdInput(ctx, rawArgs)
+	arg3, err := graphql.ProcessArgField(ctx, rawArgs, "pwdInput",
+		func(ctx context.Context, v any) (*ent.CreateUserPasswordInput, error) {
+			return ec.unmarshalOCreateUserPasswordInput2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserPasswordInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["pwdInput"] = arg3
-	arg4, err := ec.field_Mutation_recoverOrgUser_argsContact(ctx, rawArgs)
+	arg4, err := graphql.ProcessArgField(ctx, rawArgs, "contact",
+		func(ctx context.Context, v any) (*ent.UpdateUserAddrInput, error) {
+			return ec.unmarshalOUpdateUserAddrInput2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserAddrInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["contact"] = arg4
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_recoverOrgUser_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_recoverOrgUser_argsUserInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateUserInput, error) {
-	if _, ok := rawArgs["userInput"]; !ok {
-		var zeroVal ent.UpdateUserInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userInput"))
-	if tmp, ok := rawArgs["userInput"]; ok {
-		return ec.unmarshalNUpdateUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateUserInput
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_recoverOrgUser_argsPwdKind(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (userloginprofile.SetKind, error) {
-	if _, ok := rawArgs["pwdKind"]; !ok {
-		var zeroVal userloginprofile.SetKind
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("pwdKind"))
-	if tmp, ok := rawArgs["pwdKind"]; ok {
-		return ec.unmarshalNUserLoginProfileSetKind2githubᚗcomᚋwoocoosᚋknockoutᚋentᚋuserloginprofileᚐSetKind(ctx, tmp)
-	}
-
-	var zeroVal userloginprofile.SetKind
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_recoverOrgUser_argsPwdInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (*ent.CreateUserPasswordInput, error) {
-	if _, ok := rawArgs["pwdInput"]; !ok {
-		var zeroVal *ent.CreateUserPasswordInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("pwdInput"))
-	if tmp, ok := rawArgs["pwdInput"]; ok {
-		return ec.unmarshalOCreateUserPasswordInput2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCreateUserPasswordInput(ctx, tmp)
-	}
-
-	var zeroVal *ent.CreateUserPasswordInput
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_recoverOrgUser_argsContact(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (*ent.UpdateUserAddrInput, error) {
-	if _, ok := rawArgs["contact"]; !ok {
-		var zeroVal *ent.UpdateUserAddrInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("contact"))
-	if tmp, ok := rawArgs["contact"]; ok {
-		return ec.unmarshalOUpdateUserAddrInput2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserAddrInput(ctx, tmp)
-	}
-
-	var zeroVal *ent.UpdateUserAddrInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_removeOrganizationUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_removeOrganizationUser_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_removeOrganizationUser_argsUserID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_removeOrganizationUser_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_removeOrganizationUser_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_resetUserPasswordByEmail_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_resetUserPasswordByEmail_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userId",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userId"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_resetUserPasswordByEmail_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userId"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userId"))
-	if tmp, ok := rawArgs["userId"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_revokeAppRolePolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_revokeAppRolePolicy_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_revokeAppRolePolicy_argsRoleID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg1
-	arg2, err := ec.field_Mutation_revokeAppRolePolicy_argsPolicyIDs(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "policyIDs",
+		func(ctx context.Context, v any) ([]int, error) {
+			return ec.unmarshalOID2ᚕintᚄ(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["policyIDs"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_revokeAppRolePolicy_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_revokeAppRolePolicy_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_revokeAppRolePolicy_argsPolicyIDs(
-	ctx context.Context,
-	rawArgs map[string]any,
-) ([]int, error) {
-	if _, ok := rawArgs["policyIDs"]; !ok {
-		var zeroVal []int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("policyIDs"))
-	if tmp, ok := rawArgs["policyIDs"]; ok {
-		return ec.unmarshalOID2ᚕintᚄ(ctx, tmp)
-	}
-
-	var zeroVal []int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_revokeOrganizationAppPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_revokeOrganizationAppPolicy_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_revokeOrganizationAppPolicy_argsAppPolicyID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "appPolicyID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appPolicyID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_revokeOrganizationAppPolicy_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_revokeOrganizationAppPolicy_argsAppPolicyID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appPolicyID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appPolicyID"))
-	if tmp, ok := rawArgs["appPolicyID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_revokeOrganizationAppRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_revokeOrganizationAppRole_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_revokeOrganizationAppRole_argsAppRoleID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "appRoleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appRoleID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_revokeOrganizationAppRole_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_revokeOrganizationAppRole_argsAppRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appRoleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appRoleID"))
-	if tmp, ok := rawArgs["appRoleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_revokeOrganizationApp_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_revokeOrganizationApp_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_revokeOrganizationApp_argsAppID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_revokeOrganizationApp_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_revokeOrganizationApp_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_revokeRoleUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_revokeRoleUser_argsRoleID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg0
-	arg1, err := ec.field_Mutation_revokeRoleUser_argsUserID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_revokeRoleUser_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_revokeRoleUser_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_revoke_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_revoke_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_revoke_argsPermissionID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "permissionID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["permissionID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_revoke_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_revoke_argsPermissionID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["permissionID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("permissionID"))
-	if tmp, ok := rawArgs["permissionID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_saveOrgUserPreference_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_saveOrgUserPreference_argsInput(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (model.OrgUserPreferenceInput, error) {
+			return ec.unmarshalNOrgUserPreferenceInput2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐOrgUserPreferenceInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_saveOrgUserPreference_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (model.OrgUserPreferenceInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal model.OrgUserPreferenceInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNOrgUserPreferenceInput2githubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐOrgUserPreferenceInput(ctx, tmp)
-	}
-
-	var zeroVal model.OrgUserPreferenceInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_sendMFAToUserByEmail_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_sendMFAToUserByEmail_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_sendMFAToUserByEmail_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_setDefaultFileIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_setDefaultFileIdentity_argsIdentityID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "identityID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["identityID"] = arg0
-	arg1, err := ec.field_Mutation_setDefaultFileIdentity_argsOrgID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_setDefaultFileIdentity_argsIdentityID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["identityID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("identityID"))
-	if tmp, ok := rawArgs["identityID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_setDefaultFileIdentity_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_syncAppRoleToOrg_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_syncAppRoleToOrg_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_syncAppRoleToOrg_argsAppRoleID(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "appRoleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appRoleID"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_syncAppRoleToOrg_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_syncAppRoleToOrg_argsAppRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appRoleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appRoleID"))
-	if tmp, ok := rawArgs["appRoleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_updateAppAction_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateAppAction_argsActionID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "actionID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["actionID"] = arg0
-	arg1, err := ec.field_Mutation_updateAppAction_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppActionInput, error) {
+			return ec.unmarshalNUpdateAppActionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppActionInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateAppAction_argsActionID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["actionID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("actionID"))
-	if tmp, ok := rawArgs["actionID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateAppAction_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppActionInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppActionInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppActionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppActionInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppActionInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateAppDictItem_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateAppDictItem_argsItemID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "itemID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["itemID"] = arg0
-	arg1, err := ec.field_Mutation_updateAppDictItem_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppDictItemInput, error) {
+			return ec.unmarshalNUpdateAppDictItemInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppDictItemInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateAppDictItem_argsItemID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["itemID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("itemID"))
-	if tmp, ok := rawArgs["itemID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateAppDictItem_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppDictItemInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppDictItemInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppDictItemInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppDictItemInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppDictItemInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateAppDict_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateAppDict_argsDictID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "dictID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["dictID"] = arg0
-	arg1, err := ec.field_Mutation_updateAppDict_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppDictInput, error) {
+			return ec.unmarshalNUpdateAppDictInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppDictInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateAppDict_argsDictID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["dictID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("dictID"))
-	if tmp, ok := rawArgs["dictID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateAppDict_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppDictInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppDictInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppDictInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppDictInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppDictInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateAppMenu_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateAppMenu_argsMenuID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "menuID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["menuID"] = arg0
-	arg1, err := ec.field_Mutation_updateAppMenu_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppMenuInput, error) {
+			return ec.unmarshalNUpdateAppMenuInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppMenuInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateAppMenu_argsMenuID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["menuID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("menuID"))
-	if tmp, ok := rawArgs["menuID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateAppMenu_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppMenuInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppMenuInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppMenuInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppMenuInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppMenuInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateAppPolicyView_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateAppPolicyView_argsAppPolicyViewID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appPolicyViewID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appPolicyViewID"] = arg0
-	arg1, err := ec.field_Mutation_updateAppPolicyView_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppPolicyViewInput, error) {
+			return ec.unmarshalNUpdateAppPolicyViewInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppPolicyViewInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateAppPolicyView_argsAppPolicyViewID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appPolicyViewID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appPolicyViewID"))
-	if tmp, ok := rawArgs["appPolicyViewID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateAppPolicyView_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppPolicyViewInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppPolicyViewInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppPolicyViewInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppPolicyViewInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppPolicyViewInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateAppPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateAppPolicy_argsPolicyID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "policyID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["policyID"] = arg0
-	arg1, err := ec.field_Mutation_updateAppPolicy_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppPolicyInput, error) {
+			return ec.unmarshalNUpdateAppPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppPolicyInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateAppPolicy_argsPolicyID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["policyID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("policyID"))
-	if tmp, ok := rawArgs["policyID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateAppPolicy_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppPolicyInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppPolicyInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppPolicyInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppPolicyInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateAppRes_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateAppRes_argsAppResID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appResID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appResID"] = arg0
-	arg1, err := ec.field_Mutation_updateAppRes_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppResInput, error) {
+			return ec.unmarshalNUpdateAppResInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppResInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateAppRes_argsAppResID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appResID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appResID"))
-	if tmp, ok := rawArgs["appResID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateAppRes_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppResInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppResInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppResInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppResInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppResInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateAppRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateAppRole_argsRoleID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg0
-	arg1, err := ec.field_Mutation_updateAppRole_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppRoleInput, error) {
+			return ec.unmarshalNUpdateAppRoleInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppRoleInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateAppRole_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateAppRole_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppRoleInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppRoleInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppRoleInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppRoleInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppRoleInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateApp_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateApp_argsAppID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "appID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["appID"] = arg0
-	arg1, err := ec.field_Mutation_updateApp_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateAppInput, error) {
+			return ec.unmarshalNUpdateAppInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateApp_argsAppID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["appID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("appID"))
-	if tmp, ok := rawArgs["appID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateApp_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateAppInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateAppInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateAppInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateAppInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateAppInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateCountry_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateCountry_argsCountryID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "countryID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["countryID"] = arg0
-	arg1, err := ec.field_Mutation_updateCountry_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateCountryInput, error) {
+			return ec.unmarshalNUpdateCountryInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateCountryInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateCountry_argsCountryID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["countryID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("countryID"))
-	if tmp, ok := rawArgs["countryID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateCountry_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateCountryInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateCountryInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateCountryInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateCountryInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateCountryInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateCurrency_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateCurrency_argsCurrencyID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "currencyID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["currencyID"] = arg0
-	arg1, err := ec.field_Mutation_updateCurrency_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateCurrencyInput, error) {
+			return ec.unmarshalNUpdateCurrencyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateCurrencyInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateCurrency_argsCurrencyID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["currencyID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("currencyID"))
-	if tmp, ok := rawArgs["currencyID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateCurrency_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateCurrencyInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateCurrencyInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateCurrencyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateCurrencyInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateCurrencyInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateFileIdentity_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateFileIdentity_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
-	arg1, err := ec.field_Mutation_updateFileIdentity_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateFileIdentityInput, error) {
+			return ec.unmarshalNUpdateFileIdentityInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateFileIdentityInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateFileIdentity_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateFileIdentity_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateFileIdentityInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateFileIdentityInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateFileIdentityInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateFileIdentityInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateFileIdentityInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateFileSource_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateFileSource_argsFsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "fsID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["fsID"] = arg0
-	arg1, err := ec.field_Mutation_updateFileSource_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateFileSourceInput, error) {
+			return ec.unmarshalNUpdateFileSourceInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateFileSourceInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateFileSource_argsFsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["fsID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("fsID"))
-	if tmp, ok := rawArgs["fsID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateFileSource_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateFileSourceInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateFileSourceInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateFileSourceInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateFileSourceInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateFileSourceInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateLoginProfile_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateLoginProfile_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
-	arg1, err := ec.field_Mutation_updateLoginProfile_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateUserLoginProfileInput, error) {
+			return ec.unmarshalNUpdateUserLoginProfileInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserLoginProfileInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateLoginProfile_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateLoginProfile_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateUserLoginProfileInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateUserLoginProfileInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateUserLoginProfileInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserLoginProfileInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateUserLoginProfileInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateOrganizationPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateOrganizationPolicy_argsOrgPolicyID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgPolicyID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgPolicyID"] = arg0
-	arg1, err := ec.field_Mutation_updateOrganizationPolicy_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateOrgPolicyInput, error) {
+			return ec.unmarshalNUpdateOrgPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateOrgPolicyInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateOrganizationPolicy_argsOrgPolicyID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgPolicyID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgPolicyID"))
-	if tmp, ok := rawArgs["orgPolicyID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateOrganizationPolicy_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateOrgPolicyInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateOrgPolicyInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateOrgPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateOrgPolicyInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateOrgPolicyInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateOrganization_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateOrganization_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_updateOrganization_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateOrgInput, error) {
+			return ec.unmarshalNUpdateOrgInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateOrgInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateOrganization_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateOrganization_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateOrgInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateOrgInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateOrgInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateOrgInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateOrgInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updatePermission_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updatePermission_argsPermissionID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "permissionID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["permissionID"] = arg0
-	arg1, err := ec.field_Mutation_updatePermission_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdatePermissionInput, error) {
+			return ec.unmarshalNUpdatePermissionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdatePermissionInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updatePermission_argsPermissionID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["permissionID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("permissionID"))
-	if tmp, ok := rawArgs["permissionID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updatePermission_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdatePermissionInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdatePermissionInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdatePermissionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdatePermissionInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdatePermissionInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateQuotaItem_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateQuotaItem_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
-	arg1, err := ec.field_Mutation_updateQuotaItem_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateQuotaItemInput, error) {
+			return ec.unmarshalNUpdateQuotaItemInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateQuotaItemInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateQuotaItem_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateQuotaItem_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateQuotaItemInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateQuotaItemInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateQuotaItemInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateQuotaItemInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateQuotaItemInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateQuota_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateQuota_argsID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["id"] = arg0
-	arg1, err := ec.field_Mutation_updateQuota_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateQuotaInput, error) {
+			return ec.unmarshalNUpdateQuotaInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateQuotaInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateQuota_argsID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["id"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-	if tmp, ok := rawArgs["id"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateQuota_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateQuotaInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateQuotaInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateQuotaInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateQuotaInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateQuotaInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateRegion_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateRegion_argsRegionID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "regionID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["regionID"] = arg0
-	arg1, err := ec.field_Mutation_updateRegion_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateRegionInput, error) {
+			return ec.unmarshalNUpdateRegionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateRegionInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateRegion_argsRegionID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["regionID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("regionID"))
-	if tmp, ok := rawArgs["regionID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateRegion_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateRegionInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateRegionInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateRegionInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateRegionInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateRegionInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateRole_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateRole_argsRoleID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "roleID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["roleID"] = arg0
-	arg1, err := ec.field_Mutation_updateRole_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateOrgRoleInput, error) {
+			return ec.unmarshalNUpdateOrgRoleInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateOrgRoleInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateRole_argsRoleID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["roleID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("roleID"))
-	if tmp, ok := rawArgs["roleID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateRole_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateOrgRoleInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateOrgRoleInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateOrgRoleInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateOrgRoleInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateOrgRoleInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateUserDevice_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateUserDevice_argsDeviceID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "deviceID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["deviceID"] = arg0
-	arg1, err := ec.field_Mutation_updateUserDevice_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateUserDeviceInput, error) {
+			return ec.unmarshalNUpdateUserDeviceInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserDeviceInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
-}
-func (ec *executionContext) field_Mutation_updateUserDevice_argsDeviceID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["deviceID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("deviceID"))
-	if tmp, ok := rawArgs["deviceID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateUserDevice_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateUserDeviceInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateUserDeviceInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateUserDeviceInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserDeviceInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateUserDeviceInput
-	return zeroVal, nil
 }
 
 func (ec *executionContext) field_Mutation_updateUserPasswordPolicy_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateUserPasswordPolicy_argsOrgID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "orgID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["orgID"] = arg0
-	arg1, err := ec.field_Mutation_updateUserPasswordPolicy_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateUserPasswordPolicyInput, error) {
+			return ec.unmarshalNUpdateUserPasswordPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserPasswordPolicyInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_updateUserPasswordPolicy_argsOrgID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["orgID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("orgID"))
-	if tmp, ok := rawArgs["orgID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateUserPasswordPolicy_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateUserPasswordPolicyInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateUserPasswordPolicyInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateUserPasswordPolicyInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserPasswordPolicyInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateUserPasswordPolicyInput
-	return zeroVal, nil
-}
 
 func (ec *executionContext) field_Mutation_updateUser_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
-	arg0, err := ec.field_Mutation_updateUser_argsUserID(ctx, rawArgs)
+	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "userID",
+		func(ctx context.Context, v any) (int, error) {
+			return ec.unmarshalNID2int(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["userID"] = arg0
-	arg1, err := ec.field_Mutation_updateUser_argsInput(ctx, rawArgs)
+	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "input",
+		func(ctx context.Context, v any) (ent.UpdateUserInput, error) {
+			return ec.unmarshalNUpdateUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["input"] = arg1
-	arg2, err := ec.field_Mutation_updateUser_argsContact(ctx, rawArgs)
+	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "contact",
+		func(ctx context.Context, v any) (*ent.UpdateUserAddrInput, error) {
+			return ec.unmarshalOUpdateUserAddrInput2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserAddrInput(ctx, v)
+		})
 	if err != nil {
 		return nil, err
 	}
 	args["contact"] = arg2
 	return args, nil
 }
-func (ec *executionContext) field_Mutation_updateUser_argsUserID(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (int, error) {
-	if _, ok := rawArgs["userID"]; !ok {
-		var zeroVal int
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("userID"))
-	if tmp, ok := rawArgs["userID"]; ok {
-		return ec.unmarshalNID2int(ctx, tmp)
-	}
-
-	var zeroVal int
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateUser_argsInput(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (ent.UpdateUserInput, error) {
-	if _, ok := rawArgs["input"]; !ok {
-		var zeroVal ent.UpdateUserInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("input"))
-	if tmp, ok := rawArgs["input"]; ok {
-		return ec.unmarshalNUpdateUserInput2githubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserInput(ctx, tmp)
-	}
-
-	var zeroVal ent.UpdateUserInput
-	return zeroVal, nil
-}
-
-func (ec *executionContext) field_Mutation_updateUser_argsContact(
-	ctx context.Context,
-	rawArgs map[string]any,
-) (*ent.UpdateUserAddrInput, error) {
-	if _, ok := rawArgs["contact"]; !ok {
-		var zeroVal *ent.UpdateUserAddrInput
-		return zeroVal, nil
-	}
-
-	ctx = graphql.WithPathContext(ctx, graphql.NewPathWithField("contact"))
-	if tmp, ok := rawArgs["contact"]; ok {
-		return ec.unmarshalOUpdateUserAddrInput2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUpdateUserAddrInput(ctx, tmp)
-	}
-
-	var zeroVal *ent.UpdateUserAddrInput
-	return zeroVal, nil
-}
 
 // endregion ***************************** args.gotpl *****************************
-
-// region    ************************** directives.gotpl **************************
-
-// endregion ************************** directives.gotpl **************************
 
 // region    **************************** field.gotpl *****************************
 
 func (ec *executionContext) _Mutation_enableDirectory(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_enableDirectory(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().EnableDirectory(rctx, fc.Args["input"].(model.EnableDirectoryInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Org)
-	fc.Result = res
-	return ec.marshalOOrg2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrg(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_enableDirectory(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EnableDirectory(ctx, fc.Args["input"].(model.EnableDirectoryInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Org) graphql.Marshaler {
+			return ec.marshalOOrg2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrg(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_enableDirectory(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5134,77 +2350,7 @@ func (ec *executionContext) fieldContext_Mutation_enableDirectory(ctx context.Co
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Org_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Org_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Org_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Org_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Org_updatedAt(ctx, field)
-			case "deletedAt":
-				return ec.fieldContext_Org_deletedAt(ctx, field)
-			case "ownerID":
-				return ec.fieldContext_Org_ownerID(ctx, field)
-			case "kind":
-				return ec.fieldContext_Org_kind(ctx, field)
-			case "parentID":
-				return ec.fieldContext_Org_parentID(ctx, field)
-			case "domain":
-				return ec.fieldContext_Org_domain(ctx, field)
-			case "customDomain":
-				return ec.fieldContext_Org_customDomain(ctx, field)
-			case "code":
-				return ec.fieldContext_Org_code(ctx, field)
-			case "name":
-				return ec.fieldContext_Org_name(ctx, field)
-			case "profile":
-				return ec.fieldContext_Org_profile(ctx, field)
-			case "status":
-				return ec.fieldContext_Org_status(ctx, field)
-			case "path":
-				return ec.fieldContext_Org_path(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_Org_displaySort(ctx, field)
-			case "countryCode":
-				return ec.fieldContext_Org_countryCode(ctx, field)
-			case "timezone":
-				return ec.fieldContext_Org_timezone(ctx, field)
-			case "localCurrency":
-				return ec.fieldContext_Org_localCurrency(ctx, field)
-			case "logo":
-				return ec.fieldContext_Org_logo(ctx, field)
-			case "parent":
-				return ec.fieldContext_Org_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_Org_children(ctx, field)
-			case "owner":
-				return ec.fieldContext_Org_owner(ctx, field)
-			case "users":
-				return ec.fieldContext_Org_users(ctx, field)
-			case "permissions":
-				return ec.fieldContext_Org_permissions(ctx, field)
-			case "policies":
-				return ec.fieldContext_Org_policies(ctx, field)
-			case "apps":
-				return ec.fieldContext_Org_apps(ctx, field)
-			case "fileIdentities":
-				return ec.fieldContext_Org_fileIdentities(ctx, field)
-			case "userPasswordPolicy":
-				return ec.fieldContext_Org_userPasswordPolicy(ctx, field)
-			case "orgQuota":
-				return ec.fieldContext_Org_orgQuota(ctx, field)
-			case "TopOrg":
-				return ec.fieldContext_Org_TopOrg(ctx, field)
-			case "isAllowRevokeAppPolicy":
-				return ec.fieldContext_Org_isAllowRevokeAppPolicy(ctx, field)
-			case "actualDomain":
-				return ec.fieldContext_Org_actualDomain(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Org", field.Name)
+			return ec.childFields_Org(ctx, field)
 		},
 	}
 	defer func() {
@@ -5222,33 +2368,25 @@ func (ec *executionContext) fieldContext_Mutation_enableDirectory(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_createRoot(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createRoot(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateRoot(rctx, fc.Args["input"].(ent.CreateOrgInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Org)
-	fc.Result = res
-	return ec.marshalOOrg2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrg(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createRoot(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateRoot(ctx, fc.Args["input"].(ent.CreateOrgInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Org) graphql.Marshaler {
+			return ec.marshalOOrg2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrg(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createRoot(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5256,77 +2394,7 @@ func (ec *executionContext) fieldContext_Mutation_createRoot(ctx context.Context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Org_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Org_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Org_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Org_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Org_updatedAt(ctx, field)
-			case "deletedAt":
-				return ec.fieldContext_Org_deletedAt(ctx, field)
-			case "ownerID":
-				return ec.fieldContext_Org_ownerID(ctx, field)
-			case "kind":
-				return ec.fieldContext_Org_kind(ctx, field)
-			case "parentID":
-				return ec.fieldContext_Org_parentID(ctx, field)
-			case "domain":
-				return ec.fieldContext_Org_domain(ctx, field)
-			case "customDomain":
-				return ec.fieldContext_Org_customDomain(ctx, field)
-			case "code":
-				return ec.fieldContext_Org_code(ctx, field)
-			case "name":
-				return ec.fieldContext_Org_name(ctx, field)
-			case "profile":
-				return ec.fieldContext_Org_profile(ctx, field)
-			case "status":
-				return ec.fieldContext_Org_status(ctx, field)
-			case "path":
-				return ec.fieldContext_Org_path(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_Org_displaySort(ctx, field)
-			case "countryCode":
-				return ec.fieldContext_Org_countryCode(ctx, field)
-			case "timezone":
-				return ec.fieldContext_Org_timezone(ctx, field)
-			case "localCurrency":
-				return ec.fieldContext_Org_localCurrency(ctx, field)
-			case "logo":
-				return ec.fieldContext_Org_logo(ctx, field)
-			case "parent":
-				return ec.fieldContext_Org_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_Org_children(ctx, field)
-			case "owner":
-				return ec.fieldContext_Org_owner(ctx, field)
-			case "users":
-				return ec.fieldContext_Org_users(ctx, field)
-			case "permissions":
-				return ec.fieldContext_Org_permissions(ctx, field)
-			case "policies":
-				return ec.fieldContext_Org_policies(ctx, field)
-			case "apps":
-				return ec.fieldContext_Org_apps(ctx, field)
-			case "fileIdentities":
-				return ec.fieldContext_Org_fileIdentities(ctx, field)
-			case "userPasswordPolicy":
-				return ec.fieldContext_Org_userPasswordPolicy(ctx, field)
-			case "orgQuota":
-				return ec.fieldContext_Org_orgQuota(ctx, field)
-			case "TopOrg":
-				return ec.fieldContext_Org_TopOrg(ctx, field)
-			case "isAllowRevokeAppPolicy":
-				return ec.fieldContext_Org_isAllowRevokeAppPolicy(ctx, field)
-			case "actualDomain":
-				return ec.fieldContext_Org_actualDomain(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Org", field.Name)
+			return ec.childFields_Org(ctx, field)
 		},
 	}
 	defer func() {
@@ -5344,33 +2412,25 @@ func (ec *executionContext) fieldContext_Mutation_createRoot(ctx context.Context
 }
 
 func (ec *executionContext) _Mutation_createOrganization(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createOrganization(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateOrganization(rctx, fc.Args["input"].(ent.CreateOrgInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Org)
-	fc.Result = res
-	return ec.marshalOOrg2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrg(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createOrganization(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateOrganization(ctx, fc.Args["input"].(ent.CreateOrgInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Org) graphql.Marshaler {
+			return ec.marshalOOrg2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrg(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createOrganization(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5378,77 +2438,7 @@ func (ec *executionContext) fieldContext_Mutation_createOrganization(ctx context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Org_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Org_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Org_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Org_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Org_updatedAt(ctx, field)
-			case "deletedAt":
-				return ec.fieldContext_Org_deletedAt(ctx, field)
-			case "ownerID":
-				return ec.fieldContext_Org_ownerID(ctx, field)
-			case "kind":
-				return ec.fieldContext_Org_kind(ctx, field)
-			case "parentID":
-				return ec.fieldContext_Org_parentID(ctx, field)
-			case "domain":
-				return ec.fieldContext_Org_domain(ctx, field)
-			case "customDomain":
-				return ec.fieldContext_Org_customDomain(ctx, field)
-			case "code":
-				return ec.fieldContext_Org_code(ctx, field)
-			case "name":
-				return ec.fieldContext_Org_name(ctx, field)
-			case "profile":
-				return ec.fieldContext_Org_profile(ctx, field)
-			case "status":
-				return ec.fieldContext_Org_status(ctx, field)
-			case "path":
-				return ec.fieldContext_Org_path(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_Org_displaySort(ctx, field)
-			case "countryCode":
-				return ec.fieldContext_Org_countryCode(ctx, field)
-			case "timezone":
-				return ec.fieldContext_Org_timezone(ctx, field)
-			case "localCurrency":
-				return ec.fieldContext_Org_localCurrency(ctx, field)
-			case "logo":
-				return ec.fieldContext_Org_logo(ctx, field)
-			case "parent":
-				return ec.fieldContext_Org_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_Org_children(ctx, field)
-			case "owner":
-				return ec.fieldContext_Org_owner(ctx, field)
-			case "users":
-				return ec.fieldContext_Org_users(ctx, field)
-			case "permissions":
-				return ec.fieldContext_Org_permissions(ctx, field)
-			case "policies":
-				return ec.fieldContext_Org_policies(ctx, field)
-			case "apps":
-				return ec.fieldContext_Org_apps(ctx, field)
-			case "fileIdentities":
-				return ec.fieldContext_Org_fileIdentities(ctx, field)
-			case "userPasswordPolicy":
-				return ec.fieldContext_Org_userPasswordPolicy(ctx, field)
-			case "orgQuota":
-				return ec.fieldContext_Org_orgQuota(ctx, field)
-			case "TopOrg":
-				return ec.fieldContext_Org_TopOrg(ctx, field)
-			case "isAllowRevokeAppPolicy":
-				return ec.fieldContext_Org_isAllowRevokeAppPolicy(ctx, field)
-			case "actualDomain":
-				return ec.fieldContext_Org_actualDomain(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Org", field.Name)
+			return ec.childFields_Org(ctx, field)
 		},
 	}
 	defer func() {
@@ -5466,33 +2456,25 @@ func (ec *executionContext) fieldContext_Mutation_createOrganization(ctx context
 }
 
 func (ec *executionContext) _Mutation_updateOrganization(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateOrganization(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateOrganization(rctx, fc.Args["orgID"].(int), fc.Args["input"].(ent.UpdateOrgInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Org)
-	fc.Result = res
-	return ec.marshalOOrg2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrg(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateOrganization(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateOrganization(ctx, fc.Args["orgID"].(int), fc.Args["input"].(ent.UpdateOrgInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Org) graphql.Marshaler {
+			return ec.marshalOOrg2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrg(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateOrganization(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5500,77 +2482,7 @@ func (ec *executionContext) fieldContext_Mutation_updateOrganization(ctx context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Org_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Org_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Org_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Org_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Org_updatedAt(ctx, field)
-			case "deletedAt":
-				return ec.fieldContext_Org_deletedAt(ctx, field)
-			case "ownerID":
-				return ec.fieldContext_Org_ownerID(ctx, field)
-			case "kind":
-				return ec.fieldContext_Org_kind(ctx, field)
-			case "parentID":
-				return ec.fieldContext_Org_parentID(ctx, field)
-			case "domain":
-				return ec.fieldContext_Org_domain(ctx, field)
-			case "customDomain":
-				return ec.fieldContext_Org_customDomain(ctx, field)
-			case "code":
-				return ec.fieldContext_Org_code(ctx, field)
-			case "name":
-				return ec.fieldContext_Org_name(ctx, field)
-			case "profile":
-				return ec.fieldContext_Org_profile(ctx, field)
-			case "status":
-				return ec.fieldContext_Org_status(ctx, field)
-			case "path":
-				return ec.fieldContext_Org_path(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_Org_displaySort(ctx, field)
-			case "countryCode":
-				return ec.fieldContext_Org_countryCode(ctx, field)
-			case "timezone":
-				return ec.fieldContext_Org_timezone(ctx, field)
-			case "localCurrency":
-				return ec.fieldContext_Org_localCurrency(ctx, field)
-			case "logo":
-				return ec.fieldContext_Org_logo(ctx, field)
-			case "parent":
-				return ec.fieldContext_Org_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_Org_children(ctx, field)
-			case "owner":
-				return ec.fieldContext_Org_owner(ctx, field)
-			case "users":
-				return ec.fieldContext_Org_users(ctx, field)
-			case "permissions":
-				return ec.fieldContext_Org_permissions(ctx, field)
-			case "policies":
-				return ec.fieldContext_Org_policies(ctx, field)
-			case "apps":
-				return ec.fieldContext_Org_apps(ctx, field)
-			case "fileIdentities":
-				return ec.fieldContext_Org_fileIdentities(ctx, field)
-			case "userPasswordPolicy":
-				return ec.fieldContext_Org_userPasswordPolicy(ctx, field)
-			case "orgQuota":
-				return ec.fieldContext_Org_orgQuota(ctx, field)
-			case "TopOrg":
-				return ec.fieldContext_Org_TopOrg(ctx, field)
-			case "isAllowRevokeAppPolicy":
-				return ec.fieldContext_Org_isAllowRevokeAppPolicy(ctx, field)
-			case "actualDomain":
-				return ec.fieldContext_Org_actualDomain(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Org", field.Name)
+			return ec.childFields_Org(ctx, field)
 		},
 	}
 	defer func() {
@@ -5588,36 +2500,25 @@ func (ec *executionContext) fieldContext_Mutation_updateOrganization(ctx context
 }
 
 func (ec *executionContext) _Mutation_deleteOrganization(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteOrganization(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteOrganization(rctx, fc.Args["orgID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteOrganization(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteOrganization(ctx, fc.Args["orgID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteOrganization(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5643,36 +2544,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteOrganization(ctx context
 }
 
 func (ec *executionContext) _Mutation_moveOrganization(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_moveOrganization(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().MoveOrganization(rctx, fc.Args["sourceID"].(int), fc.Args["targetId"].(int), fc.Args["action"].(model.TreeAction))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_moveOrganization(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().MoveOrganization(ctx, fc.Args["sourceID"].(int), fc.Args["targetId"].(int), fc.Args["action"].(model.TreeAction))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_moveOrganization(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5698,33 +2588,25 @@ func (ec *executionContext) fieldContext_Mutation_moveOrganization(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_createOrganizationAccount(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createOrganizationAccount(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateOrganizationAccount(rctx, fc.Args["rootOrgID"].(int), fc.Args["input"].(ent.CreateUserInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.User)
-	fc.Result = res
-	return ec.marshalOUser2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUser(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createOrganizationAccount(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateOrganizationAccount(ctx, fc.Args["rootOrgID"].(int), fc.Args["input"].(ent.CreateUserInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
+			return ec.marshalOUser2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUser(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createOrganizationAccount(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5732,73 +2614,7 @@ func (ec *executionContext) fieldContext_Mutation_createOrganizationAccount(ctx 
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_User_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_User_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_User_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_User_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_User_updatedAt(ctx, field)
-			case "deletedAt":
-				return ec.fieldContext_User_deletedAt(ctx, field)
-			case "principalName":
-				return ec.fieldContext_User_principalName(ctx, field)
-			case "displayName":
-				return ec.fieldContext_User_displayName(ctx, field)
-			case "userType":
-				return ec.fieldContext_User_userType(ctx, field)
-			case "creationType":
-				return ec.fieldContext_User_creationType(ctx, field)
-			case "registerIP":
-				return ec.fieldContext_User_registerIP(ctx, field)
-			case "status":
-				return ec.fieldContext_User_status(ctx, field)
-			case "comments":
-				return ec.fieldContext_User_comments(ctx, field)
-			case "avatar":
-				return ec.fieldContext_User_avatar(ctx, field)
-			case "gender":
-				return ec.fieldContext_User_gender(ctx, field)
-			case "citizenshipID":
-				return ec.fieldContext_User_citizenshipID(ctx, field)
-			case "firstName":
-				return ec.fieldContext_User_firstName(ctx, field)
-			case "middleName":
-				return ec.fieldContext_User_middleName(ctx, field)
-			case "lastName":
-				return ec.fieldContext_User_lastName(ctx, field)
-			case "lang":
-				return ec.fieldContext_User_lang(ctx, field)
-			case "identities":
-				return ec.fieldContext_User_identities(ctx, field)
-			case "loginProfile":
-				return ec.fieldContext_User_loginProfile(ctx, field)
-			case "devices":
-				return ec.fieldContext_User_devices(ctx, field)
-			case "permissions":
-				return ec.fieldContext_User_permissions(ctx, field)
-			case "oauthClients":
-				return ec.fieldContext_User_oauthClients(ctx, field)
-			case "addresses":
-				return ec.fieldContext_User_addresses(ctx, field)
-			case "citizenship":
-				return ec.fieldContext_User_citizenship(ctx, field)
-			case "userQuota":
-				return ec.fieldContext_User_userQuota(ctx, field)
-			case "isAssignOrgRole":
-				return ec.fieldContext_User_isAssignOrgRole(ctx, field)
-			case "isAllowRevokeRole":
-				return ec.fieldContext_User_isAllowRevokeRole(ctx, field)
-			case "contact":
-				return ec.fieldContext_User_contact(ctx, field)
-			case "orgUserType":
-				return ec.fieldContext_User_orgUserType(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type User", field.Name)
+			return ec.childFields_User(ctx, field)
 		},
 	}
 	defer func() {
@@ -5816,33 +2632,25 @@ func (ec *executionContext) fieldContext_Mutation_createOrganizationAccount(ctx 
 }
 
 func (ec *executionContext) _Mutation_createOrganizationUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createOrganizationUser(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateOrganizationUser(rctx, fc.Args["rootOrgID"].(int), fc.Args["input"].(ent.CreateUserInput), fc.Args["orgUserType"].(*orguser.UserType))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.User)
-	fc.Result = res
-	return ec.marshalOUser2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUser(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createOrganizationUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateOrganizationUser(ctx, fc.Args["rootOrgID"].(int), fc.Args["input"].(ent.CreateUserInput), fc.Args["orgUserType"].(*orguser.UserType))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
+			return ec.marshalOUser2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUser(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createOrganizationUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5850,73 +2658,7 @@ func (ec *executionContext) fieldContext_Mutation_createOrganizationUser(ctx con
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_User_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_User_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_User_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_User_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_User_updatedAt(ctx, field)
-			case "deletedAt":
-				return ec.fieldContext_User_deletedAt(ctx, field)
-			case "principalName":
-				return ec.fieldContext_User_principalName(ctx, field)
-			case "displayName":
-				return ec.fieldContext_User_displayName(ctx, field)
-			case "userType":
-				return ec.fieldContext_User_userType(ctx, field)
-			case "creationType":
-				return ec.fieldContext_User_creationType(ctx, field)
-			case "registerIP":
-				return ec.fieldContext_User_registerIP(ctx, field)
-			case "status":
-				return ec.fieldContext_User_status(ctx, field)
-			case "comments":
-				return ec.fieldContext_User_comments(ctx, field)
-			case "avatar":
-				return ec.fieldContext_User_avatar(ctx, field)
-			case "gender":
-				return ec.fieldContext_User_gender(ctx, field)
-			case "citizenshipID":
-				return ec.fieldContext_User_citizenshipID(ctx, field)
-			case "firstName":
-				return ec.fieldContext_User_firstName(ctx, field)
-			case "middleName":
-				return ec.fieldContext_User_middleName(ctx, field)
-			case "lastName":
-				return ec.fieldContext_User_lastName(ctx, field)
-			case "lang":
-				return ec.fieldContext_User_lang(ctx, field)
-			case "identities":
-				return ec.fieldContext_User_identities(ctx, field)
-			case "loginProfile":
-				return ec.fieldContext_User_loginProfile(ctx, field)
-			case "devices":
-				return ec.fieldContext_User_devices(ctx, field)
-			case "permissions":
-				return ec.fieldContext_User_permissions(ctx, field)
-			case "oauthClients":
-				return ec.fieldContext_User_oauthClients(ctx, field)
-			case "addresses":
-				return ec.fieldContext_User_addresses(ctx, field)
-			case "citizenship":
-				return ec.fieldContext_User_citizenship(ctx, field)
-			case "userQuota":
-				return ec.fieldContext_User_userQuota(ctx, field)
-			case "isAssignOrgRole":
-				return ec.fieldContext_User_isAssignOrgRole(ctx, field)
-			case "isAllowRevokeRole":
-				return ec.fieldContext_User_isAllowRevokeRole(ctx, field)
-			case "contact":
-				return ec.fieldContext_User_contact(ctx, field)
-			case "orgUserType":
-				return ec.fieldContext_User_orgUserType(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type User", field.Name)
+			return ec.childFields_User(ctx, field)
 		},
 	}
 	defer func() {
@@ -5934,36 +2676,25 @@ func (ec *executionContext) fieldContext_Mutation_createOrganizationUser(ctx con
 }
 
 func (ec *executionContext) _Mutation_allotOrganizationUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_allotOrganizationUser(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AllotOrganizationUser(rctx, fc.Args["input"].(ent.CreateOrgUserInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_allotOrganizationUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AllotOrganizationUser(ctx, fc.Args["input"].(ent.CreateOrgUserInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_allotOrganizationUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -5989,36 +2720,25 @@ func (ec *executionContext) fieldContext_Mutation_allotOrganizationUser(ctx cont
 }
 
 func (ec *executionContext) _Mutation_removeOrganizationUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_removeOrganizationUser(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().RemoveOrganizationUser(rctx, fc.Args["orgID"].(int), fc.Args["userID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_removeOrganizationUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RemoveOrganizationUser(ctx, fc.Args["orgID"].(int), fc.Args["userID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_removeOrganizationUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6044,33 +2764,25 @@ func (ec *executionContext) fieldContext_Mutation_removeOrganizationUser(ctx con
 }
 
 func (ec *executionContext) _Mutation_updateUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateUser(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateUser(rctx, fc.Args["userID"].(int), fc.Args["input"].(ent.UpdateUserInput), fc.Args["contact"].(*ent.UpdateUserAddrInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.User)
-	fc.Result = res
-	return ec.marshalOUser2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUser(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateUser(ctx, fc.Args["userID"].(int), fc.Args["input"].(ent.UpdateUserInput), fc.Args["contact"].(*ent.UpdateUserAddrInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
+			return ec.marshalOUser2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUser(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6078,73 +2790,7 @@ func (ec *executionContext) fieldContext_Mutation_updateUser(ctx context.Context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_User_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_User_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_User_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_User_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_User_updatedAt(ctx, field)
-			case "deletedAt":
-				return ec.fieldContext_User_deletedAt(ctx, field)
-			case "principalName":
-				return ec.fieldContext_User_principalName(ctx, field)
-			case "displayName":
-				return ec.fieldContext_User_displayName(ctx, field)
-			case "userType":
-				return ec.fieldContext_User_userType(ctx, field)
-			case "creationType":
-				return ec.fieldContext_User_creationType(ctx, field)
-			case "registerIP":
-				return ec.fieldContext_User_registerIP(ctx, field)
-			case "status":
-				return ec.fieldContext_User_status(ctx, field)
-			case "comments":
-				return ec.fieldContext_User_comments(ctx, field)
-			case "avatar":
-				return ec.fieldContext_User_avatar(ctx, field)
-			case "gender":
-				return ec.fieldContext_User_gender(ctx, field)
-			case "citizenshipID":
-				return ec.fieldContext_User_citizenshipID(ctx, field)
-			case "firstName":
-				return ec.fieldContext_User_firstName(ctx, field)
-			case "middleName":
-				return ec.fieldContext_User_middleName(ctx, field)
-			case "lastName":
-				return ec.fieldContext_User_lastName(ctx, field)
-			case "lang":
-				return ec.fieldContext_User_lang(ctx, field)
-			case "identities":
-				return ec.fieldContext_User_identities(ctx, field)
-			case "loginProfile":
-				return ec.fieldContext_User_loginProfile(ctx, field)
-			case "devices":
-				return ec.fieldContext_User_devices(ctx, field)
-			case "permissions":
-				return ec.fieldContext_User_permissions(ctx, field)
-			case "oauthClients":
-				return ec.fieldContext_User_oauthClients(ctx, field)
-			case "addresses":
-				return ec.fieldContext_User_addresses(ctx, field)
-			case "citizenship":
-				return ec.fieldContext_User_citizenship(ctx, field)
-			case "userQuota":
-				return ec.fieldContext_User_userQuota(ctx, field)
-			case "isAssignOrgRole":
-				return ec.fieldContext_User_isAssignOrgRole(ctx, field)
-			case "isAllowRevokeRole":
-				return ec.fieldContext_User_isAllowRevokeRole(ctx, field)
-			case "contact":
-				return ec.fieldContext_User_contact(ctx, field)
-			case "orgUserType":
-				return ec.fieldContext_User_orgUserType(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type User", field.Name)
+			return ec.childFields_User(ctx, field)
 		},
 	}
 	defer func() {
@@ -6162,33 +2808,25 @@ func (ec *executionContext) fieldContext_Mutation_updateUser(ctx context.Context
 }
 
 func (ec *executionContext) _Mutation_updateLoginProfile(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateLoginProfile(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateLoginProfile(rctx, fc.Args["userID"].(int), fc.Args["input"].(ent.UpdateUserLoginProfileInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.UserLoginProfile)
-	fc.Result = res
-	return ec.marshalOUserLoginProfile2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserLoginProfile(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateLoginProfile(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateLoginProfile(ctx, fc.Args["userID"].(int), fc.Args["input"].(ent.UpdateUserLoginProfileInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.UserLoginProfile) graphql.Marshaler {
+			return ec.marshalOUserLoginProfile2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserLoginProfile(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateLoginProfile(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6196,39 +2834,7 @@ func (ec *executionContext) fieldContext_Mutation_updateLoginProfile(ctx context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_UserLoginProfile_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_UserLoginProfile_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_UserLoginProfile_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_UserLoginProfile_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_UserLoginProfile_updatedAt(ctx, field)
-			case "userID":
-				return ec.fieldContext_UserLoginProfile_userID(ctx, field)
-			case "lastLoginIP":
-				return ec.fieldContext_UserLoginProfile_lastLoginIP(ctx, field)
-			case "lastLoginAt":
-				return ec.fieldContext_UserLoginProfile_lastLoginAt(ctx, field)
-			case "canLogin":
-				return ec.fieldContext_UserLoginProfile_canLogin(ctx, field)
-			case "setKind":
-				return ec.fieldContext_UserLoginProfile_setKind(ctx, field)
-			case "passwordReset":
-				return ec.fieldContext_UserLoginProfile_passwordReset(ctx, field)
-			case "verifyDevice":
-				return ec.fieldContext_UserLoginProfile_verifyDevice(ctx, field)
-			case "mfaEnabled":
-				return ec.fieldContext_UserLoginProfile_mfaEnabled(ctx, field)
-			case "mfaStatus":
-				return ec.fieldContext_UserLoginProfile_mfaStatus(ctx, field)
-			case "user":
-				return ec.fieldContext_UserLoginProfile_user(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type UserLoginProfile", field.Name)
+			return ec.childFields_UserLoginProfile(ctx, field)
 		},
 	}
 	defer func() {
@@ -6246,36 +2852,25 @@ func (ec *executionContext) fieldContext_Mutation_updateLoginProfile(ctx context
 }
 
 func (ec *executionContext) _Mutation_deleteUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteUser(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteUser(rctx, fc.Args["userID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteUser(ctx, fc.Args["userID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6301,33 +2896,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteUser(ctx context.Context
 }
 
 func (ec *executionContext) _Mutation_bindUserIdentity(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_bindUserIdentity(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().BindUserIdentity(rctx, fc.Args["input"].(ent.CreateUserIdentityInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.UserIdentity)
-	fc.Result = res
-	return ec.marshalOUserIdentity2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserIdentity(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_bindUserIdentity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().BindUserIdentity(ctx, fc.Args["input"].(ent.CreateUserIdentityInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.UserIdentity) graphql.Marshaler {
+			return ec.marshalOUserIdentity2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserIdentity(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_bindUserIdentity(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6335,31 +2922,7 @@ func (ec *executionContext) fieldContext_Mutation_bindUserIdentity(ctx context.C
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_UserIdentity_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_UserIdentity_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_UserIdentity_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_UserIdentity_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_UserIdentity_updatedAt(ctx, field)
-			case "userID":
-				return ec.fieldContext_UserIdentity_userID(ctx, field)
-			case "kind":
-				return ec.fieldContext_UserIdentity_kind(ctx, field)
-			case "code":
-				return ec.fieldContext_UserIdentity_code(ctx, field)
-			case "codeExtend":
-				return ec.fieldContext_UserIdentity_codeExtend(ctx, field)
-			case "status":
-				return ec.fieldContext_UserIdentity_status(ctx, field)
-			case "user":
-				return ec.fieldContext_UserIdentity_user(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type UserIdentity", field.Name)
+			return ec.childFields_UserIdentity(ctx, field)
 		},
 	}
 	defer func() {
@@ -6377,36 +2940,25 @@ func (ec *executionContext) fieldContext_Mutation_bindUserIdentity(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_deleteUserIdentity(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteUserIdentity(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteUserIdentity(rctx, fc.Args["id"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteUserIdentity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteUserIdentity(ctx, fc.Args["id"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteUserIdentity(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6432,36 +2984,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteUserIdentity(ctx context
 }
 
 func (ec *executionContext) _Mutation_changePassword(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_changePassword(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().ChangePassword(rctx, fc.Args["oldPwd"].(string), fc.Args["newPwd"].(string))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_changePassword(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().ChangePassword(ctx, fc.Args["oldPwd"].(string), fc.Args["newPwd"].(string))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_changePassword(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6487,36 +3028,25 @@ func (ec *executionContext) fieldContext_Mutation_changePassword(ctx context.Con
 }
 
 func (ec *executionContext) _Mutation_resetUserPasswordByEmail(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_resetUserPasswordByEmail(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().ResetUserPasswordByEmail(rctx, fc.Args["userId"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_resetUserPasswordByEmail(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().ResetUserPasswordByEmail(ctx, fc.Args["userId"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_resetUserPasswordByEmail(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6542,33 +3072,25 @@ func (ec *executionContext) fieldContext_Mutation_resetUserPasswordByEmail(ctx c
 }
 
 func (ec *executionContext) _Mutation_createApp(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createApp(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateApp(rctx, fc.Args["input"].(ent.CreateAppInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.App)
-	fc.Result = res
-	return ec.marshalOApp2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐApp(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createApp(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateApp(ctx, fc.Args["input"].(ent.CreateAppInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.App) graphql.Marshaler {
+			return ec.marshalOApp2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐApp(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createApp(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6576,59 +3098,7 @@ func (ec *executionContext) fieldContext_Mutation_createApp(ctx context.Context,
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_App_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_App_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_App_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_App_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_App_updatedAt(ctx, field)
-			case "name":
-				return ec.fieldContext_App_name(ctx, field)
-			case "code":
-				return ec.fieldContext_App_code(ctx, field)
-			case "kind":
-				return ec.fieldContext_App_kind(ctx, field)
-			case "redirectURI":
-				return ec.fieldContext_App_redirectURI(ctx, field)
-			case "appKey":
-				return ec.fieldContext_App_appKey(ctx, field)
-			case "appSecret":
-				return ec.fieldContext_App_appSecret(ctx, field)
-			case "scopes":
-				return ec.fieldContext_App_scopes(ctx, field)
-			case "tokenValidity":
-				return ec.fieldContext_App_tokenValidity(ctx, field)
-			case "refreshTokenValidity":
-				return ec.fieldContext_App_refreshTokenValidity(ctx, field)
-			case "logo":
-				return ec.fieldContext_App_logo(ctx, field)
-			case "comments":
-				return ec.fieldContext_App_comments(ctx, field)
-			case "status":
-				return ec.fieldContext_App_status(ctx, field)
-			case "menus":
-				return ec.fieldContext_App_menus(ctx, field)
-			case "actions":
-				return ec.fieldContext_App_actions(ctx, field)
-			case "resources":
-				return ec.fieldContext_App_resources(ctx, field)
-			case "roles":
-				return ec.fieldContext_App_roles(ctx, field)
-			case "policies":
-				return ec.fieldContext_App_policies(ctx, field)
-			case "policyViews":
-				return ec.fieldContext_App_policyViews(ctx, field)
-			case "orgs":
-				return ec.fieldContext_App_orgs(ctx, field)
-			case "dicts":
-				return ec.fieldContext_App_dicts(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type App", field.Name)
+			return ec.childFields_App(ctx, field)
 		},
 	}
 	defer func() {
@@ -6646,33 +3116,25 @@ func (ec *executionContext) fieldContext_Mutation_createApp(ctx context.Context,
 }
 
 func (ec *executionContext) _Mutation_updateApp(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateApp(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateApp(rctx, fc.Args["appID"].(int), fc.Args["input"].(ent.UpdateAppInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.App)
-	fc.Result = res
-	return ec.marshalOApp2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐApp(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateApp(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateApp(ctx, fc.Args["appID"].(int), fc.Args["input"].(ent.UpdateAppInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.App) graphql.Marshaler {
+			return ec.marshalOApp2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐApp(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateApp(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6680,59 +3142,7 @@ func (ec *executionContext) fieldContext_Mutation_updateApp(ctx context.Context,
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_App_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_App_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_App_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_App_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_App_updatedAt(ctx, field)
-			case "name":
-				return ec.fieldContext_App_name(ctx, field)
-			case "code":
-				return ec.fieldContext_App_code(ctx, field)
-			case "kind":
-				return ec.fieldContext_App_kind(ctx, field)
-			case "redirectURI":
-				return ec.fieldContext_App_redirectURI(ctx, field)
-			case "appKey":
-				return ec.fieldContext_App_appKey(ctx, field)
-			case "appSecret":
-				return ec.fieldContext_App_appSecret(ctx, field)
-			case "scopes":
-				return ec.fieldContext_App_scopes(ctx, field)
-			case "tokenValidity":
-				return ec.fieldContext_App_tokenValidity(ctx, field)
-			case "refreshTokenValidity":
-				return ec.fieldContext_App_refreshTokenValidity(ctx, field)
-			case "logo":
-				return ec.fieldContext_App_logo(ctx, field)
-			case "comments":
-				return ec.fieldContext_App_comments(ctx, field)
-			case "status":
-				return ec.fieldContext_App_status(ctx, field)
-			case "menus":
-				return ec.fieldContext_App_menus(ctx, field)
-			case "actions":
-				return ec.fieldContext_App_actions(ctx, field)
-			case "resources":
-				return ec.fieldContext_App_resources(ctx, field)
-			case "roles":
-				return ec.fieldContext_App_roles(ctx, field)
-			case "policies":
-				return ec.fieldContext_App_policies(ctx, field)
-			case "policyViews":
-				return ec.fieldContext_App_policyViews(ctx, field)
-			case "orgs":
-				return ec.fieldContext_App_orgs(ctx, field)
-			case "dicts":
-				return ec.fieldContext_App_dicts(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type App", field.Name)
+			return ec.childFields_App(ctx, field)
 		},
 	}
 	defer func() {
@@ -6750,36 +3160,25 @@ func (ec *executionContext) fieldContext_Mutation_updateApp(ctx context.Context,
 }
 
 func (ec *executionContext) _Mutation_deleteApp(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteApp(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteApp(rctx, fc.Args["appID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteApp(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteApp(ctx, fc.Args["appID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteApp(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6805,36 +3204,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteApp(ctx context.Context,
 }
 
 func (ec *executionContext) _Mutation_createAppActions(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createAppActions(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateAppActions(rctx, fc.Args["appID"].(int), fc.Args["input"].([]*ent.CreateAppActionInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.([]*ent.AppAction)
-	fc.Result = res
-	return ec.marshalNAppAction2ᚕᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppAction(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createAppActions(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateAppActions(ctx, fc.Args["appID"].(int), fc.Args["input"].([]*ent.CreateAppActionInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []*ent.AppAction) graphql.Marshaler {
+			return ec.marshalNAppAction2ᚕᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppAction(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createAppActions(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6842,33 +3230,7 @@ func (ec *executionContext) fieldContext_Mutation_createAppActions(ctx context.C
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppAction_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppAction_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppAction_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppAction_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppAction_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppAction_appID(ctx, field)
-			case "name":
-				return ec.fieldContext_AppAction_name(ctx, field)
-			case "kind":
-				return ec.fieldContext_AppAction_kind(ctx, field)
-			case "method":
-				return ec.fieldContext_AppAction_method(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppAction_comments(ctx, field)
-			case "app":
-				return ec.fieldContext_AppAction_app(ctx, field)
-			case "menus":
-				return ec.fieldContext_AppAction_menus(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppAction", field.Name)
+			return ec.childFields_AppAction(ctx, field)
 		},
 	}
 	defer func() {
@@ -6886,33 +3248,25 @@ func (ec *executionContext) fieldContext_Mutation_createAppActions(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_updateAppAction(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateAppAction(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateAppAction(rctx, fc.Args["actionID"].(int), fc.Args["input"].(ent.UpdateAppActionInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppAction)
-	fc.Result = res
-	return ec.marshalOAppAction2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppAction(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateAppAction(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateAppAction(ctx, fc.Args["actionID"].(int), fc.Args["input"].(ent.UpdateAppActionInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppAction) graphql.Marshaler {
+			return ec.marshalOAppAction2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppAction(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateAppAction(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -6920,33 +3274,7 @@ func (ec *executionContext) fieldContext_Mutation_updateAppAction(ctx context.Co
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppAction_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppAction_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppAction_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppAction_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppAction_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppAction_appID(ctx, field)
-			case "name":
-				return ec.fieldContext_AppAction_name(ctx, field)
-			case "kind":
-				return ec.fieldContext_AppAction_kind(ctx, field)
-			case "method":
-				return ec.fieldContext_AppAction_method(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppAction_comments(ctx, field)
-			case "app":
-				return ec.fieldContext_AppAction_app(ctx, field)
-			case "menus":
-				return ec.fieldContext_AppAction_menus(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppAction", field.Name)
+			return ec.childFields_AppAction(ctx, field)
 		},
 	}
 	defer func() {
@@ -6964,36 +3292,25 @@ func (ec *executionContext) fieldContext_Mutation_updateAppAction(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_deleteAppAction(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteAppAction(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteAppAction(rctx, fc.Args["actionID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteAppAction(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteAppAction(ctx, fc.Args["actionID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteAppAction(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7019,33 +3336,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteAppAction(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_createAppPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createAppPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateAppPolicy(rctx, fc.Args["appID"].(int), fc.Args["appPolicyViewID"].(*int), fc.Args["input"].(ent.CreateAppPolicyInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppPolicy)
-	fc.Result = res
-	return ec.marshalOAppPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppPolicy(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createAppPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateAppPolicy(ctx, fc.Args["appID"].(int), fc.Args["appPolicyViewID"].(*int), fc.Args["input"].(ent.CreateAppPolicyInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppPolicy) graphql.Marshaler {
+			return ec.marshalOAppPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppPolicy(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createAppPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7053,43 +3362,7 @@ func (ec *executionContext) fieldContext_Mutation_createAppPolicy(ctx context.Co
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppPolicy_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppPolicy_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppPolicy_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppPolicy_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppPolicy_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppPolicy_appID(ctx, field)
-			case "kind":
-				return ec.fieldContext_AppPolicy_kind(ctx, field)
-			case "name":
-				return ec.fieldContext_AppPolicy_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppPolicy_comments(ctx, field)
-			case "rules":
-				return ec.fieldContext_AppPolicy_rules(ctx, field)
-			case "autoGrant":
-				return ec.fieldContext_AppPolicy_autoGrant(ctx, field)
-			case "status":
-				return ec.fieldContext_AppPolicy_status(ctx, field)
-			case "app":
-				return ec.fieldContext_AppPolicy_app(ctx, field)
-			case "roles":
-				return ec.fieldContext_AppPolicy_roles(ctx, field)
-			case "orgPolicies":
-				return ec.fieldContext_AppPolicy_orgPolicies(ctx, field)
-			case "policyViews":
-				return ec.fieldContext_AppPolicy_policyViews(ctx, field)
-			case "isGrantAppRole":
-				return ec.fieldContext_AppPolicy_isGrantAppRole(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppPolicy", field.Name)
+			return ec.childFields_AppPolicy(ctx, field)
 		},
 	}
 	defer func() {
@@ -7107,33 +3380,25 @@ func (ec *executionContext) fieldContext_Mutation_createAppPolicy(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_updateAppPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateAppPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateAppPolicy(rctx, fc.Args["policyID"].(int), fc.Args["input"].(ent.UpdateAppPolicyInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppPolicy)
-	fc.Result = res
-	return ec.marshalOAppPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppPolicy(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateAppPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateAppPolicy(ctx, fc.Args["policyID"].(int), fc.Args["input"].(ent.UpdateAppPolicyInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppPolicy) graphql.Marshaler {
+			return ec.marshalOAppPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppPolicy(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateAppPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7141,43 +3406,7 @@ func (ec *executionContext) fieldContext_Mutation_updateAppPolicy(ctx context.Co
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppPolicy_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppPolicy_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppPolicy_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppPolicy_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppPolicy_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppPolicy_appID(ctx, field)
-			case "kind":
-				return ec.fieldContext_AppPolicy_kind(ctx, field)
-			case "name":
-				return ec.fieldContext_AppPolicy_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppPolicy_comments(ctx, field)
-			case "rules":
-				return ec.fieldContext_AppPolicy_rules(ctx, field)
-			case "autoGrant":
-				return ec.fieldContext_AppPolicy_autoGrant(ctx, field)
-			case "status":
-				return ec.fieldContext_AppPolicy_status(ctx, field)
-			case "app":
-				return ec.fieldContext_AppPolicy_app(ctx, field)
-			case "roles":
-				return ec.fieldContext_AppPolicy_roles(ctx, field)
-			case "orgPolicies":
-				return ec.fieldContext_AppPolicy_orgPolicies(ctx, field)
-			case "policyViews":
-				return ec.fieldContext_AppPolicy_policyViews(ctx, field)
-			case "isGrantAppRole":
-				return ec.fieldContext_AppPolicy_isGrantAppRole(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppPolicy", field.Name)
+			return ec.childFields_AppPolicy(ctx, field)
 		},
 	}
 	defer func() {
@@ -7195,36 +3424,25 @@ func (ec *executionContext) fieldContext_Mutation_updateAppPolicy(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_deleteAppPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteAppPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteAppPolicy(rctx, fc.Args["policyID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteAppPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteAppPolicy(ctx, fc.Args["policyID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteAppPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7250,36 +3468,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteAppPolicy(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_createAppMenus(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createAppMenus(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateAppMenus(rctx, fc.Args["appID"].(int), fc.Args["input"].([]*ent.CreateAppMenuInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.([]*ent.AppMenu)
-	fc.Result = res
-	return ec.marshalNAppMenu2ᚕᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppMenu(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createAppMenus(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateAppMenus(ctx, fc.Args["appID"].(int), fc.Args["input"].([]*ent.CreateAppMenuInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v []*ent.AppMenu) graphql.Marshaler {
+			return ec.marshalNAppMenu2ᚕᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppMenu(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createAppMenus(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7287,47 +3494,7 @@ func (ec *executionContext) fieldContext_Mutation_createAppMenus(ctx context.Con
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppMenu_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppMenu_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppMenu_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppMenu_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppMenu_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppMenu_appID(ctx, field)
-			case "parentID":
-				return ec.fieldContext_AppMenu_parentID(ctx, field)
-			case "kind":
-				return ec.fieldContext_AppMenu_kind(ctx, field)
-			case "name":
-				return ec.fieldContext_AppMenu_name(ctx, field)
-			case "icon":
-				return ec.fieldContext_AppMenu_icon(ctx, field)
-			case "route":
-				return ec.fieldContext_AppMenu_route(ctx, field)
-			case "actionID":
-				return ec.fieldContext_AppMenu_actionID(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppMenu_comments(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_AppMenu_displaySort(ctx, field)
-			case "status":
-				return ec.fieldContext_AppMenu_status(ctx, field)
-			case "app":
-				return ec.fieldContext_AppMenu_app(ctx, field)
-			case "action":
-				return ec.fieldContext_AppMenu_action(ctx, field)
-			case "parent":
-				return ec.fieldContext_AppMenu_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_AppMenu_children(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppMenu", field.Name)
+			return ec.childFields_AppMenu(ctx, field)
 		},
 	}
 	defer func() {
@@ -7345,33 +3512,25 @@ func (ec *executionContext) fieldContext_Mutation_createAppMenus(ctx context.Con
 }
 
 func (ec *executionContext) _Mutation_updateAppMenu(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateAppMenu(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateAppMenu(rctx, fc.Args["menuID"].(int), fc.Args["input"].(ent.UpdateAppMenuInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppMenu)
-	fc.Result = res
-	return ec.marshalOAppMenu2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppMenu(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateAppMenu(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateAppMenu(ctx, fc.Args["menuID"].(int), fc.Args["input"].(ent.UpdateAppMenuInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppMenu) graphql.Marshaler {
+			return ec.marshalOAppMenu2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppMenu(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateAppMenu(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7379,47 +3538,7 @@ func (ec *executionContext) fieldContext_Mutation_updateAppMenu(ctx context.Cont
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppMenu_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppMenu_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppMenu_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppMenu_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppMenu_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppMenu_appID(ctx, field)
-			case "parentID":
-				return ec.fieldContext_AppMenu_parentID(ctx, field)
-			case "kind":
-				return ec.fieldContext_AppMenu_kind(ctx, field)
-			case "name":
-				return ec.fieldContext_AppMenu_name(ctx, field)
-			case "icon":
-				return ec.fieldContext_AppMenu_icon(ctx, field)
-			case "route":
-				return ec.fieldContext_AppMenu_route(ctx, field)
-			case "actionID":
-				return ec.fieldContext_AppMenu_actionID(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppMenu_comments(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_AppMenu_displaySort(ctx, field)
-			case "status":
-				return ec.fieldContext_AppMenu_status(ctx, field)
-			case "app":
-				return ec.fieldContext_AppMenu_app(ctx, field)
-			case "action":
-				return ec.fieldContext_AppMenu_action(ctx, field)
-			case "parent":
-				return ec.fieldContext_AppMenu_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_AppMenu_children(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppMenu", field.Name)
+			return ec.childFields_AppMenu(ctx, field)
 		},
 	}
 	defer func() {
@@ -7437,36 +3556,25 @@ func (ec *executionContext) fieldContext_Mutation_updateAppMenu(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_moveAppMenu(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_moveAppMenu(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().MoveAppMenu(rctx, fc.Args["sourceID"].(int), fc.Args["targetID"].(int), fc.Args["action"].(model.TreeAction))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_moveAppMenu(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().MoveAppMenu(ctx, fc.Args["sourceID"].(int), fc.Args["targetID"].(int), fc.Args["action"].(model.TreeAction))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_moveAppMenu(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7492,36 +3600,25 @@ func (ec *executionContext) fieldContext_Mutation_moveAppMenu(ctx context.Contex
 }
 
 func (ec *executionContext) _Mutation_deleteAppMenu(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteAppMenu(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteAppMenu(rctx, fc.Args["menuID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteAppMenu(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteAppMenu(ctx, fc.Args["menuID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteAppMenu(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7547,33 +3644,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteAppMenu(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_createAppRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createAppRole(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateAppRole(rctx, fc.Args["appID"].(int), fc.Args["input"].(ent.CreateAppRoleInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppRole)
-	fc.Result = res
-	return ec.marshalOAppRole2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppRole(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createAppRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateAppRole(ctx, fc.Args["appID"].(int), fc.Args["input"].(ent.CreateAppRoleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppRole) graphql.Marshaler {
+			return ec.marshalOAppRole2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppRole(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createAppRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7581,33 +3670,7 @@ func (ec *executionContext) fieldContext_Mutation_createAppRole(ctx context.Cont
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppRole_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppRole_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppRole_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppRole_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppRole_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppRole_appID(ctx, field)
-			case "name":
-				return ec.fieldContext_AppRole_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppRole_comments(ctx, field)
-			case "autoGrant":
-				return ec.fieldContext_AppRole_autoGrant(ctx, field)
-			case "editable":
-				return ec.fieldContext_AppRole_editable(ctx, field)
-			case "app":
-				return ec.fieldContext_AppRole_app(ctx, field)
-			case "policies":
-				return ec.fieldContext_AppRole_policies(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppRole", field.Name)
+			return ec.childFields_AppRole(ctx, field)
 		},
 	}
 	defer func() {
@@ -7625,33 +3688,25 @@ func (ec *executionContext) fieldContext_Mutation_createAppRole(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_updateAppRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateAppRole(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateAppRole(rctx, fc.Args["roleID"].(int), fc.Args["input"].(ent.UpdateAppRoleInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppRole)
-	fc.Result = res
-	return ec.marshalOAppRole2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppRole(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateAppRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateAppRole(ctx, fc.Args["roleID"].(int), fc.Args["input"].(ent.UpdateAppRoleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppRole) graphql.Marshaler {
+			return ec.marshalOAppRole2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppRole(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateAppRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7659,33 +3714,7 @@ func (ec *executionContext) fieldContext_Mutation_updateAppRole(ctx context.Cont
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppRole_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppRole_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppRole_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppRole_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppRole_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppRole_appID(ctx, field)
-			case "name":
-				return ec.fieldContext_AppRole_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppRole_comments(ctx, field)
-			case "autoGrant":
-				return ec.fieldContext_AppRole_autoGrant(ctx, field)
-			case "editable":
-				return ec.fieldContext_AppRole_editable(ctx, field)
-			case "app":
-				return ec.fieldContext_AppRole_app(ctx, field)
-			case "policies":
-				return ec.fieldContext_AppRole_policies(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppRole", field.Name)
+			return ec.childFields_AppRole(ctx, field)
 		},
 	}
 	defer func() {
@@ -7703,36 +3732,25 @@ func (ec *executionContext) fieldContext_Mutation_updateAppRole(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_deleteAppRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteAppRole(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteAppRole(rctx, fc.Args["roleID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteAppRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteAppRole(ctx, fc.Args["roleID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteAppRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7758,33 +3776,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteAppRole(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_createAppDict(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createAppDict(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateAppDict(rctx, fc.Args["appID"].(int), fc.Args["input"].(ent.CreateAppDictInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppDict)
-	fc.Result = res
-	return ec.marshalOAppDict2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppDict(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createAppDict(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateAppDict(ctx, fc.Args["appID"].(int), fc.Args["input"].(ent.CreateAppDictInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppDict) graphql.Marshaler {
+			return ec.marshalOAppDict2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppDict(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createAppDict(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7792,33 +3802,7 @@ func (ec *executionContext) fieldContext_Mutation_createAppDict(ctx context.Cont
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppDict_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppDict_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppDict_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppDict_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppDict_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppDict_appID(ctx, field)
-			case "code":
-				return ec.fieldContext_AppDict_code(ctx, field)
-			case "name":
-				return ec.fieldContext_AppDict_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppDict_comments(ctx, field)
-			case "app":
-				return ec.fieldContext_AppDict_app(ctx, field)
-			case "items":
-				return ec.fieldContext_AppDict_items(ctx, field)
-			case "orgItems":
-				return ec.fieldContext_AppDict_orgItems(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppDict", field.Name)
+			return ec.childFields_AppDict(ctx, field)
 		},
 	}
 	defer func() {
@@ -7836,33 +3820,25 @@ func (ec *executionContext) fieldContext_Mutation_createAppDict(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_updateAppDict(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateAppDict(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateAppDict(rctx, fc.Args["dictID"].(int), fc.Args["input"].(ent.UpdateAppDictInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppDict)
-	fc.Result = res
-	return ec.marshalOAppDict2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppDict(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateAppDict(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateAppDict(ctx, fc.Args["dictID"].(int), fc.Args["input"].(ent.UpdateAppDictInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppDict) graphql.Marshaler {
+			return ec.marshalOAppDict2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppDict(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateAppDict(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7870,33 +3846,7 @@ func (ec *executionContext) fieldContext_Mutation_updateAppDict(ctx context.Cont
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppDict_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppDict_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppDict_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppDict_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppDict_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppDict_appID(ctx, field)
-			case "code":
-				return ec.fieldContext_AppDict_code(ctx, field)
-			case "name":
-				return ec.fieldContext_AppDict_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppDict_comments(ctx, field)
-			case "app":
-				return ec.fieldContext_AppDict_app(ctx, field)
-			case "items":
-				return ec.fieldContext_AppDict_items(ctx, field)
-			case "orgItems":
-				return ec.fieldContext_AppDict_orgItems(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppDict", field.Name)
+			return ec.childFields_AppDict(ctx, field)
 		},
 	}
 	defer func() {
@@ -7914,36 +3864,25 @@ func (ec *executionContext) fieldContext_Mutation_updateAppDict(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_deleteAppDict(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteAppDict(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteAppDict(rctx, fc.Args["dictID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteAppDict(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteAppDict(ctx, fc.Args["dictID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteAppDict(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -7969,33 +3908,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteAppDict(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_createAppDictItem(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createAppDictItem(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateAppDictItem(rctx, fc.Args["dictID"].(int), fc.Args["input"].(ent.CreateAppDictItemInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppDictItem)
-	fc.Result = res
-	return ec.marshalOAppDictItem2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppDictItem(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createAppDictItem(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateAppDictItem(ctx, fc.Args["dictID"].(int), fc.Args["input"].(ent.CreateAppDictItemInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppDictItem) graphql.Marshaler {
+			return ec.marshalOAppDictItem2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppDictItem(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createAppDictItem(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8003,39 +3934,7 @@ func (ec *executionContext) fieldContext_Mutation_createAppDictItem(ctx context.
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppDictItem_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppDictItem_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppDictItem_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppDictItem_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppDictItem_updatedAt(ctx, field)
-			case "orgID":
-				return ec.fieldContext_AppDictItem_orgID(ctx, field)
-			case "dictID":
-				return ec.fieldContext_AppDictItem_dictID(ctx, field)
-			case "refCode":
-				return ec.fieldContext_AppDictItem_refCode(ctx, field)
-			case "code":
-				return ec.fieldContext_AppDictItem_code(ctx, field)
-			case "name":
-				return ec.fieldContext_AppDictItem_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppDictItem_comments(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_AppDictItem_displaySort(ctx, field)
-			case "status":
-				return ec.fieldContext_AppDictItem_status(ctx, field)
-			case "dict":
-				return ec.fieldContext_AppDictItem_dict(ctx, field)
-			case "org":
-				return ec.fieldContext_AppDictItem_org(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppDictItem", field.Name)
+			return ec.childFields_AppDictItem(ctx, field)
 		},
 	}
 	defer func() {
@@ -8053,33 +3952,25 @@ func (ec *executionContext) fieldContext_Mutation_createAppDictItem(ctx context.
 }
 
 func (ec *executionContext) _Mutation_updateAppDictItem(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateAppDictItem(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateAppDictItem(rctx, fc.Args["itemID"].(int), fc.Args["input"].(ent.UpdateAppDictItemInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppDictItem)
-	fc.Result = res
-	return ec.marshalOAppDictItem2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppDictItem(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateAppDictItem(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateAppDictItem(ctx, fc.Args["itemID"].(int), fc.Args["input"].(ent.UpdateAppDictItemInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppDictItem) graphql.Marshaler {
+			return ec.marshalOAppDictItem2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppDictItem(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateAppDictItem(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8087,39 +3978,7 @@ func (ec *executionContext) fieldContext_Mutation_updateAppDictItem(ctx context.
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppDictItem_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppDictItem_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppDictItem_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppDictItem_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppDictItem_updatedAt(ctx, field)
-			case "orgID":
-				return ec.fieldContext_AppDictItem_orgID(ctx, field)
-			case "dictID":
-				return ec.fieldContext_AppDictItem_dictID(ctx, field)
-			case "refCode":
-				return ec.fieldContext_AppDictItem_refCode(ctx, field)
-			case "code":
-				return ec.fieldContext_AppDictItem_code(ctx, field)
-			case "name":
-				return ec.fieldContext_AppDictItem_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppDictItem_comments(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_AppDictItem_displaySort(ctx, field)
-			case "status":
-				return ec.fieldContext_AppDictItem_status(ctx, field)
-			case "dict":
-				return ec.fieldContext_AppDictItem_dict(ctx, field)
-			case "org":
-				return ec.fieldContext_AppDictItem_org(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppDictItem", field.Name)
+			return ec.childFields_AppDictItem(ctx, field)
 		},
 	}
 	defer func() {
@@ -8137,36 +3996,25 @@ func (ec *executionContext) fieldContext_Mutation_updateAppDictItem(ctx context.
 }
 
 func (ec *executionContext) _Mutation_deleteAppDictItem(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteAppDictItem(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteAppDictItem(rctx, fc.Args["itemID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteAppDictItem(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteAppDictItem(ctx, fc.Args["itemID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteAppDictItem(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8192,36 +4040,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteAppDictItem(ctx context.
 }
 
 func (ec *executionContext) _Mutation_moveAppDictItem(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_moveAppDictItem(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().MoveAppDictItem(rctx, fc.Args["sourceID"].(int), fc.Args["targetID"].(int), fc.Args["action"].(model.TreeAction))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_moveAppDictItem(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().MoveAppDictItem(ctx, fc.Args["sourceID"].(int), fc.Args["targetID"].(int), fc.Args["action"].(model.TreeAction))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_moveAppDictItem(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8247,36 +4084,25 @@ func (ec *executionContext) fieldContext_Mutation_moveAppDictItem(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_assignOrganizationAppRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_assignOrganizationAppRole(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AssignOrganizationAppRole(rctx, fc.Args["orgID"].(int), fc.Args["appRoleID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_assignOrganizationAppRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AssignOrganizationAppRole(ctx, fc.Args["orgID"].(int), fc.Args["appRoleID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_assignOrganizationAppRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8302,36 +4128,25 @@ func (ec *executionContext) fieldContext_Mutation_assignOrganizationAppRole(ctx 
 }
 
 func (ec *executionContext) _Mutation_revokeOrganizationAppRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_revokeOrganizationAppRole(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().RevokeOrganizationAppRole(rctx, fc.Args["orgID"].(int), fc.Args["appRoleID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_revokeOrganizationAppRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RevokeOrganizationAppRole(ctx, fc.Args["orgID"].(int), fc.Args["appRoleID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_revokeOrganizationAppRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8357,36 +4172,25 @@ func (ec *executionContext) fieldContext_Mutation_revokeOrganizationAppRole(ctx 
 }
 
 func (ec *executionContext) _Mutation_assignAppRolePolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_assignAppRolePolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AssignAppRolePolicy(rctx, fc.Args["appID"].(int), fc.Args["roleID"].(int), fc.Args["policyIDs"].([]int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_assignAppRolePolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AssignAppRolePolicy(ctx, fc.Args["appID"].(int), fc.Args["roleID"].(int), fc.Args["policyIDs"].([]int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_assignAppRolePolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8412,36 +4216,25 @@ func (ec *executionContext) fieldContext_Mutation_assignAppRolePolicy(ctx contex
 }
 
 func (ec *executionContext) _Mutation_revokeAppRolePolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_revokeAppRolePolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().RevokeAppRolePolicy(rctx, fc.Args["appID"].(int), fc.Args["roleID"].(int), fc.Args["policyIDs"].([]int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_revokeAppRolePolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RevokeAppRolePolicy(ctx, fc.Args["appID"].(int), fc.Args["roleID"].(int), fc.Args["policyIDs"].([]int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_revokeAppRolePolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8467,36 +4260,25 @@ func (ec *executionContext) fieldContext_Mutation_revokeAppRolePolicy(ctx contex
 }
 
 func (ec *executionContext) _Mutation_syncAppRoleToOrg(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_syncAppRoleToOrg(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().SyncAppRoleToOrg(rctx, fc.Args["orgID"].(int), fc.Args["appRoleID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_syncAppRoleToOrg(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SyncAppRoleToOrg(ctx, fc.Args["orgID"].(int), fc.Args["appRoleID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_syncAppRoleToOrg(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8522,36 +4304,25 @@ func (ec *executionContext) fieldContext_Mutation_syncAppRoleToOrg(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_assignOrganizationApp(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_assignOrganizationApp(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AssignOrganizationApp(rctx, fc.Args["orgID"].(int), fc.Args["appID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_assignOrganizationApp(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AssignOrganizationApp(ctx, fc.Args["orgID"].(int), fc.Args["appID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_assignOrganizationApp(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8577,36 +4348,25 @@ func (ec *executionContext) fieldContext_Mutation_assignOrganizationApp(ctx cont
 }
 
 func (ec *executionContext) _Mutation_revokeOrganizationApp(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_revokeOrganizationApp(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().RevokeOrganizationApp(rctx, fc.Args["orgID"].(int), fc.Args["appID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_revokeOrganizationApp(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RevokeOrganizationApp(ctx, fc.Args["orgID"].(int), fc.Args["appID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_revokeOrganizationApp(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8632,36 +4392,25 @@ func (ec *executionContext) fieldContext_Mutation_revokeOrganizationApp(ctx cont
 }
 
 func (ec *executionContext) _Mutation_assignOrganizationAppPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_assignOrganizationAppPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AssignOrganizationAppPolicy(rctx, fc.Args["orgID"].(int), fc.Args["appPolicyID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_assignOrganizationAppPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AssignOrganizationAppPolicy(ctx, fc.Args["orgID"].(int), fc.Args["appPolicyID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_assignOrganizationAppPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8687,36 +4436,25 @@ func (ec *executionContext) fieldContext_Mutation_assignOrganizationAppPolicy(ct
 }
 
 func (ec *executionContext) _Mutation_revokeOrganizationAppPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_revokeOrganizationAppPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().RevokeOrganizationAppPolicy(rctx, fc.Args["orgID"].(int), fc.Args["appPolicyID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_revokeOrganizationAppPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RevokeOrganizationAppPolicy(ctx, fc.Args["orgID"].(int), fc.Args["appPolicyID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_revokeOrganizationAppPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8742,33 +4480,25 @@ func (ec *executionContext) fieldContext_Mutation_revokeOrganizationAppPolicy(ct
 }
 
 func (ec *executionContext) _Mutation_createOrganizationPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createOrganizationPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateOrganizationPolicy(rctx, fc.Args["input"].(ent.CreateOrgPolicyInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.OrgPolicy)
-	fc.Result = res
-	return ec.marshalOOrgPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgPolicy(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createOrganizationPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateOrganizationPolicy(ctx, fc.Args["input"].(ent.CreateOrgPolicyInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.OrgPolicy) graphql.Marshaler {
+			return ec.marshalOOrgPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgPolicy(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createOrganizationPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8776,41 +4506,7 @@ func (ec *executionContext) fieldContext_Mutation_createOrganizationPolicy(ctx c
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_OrgPolicy_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_OrgPolicy_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_OrgPolicy_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_OrgPolicy_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_OrgPolicy_updatedAt(ctx, field)
-			case "orgID":
-				return ec.fieldContext_OrgPolicy_orgID(ctx, field)
-			case "appPolicyID":
-				return ec.fieldContext_OrgPolicy_appPolicyID(ctx, field)
-			case "name":
-				return ec.fieldContext_OrgPolicy_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_OrgPolicy_comments(ctx, field)
-			case "rules":
-				return ec.fieldContext_OrgPolicy_rules(ctx, field)
-			case "org":
-				return ec.fieldContext_OrgPolicy_org(ctx, field)
-			case "permissions":
-				return ec.fieldContext_OrgPolicy_permissions(ctx, field)
-			case "appPolicy":
-				return ec.fieldContext_OrgPolicy_appPolicy(ctx, field)
-			case "app":
-				return ec.fieldContext_OrgPolicy_app(ctx, field)
-			case "isGrantRole":
-				return ec.fieldContext_OrgPolicy_isGrantRole(ctx, field)
-			case "isGrantUser":
-				return ec.fieldContext_OrgPolicy_isGrantUser(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type OrgPolicy", field.Name)
+			return ec.childFields_OrgPolicy(ctx, field)
 		},
 	}
 	defer func() {
@@ -8828,33 +4524,25 @@ func (ec *executionContext) fieldContext_Mutation_createOrganizationPolicy(ctx c
 }
 
 func (ec *executionContext) _Mutation_updateOrganizationPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateOrganizationPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateOrganizationPolicy(rctx, fc.Args["orgPolicyID"].(int), fc.Args["input"].(ent.UpdateOrgPolicyInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.OrgPolicy)
-	fc.Result = res
-	return ec.marshalOOrgPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgPolicy(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateOrganizationPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateOrganizationPolicy(ctx, fc.Args["orgPolicyID"].(int), fc.Args["input"].(ent.UpdateOrgPolicyInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.OrgPolicy) graphql.Marshaler {
+			return ec.marshalOOrgPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgPolicy(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateOrganizationPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8862,41 +4550,7 @@ func (ec *executionContext) fieldContext_Mutation_updateOrganizationPolicy(ctx c
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_OrgPolicy_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_OrgPolicy_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_OrgPolicy_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_OrgPolicy_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_OrgPolicy_updatedAt(ctx, field)
-			case "orgID":
-				return ec.fieldContext_OrgPolicy_orgID(ctx, field)
-			case "appPolicyID":
-				return ec.fieldContext_OrgPolicy_appPolicyID(ctx, field)
-			case "name":
-				return ec.fieldContext_OrgPolicy_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_OrgPolicy_comments(ctx, field)
-			case "rules":
-				return ec.fieldContext_OrgPolicy_rules(ctx, field)
-			case "org":
-				return ec.fieldContext_OrgPolicy_org(ctx, field)
-			case "permissions":
-				return ec.fieldContext_OrgPolicy_permissions(ctx, field)
-			case "appPolicy":
-				return ec.fieldContext_OrgPolicy_appPolicy(ctx, field)
-			case "app":
-				return ec.fieldContext_OrgPolicy_app(ctx, field)
-			case "isGrantRole":
-				return ec.fieldContext_OrgPolicy_isGrantRole(ctx, field)
-			case "isGrantUser":
-				return ec.fieldContext_OrgPolicy_isGrantUser(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type OrgPolicy", field.Name)
+			return ec.childFields_OrgPolicy(ctx, field)
 		},
 	}
 	defer func() {
@@ -8914,36 +4568,25 @@ func (ec *executionContext) fieldContext_Mutation_updateOrganizationPolicy(ctx c
 }
 
 func (ec *executionContext) _Mutation_deleteOrganizationPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteOrganizationPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteOrganizationPolicy(rctx, fc.Args["orgPolicyID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteOrganizationPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteOrganizationPolicy(ctx, fc.Args["orgPolicyID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteOrganizationPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -8969,33 +4612,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteOrganizationPolicy(ctx c
 }
 
 func (ec *executionContext) _Mutation_createRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createRole(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateRole(rctx, fc.Args["input"].(ent.CreateOrgRoleInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.OrgRole)
-	fc.Result = res
-	return ec.marshalOOrgRole2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgRole(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateRole(ctx, fc.Args["input"].(ent.CreateOrgRoleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.OrgRole) graphql.Marshaler {
+			return ec.marshalOOrgRole2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgRole(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9003,31 +4638,7 @@ func (ec *executionContext) fieldContext_Mutation_createRole(ctx context.Context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_OrgRole_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_OrgRole_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_OrgRole_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_OrgRole_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_OrgRole_updatedAt(ctx, field)
-			case "orgID":
-				return ec.fieldContext_OrgRole_orgID(ctx, field)
-			case "kind":
-				return ec.fieldContext_OrgRole_kind(ctx, field)
-			case "name":
-				return ec.fieldContext_OrgRole_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_OrgRole_comments(ctx, field)
-			case "isAppRole":
-				return ec.fieldContext_OrgRole_isAppRole(ctx, field)
-			case "isGrantUser":
-				return ec.fieldContext_OrgRole_isGrantUser(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type OrgRole", field.Name)
+			return ec.childFields_OrgRole(ctx, field)
 		},
 	}
 	defer func() {
@@ -9045,33 +4656,25 @@ func (ec *executionContext) fieldContext_Mutation_createRole(ctx context.Context
 }
 
 func (ec *executionContext) _Mutation_updateRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateRole(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateRole(rctx, fc.Args["roleID"].(int), fc.Args["input"].(ent.UpdateOrgRoleInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.OrgRole)
-	fc.Result = res
-	return ec.marshalOOrgRole2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgRole(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateRole(ctx, fc.Args["roleID"].(int), fc.Args["input"].(ent.UpdateOrgRoleInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.OrgRole) graphql.Marshaler {
+			return ec.marshalOOrgRole2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgRole(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9079,31 +4682,7 @@ func (ec *executionContext) fieldContext_Mutation_updateRole(ctx context.Context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_OrgRole_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_OrgRole_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_OrgRole_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_OrgRole_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_OrgRole_updatedAt(ctx, field)
-			case "orgID":
-				return ec.fieldContext_OrgRole_orgID(ctx, field)
-			case "kind":
-				return ec.fieldContext_OrgRole_kind(ctx, field)
-			case "name":
-				return ec.fieldContext_OrgRole_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_OrgRole_comments(ctx, field)
-			case "isAppRole":
-				return ec.fieldContext_OrgRole_isAppRole(ctx, field)
-			case "isGrantUser":
-				return ec.fieldContext_OrgRole_isGrantUser(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type OrgRole", field.Name)
+			return ec.childFields_OrgRole(ctx, field)
 		},
 	}
 	defer func() {
@@ -9121,36 +4700,25 @@ func (ec *executionContext) fieldContext_Mutation_updateRole(ctx context.Context
 }
 
 func (ec *executionContext) _Mutation_deleteRole(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteRole(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteRole(rctx, fc.Args["roleID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteRole(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteRole(ctx, fc.Args["roleID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteRole(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9176,36 +4744,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteRole(ctx context.Context
 }
 
 func (ec *executionContext) _Mutation_assignRoleUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_assignRoleUser(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AssignRoleUser(rctx, fc.Args["input"].(model.AssignRoleUserInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_assignRoleUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AssignRoleUser(ctx, fc.Args["input"].(model.AssignRoleUserInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_assignRoleUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9231,36 +4788,25 @@ func (ec *executionContext) fieldContext_Mutation_assignRoleUser(ctx context.Con
 }
 
 func (ec *executionContext) _Mutation_revokeRoleUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_revokeRoleUser(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().RevokeRoleUser(rctx, fc.Args["roleID"].(int), fc.Args["userID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_revokeRoleUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RevokeRoleUser(ctx, fc.Args["roleID"].(int), fc.Args["userID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_revokeRoleUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9286,33 +4832,25 @@ func (ec *executionContext) fieldContext_Mutation_revokeRoleUser(ctx context.Con
 }
 
 func (ec *executionContext) _Mutation_grant(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_grant(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().Grant(rctx, fc.Args["input"].(ent.CreatePermissionInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Permission)
-	fc.Result = res
-	return ec.marshalOPermission2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐPermission(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_grant(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().Grant(ctx, fc.Args["input"].(ent.CreatePermissionInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Permission) graphql.Marshaler {
+			return ec.marshalOPermission2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐPermission(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_grant(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9320,45 +4858,7 @@ func (ec *executionContext) fieldContext_Mutation_grant(ctx context.Context, fie
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Permission_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Permission_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Permission_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Permission_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Permission_updatedAt(ctx, field)
-			case "orgID":
-				return ec.fieldContext_Permission_orgID(ctx, field)
-			case "principalKind":
-				return ec.fieldContext_Permission_principalKind(ctx, field)
-			case "userID":
-				return ec.fieldContext_Permission_userID(ctx, field)
-			case "roleID":
-				return ec.fieldContext_Permission_roleID(ctx, field)
-			case "orgPolicyID":
-				return ec.fieldContext_Permission_orgPolicyID(ctx, field)
-			case "startAt":
-				return ec.fieldContext_Permission_startAt(ctx, field)
-			case "endAt":
-				return ec.fieldContext_Permission_endAt(ctx, field)
-			case "status":
-				return ec.fieldContext_Permission_status(ctx, field)
-			case "org":
-				return ec.fieldContext_Permission_org(ctx, field)
-			case "user":
-				return ec.fieldContext_Permission_user(ctx, field)
-			case "role":
-				return ec.fieldContext_Permission_role(ctx, field)
-			case "orgPolicy":
-				return ec.fieldContext_Permission_orgPolicy(ctx, field)
-			case "isAllowRevoke":
-				return ec.fieldContext_Permission_isAllowRevoke(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Permission", field.Name)
+			return ec.childFields_Permission(ctx, field)
 		},
 	}
 	defer func() {
@@ -9376,33 +4876,25 @@ func (ec *executionContext) fieldContext_Mutation_grant(ctx context.Context, fie
 }
 
 func (ec *executionContext) _Mutation_updatePermission(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updatePermission(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdatePermission(rctx, fc.Args["permissionID"].(int), fc.Args["input"].(ent.UpdatePermissionInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Permission)
-	fc.Result = res
-	return ec.marshalOPermission2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐPermission(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updatePermission(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdatePermission(ctx, fc.Args["permissionID"].(int), fc.Args["input"].(ent.UpdatePermissionInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Permission) graphql.Marshaler {
+			return ec.marshalOPermission2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐPermission(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updatePermission(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9410,45 +4902,7 @@ func (ec *executionContext) fieldContext_Mutation_updatePermission(ctx context.C
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Permission_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Permission_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Permission_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Permission_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Permission_updatedAt(ctx, field)
-			case "orgID":
-				return ec.fieldContext_Permission_orgID(ctx, field)
-			case "principalKind":
-				return ec.fieldContext_Permission_principalKind(ctx, field)
-			case "userID":
-				return ec.fieldContext_Permission_userID(ctx, field)
-			case "roleID":
-				return ec.fieldContext_Permission_roleID(ctx, field)
-			case "orgPolicyID":
-				return ec.fieldContext_Permission_orgPolicyID(ctx, field)
-			case "startAt":
-				return ec.fieldContext_Permission_startAt(ctx, field)
-			case "endAt":
-				return ec.fieldContext_Permission_endAt(ctx, field)
-			case "status":
-				return ec.fieldContext_Permission_status(ctx, field)
-			case "org":
-				return ec.fieldContext_Permission_org(ctx, field)
-			case "user":
-				return ec.fieldContext_Permission_user(ctx, field)
-			case "role":
-				return ec.fieldContext_Permission_role(ctx, field)
-			case "orgPolicy":
-				return ec.fieldContext_Permission_orgPolicy(ctx, field)
-			case "isAllowRevoke":
-				return ec.fieldContext_Permission_isAllowRevoke(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Permission", field.Name)
+			return ec.childFields_Permission(ctx, field)
 		},
 	}
 	defer func() {
@@ -9466,36 +4920,25 @@ func (ec *executionContext) fieldContext_Mutation_updatePermission(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_revoke(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_revoke(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().Revoke(rctx, fc.Args["orgID"].(int), fc.Args["permissionID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_revoke(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().Revoke(ctx, fc.Args["orgID"].(int), fc.Args["permissionID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_revoke(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9521,36 +4964,25 @@ func (ec *executionContext) fieldContext_Mutation_revoke(ctx context.Context, fi
 }
 
 func (ec *executionContext) _Mutation_enableMFA(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_enableMFA(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().EnableMfa(rctx, fc.Args["userID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*model.Mfa)
-	fc.Result = res
-	return ec.marshalNMfa2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐMfa(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_enableMFA(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EnableMfa(ctx, fc.Args["userID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *model.Mfa) graphql.Marshaler {
+			return ec.marshalNMfa2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋapiᚋgraphqlᚋmodelᚐMfa(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_enableMFA(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9558,13 +4990,7 @@ func (ec *executionContext) fieldContext_Mutation_enableMFA(ctx context.Context,
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "secret":
-				return ec.fieldContext_Mfa_secret(ctx, field)
-			case "account":
-				return ec.fieldContext_Mfa_account(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Mfa", field.Name)
+			return ec.childFields_Mfa(ctx, field)
 		},
 	}
 	defer func() {
@@ -9582,36 +5008,25 @@ func (ec *executionContext) fieldContext_Mutation_enableMFA(ctx context.Context,
 }
 
 func (ec *executionContext) _Mutation_disableMFA(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_disableMFA(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DisableMfa(rctx, fc.Args["userID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_disableMFA(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DisableMfa(ctx, fc.Args["userID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_disableMFA(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9637,36 +5052,25 @@ func (ec *executionContext) fieldContext_Mutation_disableMFA(ctx context.Context
 }
 
 func (ec *executionContext) _Mutation_sendMFAToUserByEmail(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_sendMFAToUserByEmail(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().SendMFAToUserByEmail(rctx, fc.Args["userID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_sendMFAToUserByEmail(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SendMFAToUserByEmail(ctx, fc.Args["userID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_sendMFAToUserByEmail(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9692,33 +5096,25 @@ func (ec *executionContext) fieldContext_Mutation_sendMFAToUserByEmail(ctx conte
 }
 
 func (ec *executionContext) _Mutation_updateAppRes(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateAppRes(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateAppRes(rctx, fc.Args["appResID"].(int), fc.Args["input"].(ent.UpdateAppResInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppRes)
-	fc.Result = res
-	return ec.marshalOAppRes2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppRes(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateAppRes(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateAppRes(ctx, fc.Args["appResID"].(int), fc.Args["input"].(ent.UpdateAppResInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppRes) graphql.Marshaler {
+			return ec.marshalOAppRes2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppRes(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateAppRes(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9726,29 +5122,7 @@ func (ec *executionContext) fieldContext_Mutation_updateAppRes(ctx context.Conte
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppRes_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppRes_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppRes_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppRes_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppRes_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppRes_appID(ctx, field)
-			case "name":
-				return ec.fieldContext_AppRes_name(ctx, field)
-			case "typeName":
-				return ec.fieldContext_AppRes_typeName(ctx, field)
-			case "arnPattern":
-				return ec.fieldContext_AppRes_arnPattern(ctx, field)
-			case "app":
-				return ec.fieldContext_AppRes_app(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppRes", field.Name)
+			return ec.childFields_AppRes(ctx, field)
 		},
 	}
 	defer func() {
@@ -9766,36 +5140,25 @@ func (ec *executionContext) fieldContext_Mutation_updateAppRes(ctx context.Conte
 }
 
 func (ec *executionContext) _Mutation_recoverOrgUser(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_recoverOrgUser(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().RecoverOrgUser(rctx, fc.Args["userID"].(int), fc.Args["userInput"].(ent.UpdateUserInput), fc.Args["pwdKind"].(userloginprofile.SetKind), fc.Args["pwdInput"].(*ent.CreateUserPasswordInput), fc.Args["contact"].(*ent.UpdateUserAddrInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.User)
-	fc.Result = res
-	return ec.marshalNUser2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUser(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_recoverOrgUser(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().RecoverOrgUser(ctx, fc.Args["userID"].(int), fc.Args["userInput"].(ent.UpdateUserInput), fc.Args["pwdKind"].(userloginprofile.SetKind), fc.Args["pwdInput"].(*ent.CreateUserPasswordInput), fc.Args["contact"].(*ent.UpdateUserAddrInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.User) graphql.Marshaler {
+			return ec.marshalNUser2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUser(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_recoverOrgUser(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9803,73 +5166,7 @@ func (ec *executionContext) fieldContext_Mutation_recoverOrgUser(ctx context.Con
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_User_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_User_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_User_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_User_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_User_updatedAt(ctx, field)
-			case "deletedAt":
-				return ec.fieldContext_User_deletedAt(ctx, field)
-			case "principalName":
-				return ec.fieldContext_User_principalName(ctx, field)
-			case "displayName":
-				return ec.fieldContext_User_displayName(ctx, field)
-			case "userType":
-				return ec.fieldContext_User_userType(ctx, field)
-			case "creationType":
-				return ec.fieldContext_User_creationType(ctx, field)
-			case "registerIP":
-				return ec.fieldContext_User_registerIP(ctx, field)
-			case "status":
-				return ec.fieldContext_User_status(ctx, field)
-			case "comments":
-				return ec.fieldContext_User_comments(ctx, field)
-			case "avatar":
-				return ec.fieldContext_User_avatar(ctx, field)
-			case "gender":
-				return ec.fieldContext_User_gender(ctx, field)
-			case "citizenshipID":
-				return ec.fieldContext_User_citizenshipID(ctx, field)
-			case "firstName":
-				return ec.fieldContext_User_firstName(ctx, field)
-			case "middleName":
-				return ec.fieldContext_User_middleName(ctx, field)
-			case "lastName":
-				return ec.fieldContext_User_lastName(ctx, field)
-			case "lang":
-				return ec.fieldContext_User_lang(ctx, field)
-			case "identities":
-				return ec.fieldContext_User_identities(ctx, field)
-			case "loginProfile":
-				return ec.fieldContext_User_loginProfile(ctx, field)
-			case "devices":
-				return ec.fieldContext_User_devices(ctx, field)
-			case "permissions":
-				return ec.fieldContext_User_permissions(ctx, field)
-			case "oauthClients":
-				return ec.fieldContext_User_oauthClients(ctx, field)
-			case "addresses":
-				return ec.fieldContext_User_addresses(ctx, field)
-			case "citizenship":
-				return ec.fieldContext_User_citizenship(ctx, field)
-			case "userQuota":
-				return ec.fieldContext_User_userQuota(ctx, field)
-			case "isAssignOrgRole":
-				return ec.fieldContext_User_isAssignOrgRole(ctx, field)
-			case "isAllowRevokeRole":
-				return ec.fieldContext_User_isAllowRevokeRole(ctx, field)
-			case "contact":
-				return ec.fieldContext_User_contact(ctx, field)
-			case "orgUserType":
-				return ec.fieldContext_User_orgUserType(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type User", field.Name)
+			return ec.childFields_User(ctx, field)
 		},
 	}
 	defer func() {
@@ -9887,36 +5184,25 @@ func (ec *executionContext) fieldContext_Mutation_recoverOrgUser(ctx context.Con
 }
 
 func (ec *executionContext) _Mutation_createFileSource(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createFileSource(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateFileSource(rctx, fc.Args["input"].(ent.CreateFileSourceInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.FileSource)
-	fc.Result = res
-	return ec.marshalNFileSource2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐFileSource(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createFileSource(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateFileSource(ctx, fc.Args["input"].(ent.CreateFileSourceInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.FileSource) graphql.Marshaler {
+			return ec.marshalNFileSource2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐFileSource(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createFileSource(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -9924,35 +5210,7 @@ func (ec *executionContext) fieldContext_Mutation_createFileSource(ctx context.C
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_FileSource_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_FileSource_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_FileSource_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_FileSource_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_FileSource_updatedAt(ctx, field)
-			case "kind":
-				return ec.fieldContext_FileSource_kind(ctx, field)
-			case "comments":
-				return ec.fieldContext_FileSource_comments(ctx, field)
-			case "endpoint":
-				return ec.fieldContext_FileSource_endpoint(ctx, field)
-			case "endpointImmutable":
-				return ec.fieldContext_FileSource_endpointImmutable(ctx, field)
-			case "stsEndpoint":
-				return ec.fieldContext_FileSource_stsEndpoint(ctx, field)
-			case "region":
-				return ec.fieldContext_FileSource_region(ctx, field)
-			case "bucket":
-				return ec.fieldContext_FileSource_bucket(ctx, field)
-			case "bucketURL":
-				return ec.fieldContext_FileSource_bucketURL(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type FileSource", field.Name)
+			return ec.childFields_FileSource(ctx, field)
 		},
 	}
 	defer func() {
@@ -9970,36 +5228,25 @@ func (ec *executionContext) fieldContext_Mutation_createFileSource(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_updateFileSource(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateFileSource(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateFileSource(rctx, fc.Args["fsID"].(int), fc.Args["input"].(ent.UpdateFileSourceInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.FileSource)
-	fc.Result = res
-	return ec.marshalNFileSource2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐFileSource(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateFileSource(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateFileSource(ctx, fc.Args["fsID"].(int), fc.Args["input"].(ent.UpdateFileSourceInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.FileSource) graphql.Marshaler {
+			return ec.marshalNFileSource2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐFileSource(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateFileSource(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10007,35 +5254,7 @@ func (ec *executionContext) fieldContext_Mutation_updateFileSource(ctx context.C
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_FileSource_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_FileSource_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_FileSource_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_FileSource_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_FileSource_updatedAt(ctx, field)
-			case "kind":
-				return ec.fieldContext_FileSource_kind(ctx, field)
-			case "comments":
-				return ec.fieldContext_FileSource_comments(ctx, field)
-			case "endpoint":
-				return ec.fieldContext_FileSource_endpoint(ctx, field)
-			case "endpointImmutable":
-				return ec.fieldContext_FileSource_endpointImmutable(ctx, field)
-			case "stsEndpoint":
-				return ec.fieldContext_FileSource_stsEndpoint(ctx, field)
-			case "region":
-				return ec.fieldContext_FileSource_region(ctx, field)
-			case "bucket":
-				return ec.fieldContext_FileSource_bucket(ctx, field)
-			case "bucketURL":
-				return ec.fieldContext_FileSource_bucketURL(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type FileSource", field.Name)
+			return ec.childFields_FileSource(ctx, field)
 		},
 	}
 	defer func() {
@@ -10053,36 +5272,25 @@ func (ec *executionContext) fieldContext_Mutation_updateFileSource(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_deleteFileSource(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteFileSource(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteFileSource(rctx, fc.Args["fsID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteFileSource(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteFileSource(ctx, fc.Args["fsID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteFileSource(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10108,36 +5316,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteFileSource(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_createFileIdentity(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createFileIdentity(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateFileIdentity(rctx, fc.Args["input"].(ent.CreateFileIdentityInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.FileIdentity)
-	fc.Result = res
-	return ec.marshalNFileIdentity2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐFileIdentity(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createFileIdentity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateFileIdentity(ctx, fc.Args["input"].(ent.CreateFileIdentityInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.FileIdentity) graphql.Marshaler {
+			return ec.marshalNFileIdentity2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐFileIdentity(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createFileIdentity(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10145,39 +5342,7 @@ func (ec *executionContext) fieldContext_Mutation_createFileIdentity(ctx context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_FileIdentity_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_FileIdentity_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_FileIdentity_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_FileIdentity_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_FileIdentity_updatedAt(ctx, field)
-			case "tenantID":
-				return ec.fieldContext_FileIdentity_tenantID(ctx, field)
-			case "accessKeyID":
-				return ec.fieldContext_FileIdentity_accessKeyID(ctx, field)
-			case "fileSourceID":
-				return ec.fieldContext_FileIdentity_fileSourceID(ctx, field)
-			case "roleArn":
-				return ec.fieldContext_FileIdentity_roleArn(ctx, field)
-			case "policy":
-				return ec.fieldContext_FileIdentity_policy(ctx, field)
-			case "durationSeconds":
-				return ec.fieldContext_FileIdentity_durationSeconds(ctx, field)
-			case "isDefault":
-				return ec.fieldContext_FileIdentity_isDefault(ctx, field)
-			case "comments":
-				return ec.fieldContext_FileIdentity_comments(ctx, field)
-			case "source":
-				return ec.fieldContext_FileIdentity_source(ctx, field)
-			case "org":
-				return ec.fieldContext_FileIdentity_org(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type FileIdentity", field.Name)
+			return ec.childFields_FileIdentity(ctx, field)
 		},
 	}
 	defer func() {
@@ -10195,36 +5360,25 @@ func (ec *executionContext) fieldContext_Mutation_createFileIdentity(ctx context
 }
 
 func (ec *executionContext) _Mutation_updateFileIdentity(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateFileIdentity(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateFileIdentity(rctx, fc.Args["id"].(int), fc.Args["input"].(ent.UpdateFileIdentityInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.FileIdentity)
-	fc.Result = res
-	return ec.marshalNFileIdentity2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐFileIdentity(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateFileIdentity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateFileIdentity(ctx, fc.Args["id"].(int), fc.Args["input"].(ent.UpdateFileIdentityInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.FileIdentity) graphql.Marshaler {
+			return ec.marshalNFileIdentity2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐFileIdentity(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateFileIdentity(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10232,39 +5386,7 @@ func (ec *executionContext) fieldContext_Mutation_updateFileIdentity(ctx context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_FileIdentity_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_FileIdentity_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_FileIdentity_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_FileIdentity_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_FileIdentity_updatedAt(ctx, field)
-			case "tenantID":
-				return ec.fieldContext_FileIdentity_tenantID(ctx, field)
-			case "accessKeyID":
-				return ec.fieldContext_FileIdentity_accessKeyID(ctx, field)
-			case "fileSourceID":
-				return ec.fieldContext_FileIdentity_fileSourceID(ctx, field)
-			case "roleArn":
-				return ec.fieldContext_FileIdentity_roleArn(ctx, field)
-			case "policy":
-				return ec.fieldContext_FileIdentity_policy(ctx, field)
-			case "durationSeconds":
-				return ec.fieldContext_FileIdentity_durationSeconds(ctx, field)
-			case "isDefault":
-				return ec.fieldContext_FileIdentity_isDefault(ctx, field)
-			case "comments":
-				return ec.fieldContext_FileIdentity_comments(ctx, field)
-			case "source":
-				return ec.fieldContext_FileIdentity_source(ctx, field)
-			case "org":
-				return ec.fieldContext_FileIdentity_org(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type FileIdentity", field.Name)
+			return ec.childFields_FileIdentity(ctx, field)
 		},
 	}
 	defer func() {
@@ -10282,36 +5404,25 @@ func (ec *executionContext) fieldContext_Mutation_updateFileIdentity(ctx context
 }
 
 func (ec *executionContext) _Mutation_deleteFileIdentity(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteFileIdentity(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteFileIdentity(rctx, fc.Args["id"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteFileIdentity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteFileIdentity(ctx, fc.Args["id"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteFileIdentity(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10337,36 +5448,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteFileIdentity(ctx context
 }
 
 func (ec *executionContext) _Mutation_setDefaultFileIdentity(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_setDefaultFileIdentity(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().SetDefaultFileIdentity(rctx, fc.Args["identityID"].(int), fc.Args["orgID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_setDefaultFileIdentity(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SetDefaultFileIdentity(ctx, fc.Args["identityID"].(int), fc.Args["orgID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_setDefaultFileIdentity(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10392,36 +5492,25 @@ func (ec *executionContext) fieldContext_Mutation_setDefaultFileIdentity(ctx con
 }
 
 func (ec *executionContext) _Mutation_createOauthClient(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createOauthClient(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateOauthClient(rctx, fc.Args["input"].(ent.CreateOauthClientInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.OauthClient)
-	fc.Result = res
-	return ec.marshalNOauthClient2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOauthClient(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createOauthClient(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateOauthClient(ctx, fc.Args["input"].(ent.CreateOauthClientInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.OauthClient) graphql.Marshaler {
+			return ec.marshalNOauthClient2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOauthClient(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createOauthClient(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10429,35 +5518,7 @@ func (ec *executionContext) fieldContext_Mutation_createOauthClient(ctx context.
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_OauthClient_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_OauthClient_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_OauthClient_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_OauthClient_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_OauthClient_updatedAt(ctx, field)
-			case "name":
-				return ec.fieldContext_OauthClient_name(ctx, field)
-			case "clientID":
-				return ec.fieldContext_OauthClient_clientID(ctx, field)
-			case "clientSecret":
-				return ec.fieldContext_OauthClient_clientSecret(ctx, field)
-			case "grantTypes":
-				return ec.fieldContext_OauthClient_grantTypes(ctx, field)
-			case "userID":
-				return ec.fieldContext_OauthClient_userID(ctx, field)
-			case "lastAuthAt":
-				return ec.fieldContext_OauthClient_lastAuthAt(ctx, field)
-			case "status":
-				return ec.fieldContext_OauthClient_status(ctx, field)
-			case "user":
-				return ec.fieldContext_OauthClient_user(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type OauthClient", field.Name)
+			return ec.childFields_OauthClient(ctx, field)
 		},
 	}
 	defer func() {
@@ -10475,36 +5536,25 @@ func (ec *executionContext) fieldContext_Mutation_createOauthClient(ctx context.
 }
 
 func (ec *executionContext) _Mutation_enableOauthClient(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_enableOauthClient(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().EnableOauthClient(rctx, fc.Args["id"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.OauthClient)
-	fc.Result = res
-	return ec.marshalNOauthClient2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOauthClient(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_enableOauthClient(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EnableOauthClient(ctx, fc.Args["id"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.OauthClient) graphql.Marshaler {
+			return ec.marshalNOauthClient2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOauthClient(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_enableOauthClient(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10512,35 +5562,7 @@ func (ec *executionContext) fieldContext_Mutation_enableOauthClient(ctx context.
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_OauthClient_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_OauthClient_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_OauthClient_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_OauthClient_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_OauthClient_updatedAt(ctx, field)
-			case "name":
-				return ec.fieldContext_OauthClient_name(ctx, field)
-			case "clientID":
-				return ec.fieldContext_OauthClient_clientID(ctx, field)
-			case "clientSecret":
-				return ec.fieldContext_OauthClient_clientSecret(ctx, field)
-			case "grantTypes":
-				return ec.fieldContext_OauthClient_grantTypes(ctx, field)
-			case "userID":
-				return ec.fieldContext_OauthClient_userID(ctx, field)
-			case "lastAuthAt":
-				return ec.fieldContext_OauthClient_lastAuthAt(ctx, field)
-			case "status":
-				return ec.fieldContext_OauthClient_status(ctx, field)
-			case "user":
-				return ec.fieldContext_OauthClient_user(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type OauthClient", field.Name)
+			return ec.childFields_OauthClient(ctx, field)
 		},
 	}
 	defer func() {
@@ -10558,36 +5580,25 @@ func (ec *executionContext) fieldContext_Mutation_enableOauthClient(ctx context.
 }
 
 func (ec *executionContext) _Mutation_disableOauthClient(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_disableOauthClient(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DisableOauthClient(rctx, fc.Args["id"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.OauthClient)
-	fc.Result = res
-	return ec.marshalNOauthClient2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOauthClient(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_disableOauthClient(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DisableOauthClient(ctx, fc.Args["id"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.OauthClient) graphql.Marshaler {
+			return ec.marshalNOauthClient2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOauthClient(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_disableOauthClient(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10595,35 +5606,7 @@ func (ec *executionContext) fieldContext_Mutation_disableOauthClient(ctx context
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_OauthClient_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_OauthClient_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_OauthClient_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_OauthClient_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_OauthClient_updatedAt(ctx, field)
-			case "name":
-				return ec.fieldContext_OauthClient_name(ctx, field)
-			case "clientID":
-				return ec.fieldContext_OauthClient_clientID(ctx, field)
-			case "clientSecret":
-				return ec.fieldContext_OauthClient_clientSecret(ctx, field)
-			case "grantTypes":
-				return ec.fieldContext_OauthClient_grantTypes(ctx, field)
-			case "userID":
-				return ec.fieldContext_OauthClient_userID(ctx, field)
-			case "lastAuthAt":
-				return ec.fieldContext_OauthClient_lastAuthAt(ctx, field)
-			case "status":
-				return ec.fieldContext_OauthClient_status(ctx, field)
-			case "user":
-				return ec.fieldContext_OauthClient_user(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type OauthClient", field.Name)
+			return ec.childFields_OauthClient(ctx, field)
 		},
 	}
 	defer func() {
@@ -10641,36 +5624,25 @@ func (ec *executionContext) fieldContext_Mutation_disableOauthClient(ctx context
 }
 
 func (ec *executionContext) _Mutation_deleteOauthClient(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteOauthClient(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteOauthClient(rctx, fc.Args["id"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteOauthClient(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteOauthClient(ctx, fc.Args["id"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteOauthClient(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10696,36 +5668,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteOauthClient(ctx context.
 }
 
 func (ec *executionContext) _Mutation_saveOrgUserPreference(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_saveOrgUserPreference(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().SaveOrgUserPreference(rctx, fc.Args["input"].(model.OrgUserPreferenceInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.OrgUserPreference)
-	fc.Result = res
-	return ec.marshalNOrgUserPreference2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgUserPreference(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_saveOrgUserPreference(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().SaveOrgUserPreference(ctx, fc.Args["input"].(model.OrgUserPreferenceInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.OrgUserPreference) graphql.Marshaler {
+			return ec.marshalNOrgUserPreference2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐOrgUserPreference(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_saveOrgUserPreference(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10733,35 +5694,7 @@ func (ec *executionContext) fieldContext_Mutation_saveOrgUserPreference(ctx cont
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_OrgUserPreference_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_OrgUserPreference_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_OrgUserPreference_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_OrgUserPreference_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_OrgUserPreference_updatedAt(ctx, field)
-			case "userID":
-				return ec.fieldContext_OrgUserPreference_userID(ctx, field)
-			case "orgID":
-				return ec.fieldContext_OrgUserPreference_orgID(ctx, field)
-			case "menuFavorite":
-				return ec.fieldContext_OrgUserPreference_menuFavorite(ctx, field)
-			case "menuRecent":
-				return ec.fieldContext_OrgUserPreference_menuRecent(ctx, field)
-			case "clientPreferences":
-				return ec.fieldContext_OrgUserPreference_clientPreferences(ctx, field)
-			case "user":
-				return ec.fieldContext_OrgUserPreference_user(ctx, field)
-			case "org":
-				return ec.fieldContext_OrgUserPreference_org(ctx, field)
-			case "clientPreference":
-				return ec.fieldContext_OrgUserPreference_clientPreference(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type OrgUserPreference", field.Name)
+			return ec.childFields_OrgUserPreference(ctx, field)
 		},
 	}
 	defer func() {
@@ -10779,33 +5712,25 @@ func (ec *executionContext) fieldContext_Mutation_saveOrgUserPreference(ctx cont
 }
 
 func (ec *executionContext) _Mutation_createCountry(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createCountry(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateCountry(rctx, fc.Args["input"].(ent.CreateCountryInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Country)
-	fc.Result = res
-	return ec.marshalOCountry2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCountry(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createCountry(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateCountry(ctx, fc.Args["input"].(ent.CreateCountryInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Country) graphql.Marshaler {
+			return ec.marshalOCountry2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCountry(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createCountry(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10813,31 +5738,7 @@ func (ec *executionContext) fieldContext_Mutation_createCountry(ctx context.Cont
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Country_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Country_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Country_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Country_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Country_updatedAt(ctx, field)
-			case "name":
-				return ec.fieldContext_Country_name(ctx, field)
-			case "nameEn":
-				return ec.fieldContext_Country_nameEn(ctx, field)
-			case "code":
-				return ec.fieldContext_Country_code(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_Country_displaySort(ctx, field)
-			case "status":
-				return ec.fieldContext_Country_status(ctx, field)
-			case "regions":
-				return ec.fieldContext_Country_regions(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Country", field.Name)
+			return ec.childFields_Country(ctx, field)
 		},
 	}
 	defer func() {
@@ -10855,33 +5756,25 @@ func (ec *executionContext) fieldContext_Mutation_createCountry(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_updateCountry(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateCountry(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateCountry(rctx, fc.Args["countryID"].(int), fc.Args["input"].(ent.UpdateCountryInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Country)
-	fc.Result = res
-	return ec.marshalOCountry2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCountry(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateCountry(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateCountry(ctx, fc.Args["countryID"].(int), fc.Args["input"].(ent.UpdateCountryInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Country) graphql.Marshaler {
+			return ec.marshalOCountry2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCountry(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateCountry(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10889,31 +5782,7 @@ func (ec *executionContext) fieldContext_Mutation_updateCountry(ctx context.Cont
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Country_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Country_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Country_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Country_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Country_updatedAt(ctx, field)
-			case "name":
-				return ec.fieldContext_Country_name(ctx, field)
-			case "nameEn":
-				return ec.fieldContext_Country_nameEn(ctx, field)
-			case "code":
-				return ec.fieldContext_Country_code(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_Country_displaySort(ctx, field)
-			case "status":
-				return ec.fieldContext_Country_status(ctx, field)
-			case "regions":
-				return ec.fieldContext_Country_regions(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Country", field.Name)
+			return ec.childFields_Country(ctx, field)
 		},
 	}
 	defer func() {
@@ -10931,36 +5800,25 @@ func (ec *executionContext) fieldContext_Mutation_updateCountry(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_deleteCountry(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteCountry(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteCountry(rctx, fc.Args["countryID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteCountry(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteCountry(ctx, fc.Args["countryID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteCountry(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -10986,36 +5844,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteCountry(ctx context.Cont
 }
 
 func (ec *executionContext) _Mutation_moveCountry(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_moveCountry(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().MoveCountry(rctx, fc.Args["sourceID"].(int), fc.Args["targetId"].(int), fc.Args["action"].(model.ListAction))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_moveCountry(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().MoveCountry(ctx, fc.Args["sourceID"].(int), fc.Args["targetId"].(int), fc.Args["action"].(model.ListAction))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_moveCountry(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11041,33 +5888,25 @@ func (ec *executionContext) fieldContext_Mutation_moveCountry(ctx context.Contex
 }
 
 func (ec *executionContext) _Mutation_createRegion(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createRegion(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateRegion(rctx, fc.Args["input"].(ent.CreateRegionInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Region)
-	fc.Result = res
-	return ec.marshalORegion2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐRegion(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createRegion(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateRegion(ctx, fc.Args["input"].(ent.CreateRegionInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Region) graphql.Marshaler {
+			return ec.marshalORegion2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐRegion(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createRegion(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11075,41 +5914,7 @@ func (ec *executionContext) fieldContext_Mutation_createRegion(ctx context.Conte
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Region_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Region_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Region_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Region_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Region_updatedAt(ctx, field)
-			case "parentID":
-				return ec.fieldContext_Region_parentID(ctx, field)
-			case "name":
-				return ec.fieldContext_Region_name(ctx, field)
-			case "nameEn":
-				return ec.fieldContext_Region_nameEn(ctx, field)
-			case "shortCode":
-				return ec.fieldContext_Region_shortCode(ctx, field)
-			case "zipCode":
-				return ec.fieldContext_Region_zipCode(ctx, field)
-			case "countryID":
-				return ec.fieldContext_Region_countryID(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_Region_displaySort(ctx, field)
-			case "status":
-				return ec.fieldContext_Region_status(ctx, field)
-			case "parent":
-				return ec.fieldContext_Region_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_Region_children(ctx, field)
-			case "country":
-				return ec.fieldContext_Region_country(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Region", field.Name)
+			return ec.childFields_Region(ctx, field)
 		},
 	}
 	defer func() {
@@ -11127,33 +5932,25 @@ func (ec *executionContext) fieldContext_Mutation_createRegion(ctx context.Conte
 }
 
 func (ec *executionContext) _Mutation_updateRegion(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateRegion(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateRegion(rctx, fc.Args["regionID"].(int), fc.Args["input"].(ent.UpdateRegionInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Region)
-	fc.Result = res
-	return ec.marshalORegion2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐRegion(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateRegion(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateRegion(ctx, fc.Args["regionID"].(int), fc.Args["input"].(ent.UpdateRegionInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Region) graphql.Marshaler {
+			return ec.marshalORegion2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐRegion(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateRegion(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11161,41 +5958,7 @@ func (ec *executionContext) fieldContext_Mutation_updateRegion(ctx context.Conte
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Region_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Region_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Region_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Region_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Region_updatedAt(ctx, field)
-			case "parentID":
-				return ec.fieldContext_Region_parentID(ctx, field)
-			case "name":
-				return ec.fieldContext_Region_name(ctx, field)
-			case "nameEn":
-				return ec.fieldContext_Region_nameEn(ctx, field)
-			case "shortCode":
-				return ec.fieldContext_Region_shortCode(ctx, field)
-			case "zipCode":
-				return ec.fieldContext_Region_zipCode(ctx, field)
-			case "countryID":
-				return ec.fieldContext_Region_countryID(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_Region_displaySort(ctx, field)
-			case "status":
-				return ec.fieldContext_Region_status(ctx, field)
-			case "parent":
-				return ec.fieldContext_Region_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_Region_children(ctx, field)
-			case "country":
-				return ec.fieldContext_Region_country(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Region", field.Name)
+			return ec.childFields_Region(ctx, field)
 		},
 	}
 	defer func() {
@@ -11213,36 +5976,25 @@ func (ec *executionContext) fieldContext_Mutation_updateRegion(ctx context.Conte
 }
 
 func (ec *executionContext) _Mutation_deleteRegion(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteRegion(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteRegion(rctx, fc.Args["regionID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteRegion(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteRegion(ctx, fc.Args["regionID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteRegion(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11268,36 +6020,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteRegion(ctx context.Conte
 }
 
 func (ec *executionContext) _Mutation_moveRegion(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_moveRegion(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().MoveRegion(rctx, fc.Args["sourceID"].(int), fc.Args["targetId"].(int), fc.Args["action"].(model.TreeAction))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_moveRegion(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().MoveRegion(ctx, fc.Args["sourceID"].(int), fc.Args["targetId"].(int), fc.Args["action"].(model.TreeAction))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_moveRegion(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11323,36 +6064,25 @@ func (ec *executionContext) fieldContext_Mutation_moveRegion(ctx context.Context
 }
 
 func (ec *executionContext) _Mutation_changeOrgUserType(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_changeOrgUserType(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().ChangeOrgUserType(rctx, fc.Args["userID"].(int), fc.Args["orgID"].(int), fc.Args["userType"].(orguser.UserType))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_changeOrgUserType(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().ChangeOrgUserType(ctx, fc.Args["userID"].(int), fc.Args["orgID"].(int), fc.Args["userType"].(orguser.UserType))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_changeOrgUserType(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11378,33 +6108,25 @@ func (ec *executionContext) fieldContext_Mutation_changeOrgUserType(ctx context.
 }
 
 func (ec *executionContext) _Mutation_createCurrency(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createCurrency(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateCurrency(rctx, fc.Args["input"].(ent.CreateCurrencyInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Currency)
-	fc.Result = res
-	return ec.marshalOCurrency2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCurrency(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createCurrency(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateCurrency(ctx, fc.Args["input"].(ent.CreateCurrencyInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Currency) graphql.Marshaler {
+			return ec.marshalOCurrency2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCurrency(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createCurrency(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11412,27 +6134,7 @@ func (ec *executionContext) fieldContext_Mutation_createCurrency(ctx context.Con
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Currency_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Currency_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Currency_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Currency_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Currency_updatedAt(ctx, field)
-			case "code":
-				return ec.fieldContext_Currency_code(ctx, field)
-			case "name":
-				return ec.fieldContext_Currency_name(ctx, field)
-			case "sign":
-				return ec.fieldContext_Currency_sign(ctx, field)
-			case "status":
-				return ec.fieldContext_Currency_status(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Currency", field.Name)
+			return ec.childFields_Currency(ctx, field)
 		},
 	}
 	defer func() {
@@ -11450,33 +6152,25 @@ func (ec *executionContext) fieldContext_Mutation_createCurrency(ctx context.Con
 }
 
 func (ec *executionContext) _Mutation_updateCurrency(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateCurrency(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateCurrency(rctx, fc.Args["currencyID"].(int), fc.Args["input"].(ent.UpdateCurrencyInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Currency)
-	fc.Result = res
-	return ec.marshalOCurrency2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCurrency(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateCurrency(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateCurrency(ctx, fc.Args["currencyID"].(int), fc.Args["input"].(ent.UpdateCurrencyInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Currency) graphql.Marshaler {
+			return ec.marshalOCurrency2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐCurrency(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateCurrency(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11484,27 +6178,7 @@ func (ec *executionContext) fieldContext_Mutation_updateCurrency(ctx context.Con
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Currency_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Currency_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Currency_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Currency_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Currency_updatedAt(ctx, field)
-			case "code":
-				return ec.fieldContext_Currency_code(ctx, field)
-			case "name":
-				return ec.fieldContext_Currency_name(ctx, field)
-			case "sign":
-				return ec.fieldContext_Currency_sign(ctx, field)
-			case "status":
-				return ec.fieldContext_Currency_status(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Currency", field.Name)
+			return ec.childFields_Currency(ctx, field)
 		},
 	}
 	defer func() {
@@ -11522,36 +6196,25 @@ func (ec *executionContext) fieldContext_Mutation_updateCurrency(ctx context.Con
 }
 
 func (ec *executionContext) _Mutation_deleteCurrency(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteCurrency(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteCurrency(rctx, fc.Args["currencyID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteCurrency(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteCurrency(ctx, fc.Args["currencyID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteCurrency(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11577,36 +6240,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteCurrency(ctx context.Con
 }
 
 func (ec *executionContext) _Mutation_autoGrantApp(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_autoGrantApp(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AutoGrantApp(rctx, fc.Args["appCode"].(string), fc.Args["orgID"].(int), fc.Args["userID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_autoGrantApp(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AutoGrantApp(ctx, fc.Args["appCode"].(string), fc.Args["orgID"].(int), fc.Args["userID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_autoGrantApp(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11632,36 +6284,25 @@ func (ec *executionContext) fieldContext_Mutation_autoGrantApp(ctx context.Conte
 }
 
 func (ec *executionContext) _Mutation_createAppPolicyView(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createAppPolicyView(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateAppPolicyView(rctx, fc.Args["input"].(ent.CreateAppPolicyViewInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppPolicyView)
-	fc.Result = res
-	return ec.marshalNAppPolicyView2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppPolicyView(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createAppPolicyView(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateAppPolicyView(ctx, fc.Args["input"].(ent.CreateAppPolicyViewInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppPolicyView) graphql.Marshaler {
+			return ec.marshalNAppPolicyView2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppPolicyView(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createAppPolicyView(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11669,43 +6310,7 @@ func (ec *executionContext) fieldContext_Mutation_createAppPolicyView(ctx contex
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppPolicyView_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppPolicyView_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppPolicyView_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppPolicyView_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppPolicyView_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppPolicyView_appID(ctx, field)
-			case "parentID":
-				return ec.fieldContext_AppPolicyView_parentID(ctx, field)
-			case "kind":
-				return ec.fieldContext_AppPolicyView_kind(ctx, field)
-			case "name":
-				return ec.fieldContext_AppPolicyView_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppPolicyView_comments(ctx, field)
-			case "policyID":
-				return ec.fieldContext_AppPolicyView_policyID(ctx, field)
-			case "path":
-				return ec.fieldContext_AppPolicyView_path(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_AppPolicyView_displaySort(ctx, field)
-			case "app":
-				return ec.fieldContext_AppPolicyView_app(ctx, field)
-			case "appPolicy":
-				return ec.fieldContext_AppPolicyView_appPolicy(ctx, field)
-			case "parent":
-				return ec.fieldContext_AppPolicyView_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_AppPolicyView_children(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppPolicyView", field.Name)
+			return ec.childFields_AppPolicyView(ctx, field)
 		},
 	}
 	defer func() {
@@ -11723,36 +6328,25 @@ func (ec *executionContext) fieldContext_Mutation_createAppPolicyView(ctx contex
 }
 
 func (ec *executionContext) _Mutation_updateAppPolicyView(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateAppPolicyView(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateAppPolicyView(rctx, fc.Args["appPolicyViewID"].(int), fc.Args["input"].(ent.UpdateAppPolicyViewInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.AppPolicyView)
-	fc.Result = res
-	return ec.marshalNAppPolicyView2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppPolicyView(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateAppPolicyView(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateAppPolicyView(ctx, fc.Args["appPolicyViewID"].(int), fc.Args["input"].(ent.UpdateAppPolicyViewInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.AppPolicyView) graphql.Marshaler {
+			return ec.marshalNAppPolicyView2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐAppPolicyView(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateAppPolicyView(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11760,43 +6354,7 @@ func (ec *executionContext) fieldContext_Mutation_updateAppPolicyView(ctx contex
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_AppPolicyView_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_AppPolicyView_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_AppPolicyView_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_AppPolicyView_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_AppPolicyView_updatedAt(ctx, field)
-			case "appID":
-				return ec.fieldContext_AppPolicyView_appID(ctx, field)
-			case "parentID":
-				return ec.fieldContext_AppPolicyView_parentID(ctx, field)
-			case "kind":
-				return ec.fieldContext_AppPolicyView_kind(ctx, field)
-			case "name":
-				return ec.fieldContext_AppPolicyView_name(ctx, field)
-			case "comments":
-				return ec.fieldContext_AppPolicyView_comments(ctx, field)
-			case "policyID":
-				return ec.fieldContext_AppPolicyView_policyID(ctx, field)
-			case "path":
-				return ec.fieldContext_AppPolicyView_path(ctx, field)
-			case "displaySort":
-				return ec.fieldContext_AppPolicyView_displaySort(ctx, field)
-			case "app":
-				return ec.fieldContext_AppPolicyView_app(ctx, field)
-			case "appPolicy":
-				return ec.fieldContext_AppPolicyView_appPolicy(ctx, field)
-			case "parent":
-				return ec.fieldContext_AppPolicyView_parent(ctx, field)
-			case "children":
-				return ec.fieldContext_AppPolicyView_children(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type AppPolicyView", field.Name)
+			return ec.childFields_AppPolicyView(ctx, field)
 		},
 	}
 	defer func() {
@@ -11814,36 +6372,25 @@ func (ec *executionContext) fieldContext_Mutation_updateAppPolicyView(ctx contex
 }
 
 func (ec *executionContext) _Mutation_deleteAppPolicyView(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteAppPolicyView(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteAppPolicyView(rctx, fc.Args["appPolicyViewID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteAppPolicyView(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteAppPolicyView(ctx, fc.Args["appPolicyViewID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteAppPolicyView(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11869,36 +6416,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteAppPolicyView(ctx contex
 }
 
 func (ec *executionContext) _Mutation_moveAppPolicyView(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_moveAppPolicyView(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().MoveAppPolicyView(rctx, fc.Args["sourceID"].(int), fc.Args["targetID"].(int), fc.Args["action"].(model.TreeAction))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_moveAppPolicyView(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().MoveAppPolicyView(ctx, fc.Args["sourceID"].(int), fc.Args["targetID"].(int), fc.Args["action"].(model.TreeAction))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_moveAppPolicyView(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11924,36 +6460,25 @@ func (ec *executionContext) fieldContext_Mutation_moveAppPolicyView(ctx context.
 }
 
 func (ec *executionContext) _Mutation_assignAppRolePolicyView(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_assignAppRolePolicyView(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AssignAppRolePolicyView(rctx, fc.Args["appID"].(int), fc.Args["roleID"].(int), fc.Args["addAppPolicyIDs"].([]int), fc.Args["rmAppPolicyIDs"].([]int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_assignAppRolePolicyView(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AssignAppRolePolicyView(ctx, fc.Args["appID"].(int), fc.Args["roleID"].(int), fc.Args["addAppPolicyIDs"].([]int), fc.Args["rmAppPolicyIDs"].([]int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_assignAppRolePolicyView(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -11979,36 +6504,25 @@ func (ec *executionContext) fieldContext_Mutation_assignAppRolePolicyView(ctx co
 }
 
 func (ec *executionContext) _Mutation_assignOrgUserPolicyView(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_assignOrgUserPolicyView(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AssignOrgUserPolicyView(rctx, fc.Args["orgID"].(int), fc.Args["userID"].(int), fc.Args["addOrgPolicyIDs"].([]int), fc.Args["rmOrgPolicyIDs"].([]int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_assignOrgUserPolicyView(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AssignOrgUserPolicyView(ctx, fc.Args["orgID"].(int), fc.Args["userID"].(int), fc.Args["addOrgPolicyIDs"].([]int), fc.Args["rmOrgPolicyIDs"].([]int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_assignOrgUserPolicyView(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12034,36 +6548,25 @@ func (ec *executionContext) fieldContext_Mutation_assignOrgUserPolicyView(ctx co
 }
 
 func (ec *executionContext) _Mutation_assignOrgRolePolicyView(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_assignOrgRolePolicyView(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().AssignOrgRolePolicyView(rctx, fc.Args["orgID"].(int), fc.Args["roleID"].(int), fc.Args["addOrgPolicyIDs"].([]int), fc.Args["rmOrgPolicyIDs"].([]int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_assignOrgRolePolicyView(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().AssignOrgRolePolicyView(ctx, fc.Args["orgID"].(int), fc.Args["roleID"].(int), fc.Args["addOrgPolicyIDs"].([]int), fc.Args["rmOrgPolicyIDs"].([]int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_assignOrgRolePolicyView(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12089,36 +6592,25 @@ func (ec *executionContext) fieldContext_Mutation_assignOrgRolePolicyView(ctx co
 }
 
 func (ec *executionContext) _Mutation_createQuotaItem(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createQuotaItem(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateQuotaItem(rctx, fc.Args["input"].(ent.CreateQuotaItemInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.QuotaItem)
-	fc.Result = res
-	return ec.marshalNQuotaItem2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐQuotaItem(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createQuotaItem(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateQuotaItem(ctx, fc.Args["input"].(ent.CreateQuotaItemInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.QuotaItem) graphql.Marshaler {
+			return ec.marshalNQuotaItem2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐQuotaItem(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createQuotaItem(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12126,35 +6618,7 @@ func (ec *executionContext) fieldContext_Mutation_createQuotaItem(ctx context.Co
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_QuotaItem_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_QuotaItem_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_QuotaItem_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_QuotaItem_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_QuotaItem_updatedAt(ctx, field)
-			case "code":
-				return ec.fieldContext_QuotaItem_code(ctx, field)
-			case "name":
-				return ec.fieldContext_QuotaItem_name(ctx, field)
-			case "description":
-				return ec.fieldContext_QuotaItem_description(ctx, field)
-			case "resourceType":
-				return ec.fieldContext_QuotaItem_resourceType(ctx, field)
-			case "unit":
-				return ec.fieldContext_QuotaItem_unit(ctx, field)
-			case "active":
-				return ec.fieldContext_QuotaItem_active(ctx, field)
-			case "defaultLimit":
-				return ec.fieldContext_QuotaItem_defaultLimit(ctx, field)
-			case "quota":
-				return ec.fieldContext_QuotaItem_quota(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type QuotaItem", field.Name)
+			return ec.childFields_QuotaItem(ctx, field)
 		},
 	}
 	defer func() {
@@ -12172,36 +6636,25 @@ func (ec *executionContext) fieldContext_Mutation_createQuotaItem(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_updateQuotaItem(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateQuotaItem(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateQuotaItem(rctx, fc.Args["id"].(int), fc.Args["input"].(ent.UpdateQuotaItemInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.QuotaItem)
-	fc.Result = res
-	return ec.marshalNQuotaItem2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐQuotaItem(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateQuotaItem(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateQuotaItem(ctx, fc.Args["id"].(int), fc.Args["input"].(ent.UpdateQuotaItemInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.QuotaItem) graphql.Marshaler {
+			return ec.marshalNQuotaItem2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐQuotaItem(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateQuotaItem(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12209,35 +6662,7 @@ func (ec *executionContext) fieldContext_Mutation_updateQuotaItem(ctx context.Co
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_QuotaItem_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_QuotaItem_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_QuotaItem_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_QuotaItem_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_QuotaItem_updatedAt(ctx, field)
-			case "code":
-				return ec.fieldContext_QuotaItem_code(ctx, field)
-			case "name":
-				return ec.fieldContext_QuotaItem_name(ctx, field)
-			case "description":
-				return ec.fieldContext_QuotaItem_description(ctx, field)
-			case "resourceType":
-				return ec.fieldContext_QuotaItem_resourceType(ctx, field)
-			case "unit":
-				return ec.fieldContext_QuotaItem_unit(ctx, field)
-			case "active":
-				return ec.fieldContext_QuotaItem_active(ctx, field)
-			case "defaultLimit":
-				return ec.fieldContext_QuotaItem_defaultLimit(ctx, field)
-			case "quota":
-				return ec.fieldContext_QuotaItem_quota(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type QuotaItem", field.Name)
+			return ec.childFields_QuotaItem(ctx, field)
 		},
 	}
 	defer func() {
@@ -12255,36 +6680,25 @@ func (ec *executionContext) fieldContext_Mutation_updateQuotaItem(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_deleteQuotaItem(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteQuotaItem(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteQuotaItem(rctx, fc.Args["id"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteQuotaItem(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteQuotaItem(ctx, fc.Args["id"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteQuotaItem(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12310,36 +6724,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteQuotaItem(ctx context.Co
 }
 
 func (ec *executionContext) _Mutation_createQuota(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createQuota(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateQuota(rctx, fc.Args["input"].(ent.CreateQuotaInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Quota)
-	fc.Result = res
-	return ec.marshalNQuota2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐQuota(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createQuota(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateQuota(ctx, fc.Args["input"].(ent.CreateQuotaInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Quota) graphql.Marshaler {
+			return ec.marshalNQuota2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐQuota(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createQuota(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12347,39 +6750,7 @@ func (ec *executionContext) fieldContext_Mutation_createQuota(ctx context.Contex
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Quota_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Quota_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Quota_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Quota_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Quota_updatedAt(ctx, field)
-			case "tenantID":
-				return ec.fieldContext_Quota_tenantID(ctx, field)
-			case "userID":
-				return ec.fieldContext_Quota_userID(ctx, field)
-			case "quotaItemID":
-				return ec.fieldContext_Quota_quotaItemID(ctx, field)
-			case "limit":
-				return ec.fieldContext_Quota_limit(ctx, field)
-			case "used":
-				return ec.fieldContext_Quota_used(ctx, field)
-			case "startAt":
-				return ec.fieldContext_Quota_startAt(ctx, field)
-			case "endAt":
-				return ec.fieldContext_Quota_endAt(ctx, field)
-			case "quotaItem":
-				return ec.fieldContext_Quota_quotaItem(ctx, field)
-			case "quotaOrg":
-				return ec.fieldContext_Quota_quotaOrg(ctx, field)
-			case "quotaUser":
-				return ec.fieldContext_Quota_quotaUser(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Quota", field.Name)
+			return ec.childFields_Quota(ctx, field)
 		},
 	}
 	defer func() {
@@ -12397,36 +6768,25 @@ func (ec *executionContext) fieldContext_Mutation_createQuota(ctx context.Contex
 }
 
 func (ec *executionContext) _Mutation_updateQuota(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateQuota(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateQuota(rctx, fc.Args["id"].(int), fc.Args["input"].(ent.UpdateQuotaInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.Quota)
-	fc.Result = res
-	return ec.marshalNQuota2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐQuota(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateQuota(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateQuota(ctx, fc.Args["id"].(int), fc.Args["input"].(ent.UpdateQuotaInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.Quota) graphql.Marshaler {
+			return ec.marshalNQuota2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐQuota(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateQuota(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12434,39 +6794,7 @@ func (ec *executionContext) fieldContext_Mutation_updateQuota(ctx context.Contex
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_Quota_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_Quota_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_Quota_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_Quota_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_Quota_updatedAt(ctx, field)
-			case "tenantID":
-				return ec.fieldContext_Quota_tenantID(ctx, field)
-			case "userID":
-				return ec.fieldContext_Quota_userID(ctx, field)
-			case "quotaItemID":
-				return ec.fieldContext_Quota_quotaItemID(ctx, field)
-			case "limit":
-				return ec.fieldContext_Quota_limit(ctx, field)
-			case "used":
-				return ec.fieldContext_Quota_used(ctx, field)
-			case "startAt":
-				return ec.fieldContext_Quota_startAt(ctx, field)
-			case "endAt":
-				return ec.fieldContext_Quota_endAt(ctx, field)
-			case "quotaItem":
-				return ec.fieldContext_Quota_quotaItem(ctx, field)
-			case "quotaOrg":
-				return ec.fieldContext_Quota_quotaOrg(ctx, field)
-			case "quotaUser":
-				return ec.fieldContext_Quota_quotaUser(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type Quota", field.Name)
+			return ec.childFields_Quota(ctx, field)
 		},
 	}
 	defer func() {
@@ -12484,36 +6812,25 @@ func (ec *executionContext) fieldContext_Mutation_updateQuota(ctx context.Contex
 }
 
 func (ec *executionContext) _Mutation_deleteQuota(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteQuota(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteQuota(rctx, fc.Args["id"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteQuota(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteQuota(ctx, fc.Args["id"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteQuota(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12539,33 +6856,25 @@ func (ec *executionContext) fieldContext_Mutation_deleteQuota(ctx context.Contex
 }
 
 func (ec *executionContext) _Mutation_createUserPasswordPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_createUserPasswordPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().CreateUserPasswordPolicy(rctx, fc.Args["orgID"].(int), fc.Args["input"].(ent.CreateUserPasswordPolicyInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.UserPasswordPolicy)
-	fc.Result = res
-	return ec.marshalOUserPasswordPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserPasswordPolicy(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_createUserPasswordPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().CreateUserPasswordPolicy(ctx, fc.Args["orgID"].(int), fc.Args["input"].(ent.CreateUserPasswordPolicyInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.UserPasswordPolicy) graphql.Marshaler {
+			return ec.marshalOUserPasswordPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserPasswordPolicy(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_createUserPasswordPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12573,39 +6882,7 @@ func (ec *executionContext) fieldContext_Mutation_createUserPasswordPolicy(ctx c
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_UserPasswordPolicy_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_UserPasswordPolicy_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_UserPasswordPolicy_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_UserPasswordPolicy_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_UserPasswordPolicy_updatedAt(ctx, field)
-			case "tenantID":
-				return ec.fieldContext_UserPasswordPolicy_tenantID(ctx, field)
-			case "length":
-				return ec.fieldContext_UserPasswordPolicy_length(ctx, field)
-			case "includeElement":
-				return ec.fieldContext_UserPasswordPolicy_includeElement(ctx, field)
-			case "includeChar":
-				return ec.fieldContext_UserPasswordPolicy_includeChar(ctx, field)
-			case "allowIncludeUserName":
-				return ec.fieldContext_UserPasswordPolicy_allowIncludeUserName(ctx, field)
-			case "invalidDay":
-				return ec.fieldContext_UserPasswordPolicy_invalidDay(ctx, field)
-			case "invalidLoginLimit":
-				return ec.fieldContext_UserPasswordPolicy_invalidLoginLimit(ctx, field)
-			case "retry":
-				return ec.fieldContext_UserPasswordPolicy_retry(ctx, field)
-			case "captchaTimes":
-				return ec.fieldContext_UserPasswordPolicy_captchaTimes(ctx, field)
-			case "org":
-				return ec.fieldContext_UserPasswordPolicy_org(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type UserPasswordPolicy", field.Name)
+			return ec.childFields_UserPasswordPolicy(ctx, field)
 		},
 	}
 	defer func() {
@@ -12623,33 +6900,25 @@ func (ec *executionContext) fieldContext_Mutation_createUserPasswordPolicy(ctx c
 }
 
 func (ec *executionContext) _Mutation_updateUserPasswordPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateUserPasswordPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateUserPasswordPolicy(rctx, fc.Args["orgID"].(int), fc.Args["input"].(ent.UpdateUserPasswordPolicyInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		return graphql.Null
-	}
-	res := resTmp.(*ent.UserPasswordPolicy)
-	fc.Result = res
-	return ec.marshalOUserPasswordPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserPasswordPolicy(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateUserPasswordPolicy(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateUserPasswordPolicy(ctx, fc.Args["orgID"].(int), fc.Args["input"].(ent.UpdateUserPasswordPolicyInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.UserPasswordPolicy) graphql.Marshaler {
+			return ec.marshalOUserPasswordPolicy2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserPasswordPolicy(ctx, selections, v)
+		},
+		true,
+		false,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateUserPasswordPolicy(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12657,39 +6926,7 @@ func (ec *executionContext) fieldContext_Mutation_updateUserPasswordPolicy(ctx c
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_UserPasswordPolicy_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_UserPasswordPolicy_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_UserPasswordPolicy_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_UserPasswordPolicy_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_UserPasswordPolicy_updatedAt(ctx, field)
-			case "tenantID":
-				return ec.fieldContext_UserPasswordPolicy_tenantID(ctx, field)
-			case "length":
-				return ec.fieldContext_UserPasswordPolicy_length(ctx, field)
-			case "includeElement":
-				return ec.fieldContext_UserPasswordPolicy_includeElement(ctx, field)
-			case "includeChar":
-				return ec.fieldContext_UserPasswordPolicy_includeChar(ctx, field)
-			case "allowIncludeUserName":
-				return ec.fieldContext_UserPasswordPolicy_allowIncludeUserName(ctx, field)
-			case "invalidDay":
-				return ec.fieldContext_UserPasswordPolicy_invalidDay(ctx, field)
-			case "invalidLoginLimit":
-				return ec.fieldContext_UserPasswordPolicy_invalidLoginLimit(ctx, field)
-			case "retry":
-				return ec.fieldContext_UserPasswordPolicy_retry(ctx, field)
-			case "captchaTimes":
-				return ec.fieldContext_UserPasswordPolicy_captchaTimes(ctx, field)
-			case "org":
-				return ec.fieldContext_UserPasswordPolicy_org(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type UserPasswordPolicy", field.Name)
+			return ec.childFields_UserPasswordPolicy(ctx, field)
 		},
 	}
 	defer func() {
@@ -12707,80 +6944,48 @@ func (ec *executionContext) fieldContext_Mutation_updateUserPasswordPolicy(ctx c
 }
 
 func (ec *executionContext) _Mutation_deleteUserPasswordPolicy(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteUserPasswordPolicy(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteUserPasswordPolicy(rctx)
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
-}
-
-func (ec *executionContext) fieldContext_Mutation_deleteUserPasswordPolicy(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type Boolean does not have child fields")
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteUserPasswordPolicy(ctx, field)
 		},
-	}
-	return fc, nil
+		func(ctx context.Context) (any, error) {
+			return ec.Resolvers.Mutation().DeleteUserPasswordPolicy(ctx)
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
+}
+func (ec *executionContext) fieldContext_Mutation_deleteUserPasswordPolicy(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
+	return graphql.NewScalarFieldContext("Mutation", field, true, true, "Boolean")
 }
 
 func (ec *executionContext) _Mutation_updateUserDevice(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_updateUserDevice(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().UpdateUserDevice(rctx, fc.Args["deviceID"].(int), fc.Args["input"].(ent.UpdateUserDeviceInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(*ent.UserDevice)
-	fc.Result = res
-	return ec.marshalNUserDevice2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserDevice(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_updateUserDevice(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().UpdateUserDevice(ctx, fc.Args["deviceID"].(int), fc.Args["input"].(ent.UpdateUserDeviceInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v *ent.UserDevice) graphql.Marshaler {
+			return ec.marshalNUserDevice2ᚖgithubᚗcomᚋwoocoosᚋknockoutᚋentᚐUserDevice(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_updateUserDevice(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12788,39 +6993,7 @@ func (ec *executionContext) fieldContext_Mutation_updateUserDevice(ctx context.C
 		IsMethod:   true,
 		IsResolver: true,
 		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			switch field.Name {
-			case "id":
-				return ec.fieldContext_UserDevice_id(ctx, field)
-			case "createdBy":
-				return ec.fieldContext_UserDevice_createdBy(ctx, field)
-			case "createdAt":
-				return ec.fieldContext_UserDevice_createdAt(ctx, field)
-			case "updatedBy":
-				return ec.fieldContext_UserDevice_updatedBy(ctx, field)
-			case "updatedAt":
-				return ec.fieldContext_UserDevice_updatedAt(ctx, field)
-			case "userID":
-				return ec.fieldContext_UserDevice_userID(ctx, field)
-			case "deviceUID":
-				return ec.fieldContext_UserDevice_deviceUID(ctx, field)
-			case "deviceName":
-				return ec.fieldContext_UserDevice_deviceName(ctx, field)
-			case "systemName":
-				return ec.fieldContext_UserDevice_systemName(ctx, field)
-			case "systemVersion":
-				return ec.fieldContext_UserDevice_systemVersion(ctx, field)
-			case "appVersion":
-				return ec.fieldContext_UserDevice_appVersion(ctx, field)
-			case "deviceModel":
-				return ec.fieldContext_UserDevice_deviceModel(ctx, field)
-			case "status":
-				return ec.fieldContext_UserDevice_status(ctx, field)
-			case "comments":
-				return ec.fieldContext_UserDevice_comments(ctx, field)
-			case "user":
-				return ec.fieldContext_UserDevice_user(ctx, field)
-			}
-			return nil, fmt.Errorf("no field named %q was found under type UserDevice", field.Name)
+			return ec.childFields_UserDevice(ctx, field)
 		},
 	}
 	defer func() {
@@ -12838,36 +7011,25 @@ func (ec *executionContext) fieldContext_Mutation_updateUserDevice(ctx context.C
 }
 
 func (ec *executionContext) _Mutation_enableVerifyUserDevice(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_enableVerifyUserDevice(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().EnableVerifyUserDevice(rctx, fc.Args["userID"].(int), fc.Args["enable"].(bool), fc.Args["deviceInfoInput"].(ent.CreateUserDeviceInput))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_enableVerifyUserDevice(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().EnableVerifyUserDevice(ctx, fc.Args["userID"].(int), fc.Args["enable"].(bool), fc.Args["deviceInfoInput"].(ent.CreateUserDeviceInput))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_enableVerifyUserDevice(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12893,36 +7055,25 @@ func (ec *executionContext) fieldContext_Mutation_enableVerifyUserDevice(ctx con
 }
 
 func (ec *executionContext) _Mutation_deleteUserDevice(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	fc, err := ec.fieldContext_Mutation_deleteUserDevice(ctx, field)
-	if err != nil {
-		return graphql.Null
-	}
-	ctx = graphql.WithFieldContext(ctx, fc)
-	defer func() {
-		if r := recover(); r != nil {
-			ec.Error(ctx, ec.Recover(ctx, r))
-			ret = graphql.Null
-		}
-	}()
-	resTmp, err := ec.ResolverMiddleware(ctx, func(rctx context.Context) (any, error) {
-		ctx = rctx // use context from middleware stack in children
-		return ec.resolvers.Mutation().DeleteUserDevice(rctx, fc.Args["userID"].(int), fc.Args["deviceID"].(int))
-	})
-	if err != nil {
-		ec.Error(ctx, err)
-		return graphql.Null
-	}
-	if resTmp == nil {
-		if !graphql.HasFieldError(ctx, fc) {
-			ec.Errorf(ctx, "must not be null")
-		}
-		return graphql.Null
-	}
-	res := resTmp.(bool)
-	fc.Result = res
-	return ec.marshalNBoolean2bool(ctx, field.Selections, res)
+	return graphql.ResolveField(
+		ctx,
+		ec.OperationContext,
+		field,
+		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+			return ec.fieldContext_Mutation_deleteUserDevice(ctx, field)
+		},
+		func(ctx context.Context) (any, error) {
+			fc := graphql.GetFieldContext(ctx)
+			return ec.Resolvers.Mutation().DeleteUserDevice(ctx, fc.Args["userID"].(int), fc.Args["deviceID"].(int))
+		},
+		nil,
+		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
+			return ec.marshalNBoolean2bool(ctx, selections, v)
+		},
+		true,
+		true,
+	)
 }
-
 func (ec *executionContext) fieldContext_Mutation_deleteUserDevice(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	fc = &graphql.FieldContext{
 		Object:     "Mutation",
@@ -12968,7 +7119,7 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 	})
 
 	out := graphql.NewFieldSet(fields)
-	deferred := make(map[string]*graphql.FieldSet)
+	deferred := graphql.NewDeferredGroup(ctx)
 	for i, field := range fields {
 		innerCtx := graphql.WithRootFieldContext(ctx, &graphql.RootFieldContext{
 			Object: field.Name,
@@ -12982,18 +7133,30 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_enableDirectory(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "createRoot":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createRoot(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "createOrganization":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createOrganization(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateOrganization":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateOrganization(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteOrganization":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteOrganization(ctx, field)
@@ -13012,10 +7175,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createOrganizationAccount(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "createOrganizationUser":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createOrganizationUser(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "allotOrganizationUser":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_allotOrganizationUser(ctx, field)
@@ -13034,10 +7203,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateUser(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateLoginProfile":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateLoginProfile(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteUser":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteUser(ctx, field)
@@ -13049,6 +7224,9 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_bindUserIdentity(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteUserIdentity":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteUserIdentity(ctx, field)
@@ -13074,10 +7252,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createApp(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateApp":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateApp(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteApp":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteApp(ctx, field)
@@ -13096,6 +7280,9 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateAppAction(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteAppAction":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteAppAction(ctx, field)
@@ -13107,10 +7294,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createAppPolicy(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateAppPolicy":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateAppPolicy(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteAppPolicy":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteAppPolicy(ctx, field)
@@ -13129,6 +7322,9 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateAppMenu(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "moveAppMenu":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_moveAppMenu(ctx, field)
@@ -13147,10 +7343,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createAppRole(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateAppRole":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateAppRole(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteAppRole":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteAppRole(ctx, field)
@@ -13162,10 +7364,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createAppDict(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateAppDict":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateAppDict(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteAppDict":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteAppDict(ctx, field)
@@ -13177,10 +7385,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createAppDictItem(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateAppDictItem":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateAppDictItem(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteAppDictItem":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteAppDictItem(ctx, field)
@@ -13262,10 +7476,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createOrganizationPolicy(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateOrganizationPolicy":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateOrganizationPolicy(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteOrganizationPolicy":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteOrganizationPolicy(ctx, field)
@@ -13277,10 +7497,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createRole(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateRole":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateRole(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteRole":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteRole(ctx, field)
@@ -13306,10 +7532,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_grant(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updatePermission":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updatePermission(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "revoke":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_revoke(ctx, field)
@@ -13342,6 +7574,9 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateAppRes(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "recoverOrgUser":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_recoverOrgUser(ctx, field)
@@ -13437,10 +7672,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createCountry(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateCountry":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateCountry(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteCountry":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteCountry(ctx, field)
@@ -13459,10 +7700,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createRegion(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateRegion":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateRegion(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteRegion":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteRegion(ctx, field)
@@ -13488,10 +7735,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createCurrency(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateCurrency":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateCurrency(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteCurrency":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteCurrency(ctx, field)
@@ -13601,10 +7854,16 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_createUserPasswordPolicy(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "updateUserPasswordPolicy":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_updateUserPasswordPolicy(ctx, field)
 			})
+			if out.Values[i] == graphql.RequiredNull {
+				out.Invalids++
+			}
 		case "deleteUserPasswordPolicy":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_deleteUserPasswordPolicy(ctx, field)
@@ -13642,15 +7901,9 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 		return graphql.Null
 	}
 
-	atomic.AddInt32(&ec.deferred, int32(len(deferred)))
-
-	for label, dfs := range deferred {
-		ec.processDeferredGroup(graphql.DeferredGroup{
-			Label:    label,
-			Path:     graphql.GetPath(ctx),
-			FieldSet: dfs,
-			Context:  ctx,
-		})
+	if n := len(deferred.Defers); n > 0 {
+		atomic.AddInt32(&ec.Deferred, int32(min(n, math.MaxInt32)))
+		ec.ProcessDeferredGroup(deferred)
 	}
 
 	return out

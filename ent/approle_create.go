@@ -37,14 +37,6 @@ func (_c *AppRoleCreate) SetCreatedAt(v time.Time) *AppRoleCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *AppRoleCreate) SetNillableCreatedAt(v *time.Time) *AppRoleCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *AppRoleCreate) SetUpdatedBy(v int) *AppRoleCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -221,13 +213,6 @@ func (_c *AppRoleCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *AppRoleCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if approle.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized approle.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := approle.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.AutoGrant(); !ok {
 		v := approle.DefaultAutoGrant
 		_c.mutation.SetAutoGrant(v)
@@ -359,10 +344,6 @@ func (_c *AppRoleCreate) createSpec() (*AppRole, *sqlgraph.CreateSpec) {
 		for _, k := range nodes {
 			edge.Target.Nodes = append(edge.Target.Nodes, k)
 		}
-		createE := &AppRolePolicyCreate{config: _c.config, mutation: newAppRolePolicyMutation(_c.config, OpCreate)}
-		_ = createE.defaults()
-		_, specE := createE.createSpec()
-		edge.Target.Fields = specE.Fields
 		_spec.Edges = append(_spec.Edges, edge)
 	}
 	if nodes := _c.mutation.AppRolePolicyIDs(); len(nodes) > 0 {

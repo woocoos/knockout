@@ -35,14 +35,6 @@ func (_c *AppResCreate) SetCreatedAt(v time.Time) *AppResCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *AppResCreate) SetNillableCreatedAt(v *time.Time) *AppResCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *AppResCreate) SetUpdatedBy(v int) *AppResCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -159,13 +151,6 @@ func (_c *AppResCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *AppResCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if appres.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized appres.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := appres.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.ID(); !ok {
 		if appres.DefaultID == nil {
 			return fmt.Errorf("ent: uninitialized appres.DefaultID (forgotten import ent/runtime?)")

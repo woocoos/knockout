@@ -5,12 +5,11 @@ package generated
 import (
 	"bytes"
 	"context"
-	"errors"
+	"fmt"
 	"sync/atomic"
 
 	"entgo.io/contrib/entgql"
 	"github.com/99designs/gqlgen/graphql"
-	"github.com/99designs/gqlgen/graphql/introspection"
 	gqlparser "github.com/vektah/gqlparser/v2"
 	"github.com/vektah/gqlparser/v2/ast"
 	"github.com/woocoos/knockout/api/graphql/model"
@@ -21,20 +20,10 @@ import (
 
 // NewExecutableSchema creates an ExecutableSchema from the ResolverRoot interface.
 func NewExecutableSchema(cfg Config) graphql.ExecutableSchema {
-	return &executableSchema{
-		schema:     cfg.Schema,
-		resolvers:  cfg.Resolvers,
-		directives: cfg.Directives,
-		complexity: cfg.Complexity,
-	}
+	return &executableSchema{SchemaData: cfg.Schema, Resolvers: cfg.Resolvers, Directives: cfg.Directives, ComplexityRoot: cfg.Complexity}
 }
 
-type Config struct {
-	Schema     *ast.Schema
-	Resolvers  ResolverRoot
-	Directives DirectiveRoot
-	Complexity ComplexityRoot
-}
+type Config = graphql.Config[ResolverRoot, DirectiveRoot, ComplexityRoot]
 
 type ResolverRoot interface {
 	AppDict() AppDictResolver
@@ -1066,6248 +1055,5565 @@ type ComplexityRoot struct {
 	}
 }
 
-type executableSchema struct {
-	schema     *ast.Schema
-	resolvers  ResolverRoot
-	directives DirectiveRoot
-	complexity ComplexityRoot
-}
+type executableSchema graphql.ExecutableSchemaState[ResolverRoot, DirectiveRoot, ComplexityRoot]
 
 func (e *executableSchema) Schema() *ast.Schema {
-	if e.schema != nil {
-		return e.schema
+	if e.SchemaData != nil {
+		return e.SchemaData
 	}
 	return parsedSchema
 }
 
-func (e *executableSchema) Complexity(typeName, field string, childComplexity int, rawArgs map[string]any) (int, bool) {
-	ec := executionContext{nil, e, 0, 0, nil}
+func (e *executableSchema) Complexity(ctx context.Context, typeName, field string, childComplexity int, rawArgs map[string]any) (int, bool) {
+	ec := newExecutionContext(nil, e, nil)
 	_ = ec
 	switch typeName + "." + field {
 
 	case "App.actions":
-		if e.complexity.App.Actions == nil {
+		if e.ComplexityRoot.App.Actions == nil {
 			break
 		}
 
-		args, err := ec.field_App_actions_args(context.TODO(), rawArgs)
+		args, err := ec.field_App_actions_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.App.Actions(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppActionOrder), args["where"].(*ent.AppActionWhereInput)), true
-
+		return e.ComplexityRoot.App.Actions(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppActionOrder), args["where"].(*ent.AppActionWhereInput)), true
 	case "App.appKey":
-		if e.complexity.App.AppKey == nil {
+		if e.ComplexityRoot.App.AppKey == nil {
 			break
 		}
 
-		return e.complexity.App.AppKey(childComplexity), true
-
+		return e.ComplexityRoot.App.AppKey(childComplexity), true
 	case "App.appSecret":
-		if e.complexity.App.AppSecret == nil {
+		if e.ComplexityRoot.App.AppSecret == nil {
 			break
 		}
 
-		return e.complexity.App.AppSecret(childComplexity), true
-
+		return e.ComplexityRoot.App.AppSecret(childComplexity), true
 	case "App.code":
-		if e.complexity.App.Code == nil {
+		if e.ComplexityRoot.App.Code == nil {
 			break
 		}
 
-		return e.complexity.App.Code(childComplexity), true
-
+		return e.ComplexityRoot.App.Code(childComplexity), true
 	case "App.comments":
-		if e.complexity.App.Comments == nil {
+		if e.ComplexityRoot.App.Comments == nil {
 			break
 		}
 
-		return e.complexity.App.Comments(childComplexity), true
-
+		return e.ComplexityRoot.App.Comments(childComplexity), true
 	case "App.createdAt":
-		if e.complexity.App.CreatedAt == nil {
+		if e.ComplexityRoot.App.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.App.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.App.CreatedAt(childComplexity), true
 	case "App.createdBy":
-		if e.complexity.App.CreatedBy == nil {
+		if e.ComplexityRoot.App.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.App.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.App.CreatedBy(childComplexity), true
 	case "App.dicts":
-		if e.complexity.App.Dicts == nil {
+		if e.ComplexityRoot.App.Dicts == nil {
 			break
 		}
 
-		args, err := ec.field_App_dicts_args(context.TODO(), rawArgs)
+		args, err := ec.field_App_dicts_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.App.Dicts(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppDictOrder), args["where"].(*ent.AppDictWhereInput)), true
-
+		return e.ComplexityRoot.App.Dicts(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppDictOrder), args["where"].(*ent.AppDictWhereInput)), true
 	case "App.id":
-		if e.complexity.App.ID == nil {
+		if e.ComplexityRoot.App.ID == nil {
 			break
 		}
 
-		return e.complexity.App.ID(childComplexity), true
-
+		return e.ComplexityRoot.App.ID(childComplexity), true
 	case "App.kind":
-		if e.complexity.App.Kind == nil {
+		if e.ComplexityRoot.App.Kind == nil {
 			break
 		}
 
-		return e.complexity.App.Kind(childComplexity), true
-
+		return e.ComplexityRoot.App.Kind(childComplexity), true
 	case "App.logo":
-		if e.complexity.App.Logo == nil {
+		if e.ComplexityRoot.App.Logo == nil {
 			break
 		}
 
-		return e.complexity.App.Logo(childComplexity), true
-
+		return e.ComplexityRoot.App.Logo(childComplexity), true
 	case "App.menus":
-		if e.complexity.App.Menus == nil {
+		if e.ComplexityRoot.App.Menus == nil {
 			break
 		}
 
-		args, err := ec.field_App_menus_args(context.TODO(), rawArgs)
+		args, err := ec.field_App_menus_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.App.Menus(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppMenuOrder), args["where"].(*ent.AppMenuWhereInput)), true
-
+		return e.ComplexityRoot.App.Menus(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppMenuOrder), args["where"].(*ent.AppMenuWhereInput)), true
 	case "App.name":
-		if e.complexity.App.Name == nil {
+		if e.ComplexityRoot.App.Name == nil {
 			break
 		}
 
-		return e.complexity.App.Name(childComplexity), true
-
+		return e.ComplexityRoot.App.Name(childComplexity), true
 	case "App.orgs":
-		if e.complexity.App.Orgs == nil {
+		if e.ComplexityRoot.App.Orgs == nil {
 			break
 		}
 
-		args, err := ec.field_App_orgs_args(context.TODO(), rawArgs)
+		args, err := ec.field_App_orgs_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.App.Orgs(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgOrder), args["where"].(*ent.OrgWhereInput)), true
-
+		return e.ComplexityRoot.App.Orgs(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgOrder), args["where"].(*ent.OrgWhereInput)), true
 	case "App.policies":
-		if e.complexity.App.Policies == nil {
+		if e.ComplexityRoot.App.Policies == nil {
 			break
 		}
 
-		return e.complexity.App.Policies(childComplexity), true
-
+		return e.ComplexityRoot.App.Policies(childComplexity), true
 	case "App.policyViews":
-		if e.complexity.App.PolicyViews == nil {
+		if e.ComplexityRoot.App.PolicyViews == nil {
 			break
 		}
 
-		return e.complexity.App.PolicyViews(childComplexity), true
-
+		return e.ComplexityRoot.App.PolicyViews(childComplexity), true
 	case "App.redirectURI":
-		if e.complexity.App.RedirectURI == nil {
+		if e.ComplexityRoot.App.RedirectURI == nil {
 			break
 		}
 
-		return e.complexity.App.RedirectURI(childComplexity), true
-
+		return e.ComplexityRoot.App.RedirectURI(childComplexity), true
 	case "App.refreshTokenValidity":
-		if e.complexity.App.RefreshTokenValidity == nil {
+		if e.ComplexityRoot.App.RefreshTokenValidity == nil {
 			break
 		}
 
-		return e.complexity.App.RefreshTokenValidity(childComplexity), true
-
+		return e.ComplexityRoot.App.RefreshTokenValidity(childComplexity), true
 	case "App.resources":
-		if e.complexity.App.Resources == nil {
+		if e.ComplexityRoot.App.Resources == nil {
 			break
 		}
 
-		args, err := ec.field_App_resources_args(context.TODO(), rawArgs)
+		args, err := ec.field_App_resources_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.App.Resources(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppResOrder), args["where"].(*ent.AppResWhereInput)), true
-
+		return e.ComplexityRoot.App.Resources(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppResOrder), args["where"].(*ent.AppResWhereInput)), true
 	case "App.roles":
-		if e.complexity.App.Roles == nil {
+		if e.ComplexityRoot.App.Roles == nil {
 			break
 		}
 
-		return e.complexity.App.Roles(childComplexity), true
-
+		return e.ComplexityRoot.App.Roles(childComplexity), true
 	case "App.scopes":
-		if e.complexity.App.Scopes == nil {
+		if e.ComplexityRoot.App.Scopes == nil {
 			break
 		}
 
-		return e.complexity.App.Scopes(childComplexity), true
-
+		return e.ComplexityRoot.App.Scopes(childComplexity), true
 	case "App.status":
-		if e.complexity.App.Status == nil {
+		if e.ComplexityRoot.App.Status == nil {
 			break
 		}
 
-		return e.complexity.App.Status(childComplexity), true
-
+		return e.ComplexityRoot.App.Status(childComplexity), true
 	case "App.tokenValidity":
-		if e.complexity.App.TokenValidity == nil {
+		if e.ComplexityRoot.App.TokenValidity == nil {
 			break
 		}
 
-		return e.complexity.App.TokenValidity(childComplexity), true
-
+		return e.ComplexityRoot.App.TokenValidity(childComplexity), true
 	case "App.updatedAt":
-		if e.complexity.App.UpdatedAt == nil {
+		if e.ComplexityRoot.App.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.App.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.App.UpdatedAt(childComplexity), true
 	case "App.updatedBy":
-		if e.complexity.App.UpdatedBy == nil {
+		if e.ComplexityRoot.App.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.App.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.App.UpdatedBy(childComplexity), true
 
 	case "AppAction.app":
-		if e.complexity.AppAction.App == nil {
+		if e.ComplexityRoot.AppAction.App == nil {
 			break
 		}
 
-		return e.complexity.AppAction.App(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.App(childComplexity), true
 	case "AppAction.appID":
-		if e.complexity.AppAction.AppID == nil {
+		if e.ComplexityRoot.AppAction.AppID == nil {
 			break
 		}
 
-		return e.complexity.AppAction.AppID(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.AppID(childComplexity), true
 	case "AppAction.comments":
-		if e.complexity.AppAction.Comments == nil {
+		if e.ComplexityRoot.AppAction.Comments == nil {
 			break
 		}
 
-		return e.complexity.AppAction.Comments(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.Comments(childComplexity), true
 	case "AppAction.createdAt":
-		if e.complexity.AppAction.CreatedAt == nil {
+		if e.ComplexityRoot.AppAction.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppAction.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.CreatedAt(childComplexity), true
 	case "AppAction.createdBy":
-		if e.complexity.AppAction.CreatedBy == nil {
+		if e.ComplexityRoot.AppAction.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppAction.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.CreatedBy(childComplexity), true
 	case "AppAction.id":
-		if e.complexity.AppAction.ID == nil {
+		if e.ComplexityRoot.AppAction.ID == nil {
 			break
 		}
 
-		return e.complexity.AppAction.ID(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.ID(childComplexity), true
 	case "AppAction.kind":
-		if e.complexity.AppAction.Kind == nil {
+		if e.ComplexityRoot.AppAction.Kind == nil {
 			break
 		}
 
-		return e.complexity.AppAction.Kind(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.Kind(childComplexity), true
 	case "AppAction.menus":
-		if e.complexity.AppAction.Menus == nil {
+		if e.ComplexityRoot.AppAction.Menus == nil {
 			break
 		}
 
-		return e.complexity.AppAction.Menus(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.Menus(childComplexity), true
 	case "AppAction.method":
-		if e.complexity.AppAction.Method == nil {
+		if e.ComplexityRoot.AppAction.Method == nil {
 			break
 		}
 
-		return e.complexity.AppAction.Method(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.Method(childComplexity), true
 	case "AppAction.name":
-		if e.complexity.AppAction.Name == nil {
+		if e.ComplexityRoot.AppAction.Name == nil {
 			break
 		}
 
-		return e.complexity.AppAction.Name(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.Name(childComplexity), true
 	case "AppAction.updatedAt":
-		if e.complexity.AppAction.UpdatedAt == nil {
+		if e.ComplexityRoot.AppAction.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppAction.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppAction.UpdatedAt(childComplexity), true
 	case "AppAction.updatedBy":
-		if e.complexity.AppAction.UpdatedBy == nil {
+		if e.ComplexityRoot.AppAction.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppAction.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.AppAction.UpdatedBy(childComplexity), true
 
 	case "AppActionConnection.edges":
-		if e.complexity.AppActionConnection.Edges == nil {
+		if e.ComplexityRoot.AppActionConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.AppActionConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.AppActionConnection.Edges(childComplexity), true
 	case "AppActionConnection.pageInfo":
-		if e.complexity.AppActionConnection.PageInfo == nil {
+		if e.ComplexityRoot.AppActionConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.AppActionConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.AppActionConnection.PageInfo(childComplexity), true
 	case "AppActionConnection.totalCount":
-		if e.complexity.AppActionConnection.TotalCount == nil {
+		if e.ComplexityRoot.AppActionConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.AppActionConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.AppActionConnection.TotalCount(childComplexity), true
 
 	case "AppActionEdge.cursor":
-		if e.complexity.AppActionEdge.Cursor == nil {
+		if e.ComplexityRoot.AppActionEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.AppActionEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.AppActionEdge.Cursor(childComplexity), true
 	case "AppActionEdge.node":
-		if e.complexity.AppActionEdge.Node == nil {
+		if e.ComplexityRoot.AppActionEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.AppActionEdge.Node(childComplexity), true
+		return e.ComplexityRoot.AppActionEdge.Node(childComplexity), true
 
 	case "AppConnection.edges":
-		if e.complexity.AppConnection.Edges == nil {
+		if e.ComplexityRoot.AppConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.AppConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.AppConnection.Edges(childComplexity), true
 	case "AppConnection.pageInfo":
-		if e.complexity.AppConnection.PageInfo == nil {
+		if e.ComplexityRoot.AppConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.AppConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.AppConnection.PageInfo(childComplexity), true
 	case "AppConnection.totalCount":
-		if e.complexity.AppConnection.TotalCount == nil {
+		if e.ComplexityRoot.AppConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.AppConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.AppConnection.TotalCount(childComplexity), true
 
 	case "AppDict.app":
-		if e.complexity.AppDict.App == nil {
+		if e.ComplexityRoot.AppDict.App == nil {
 			break
 		}
 
-		return e.complexity.AppDict.App(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.App(childComplexity), true
 	case "AppDict.appID":
-		if e.complexity.AppDict.AppID == nil {
+		if e.ComplexityRoot.AppDict.AppID == nil {
 			break
 		}
 
-		return e.complexity.AppDict.AppID(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.AppID(childComplexity), true
 	case "AppDict.code":
-		if e.complexity.AppDict.Code == nil {
+		if e.ComplexityRoot.AppDict.Code == nil {
 			break
 		}
 
-		return e.complexity.AppDict.Code(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.Code(childComplexity), true
 	case "AppDict.comments":
-		if e.complexity.AppDict.Comments == nil {
+		if e.ComplexityRoot.AppDict.Comments == nil {
 			break
 		}
 
-		return e.complexity.AppDict.Comments(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.Comments(childComplexity), true
 	case "AppDict.createdAt":
-		if e.complexity.AppDict.CreatedAt == nil {
+		if e.ComplexityRoot.AppDict.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppDict.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.CreatedAt(childComplexity), true
 	case "AppDict.createdBy":
-		if e.complexity.AppDict.CreatedBy == nil {
+		if e.ComplexityRoot.AppDict.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppDict.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.CreatedBy(childComplexity), true
 	case "AppDict.id":
-		if e.complexity.AppDict.ID == nil {
+		if e.ComplexityRoot.AppDict.ID == nil {
 			break
 		}
 
-		return e.complexity.AppDict.ID(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.ID(childComplexity), true
 	case "AppDict.items":
-		if e.complexity.AppDict.Items == nil {
+		if e.ComplexityRoot.AppDict.Items == nil {
 			break
 		}
 
-		return e.complexity.AppDict.Items(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.Items(childComplexity), true
 	case "AppDict.name":
-		if e.complexity.AppDict.Name == nil {
+		if e.ComplexityRoot.AppDict.Name == nil {
 			break
 		}
 
-		return e.complexity.AppDict.Name(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.Name(childComplexity), true
 	case "AppDict.orgItems":
-		if e.complexity.AppDict.OrgItems == nil {
+		if e.ComplexityRoot.AppDict.OrgItems == nil {
 			break
 		}
 
-		args, err := ec.field_AppDict_orgItems_args(context.TODO(), rawArgs)
+		args, err := ec.field_AppDict_orgItems_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.AppDict.OrgItems(childComplexity, args["noFilterCode"].(*bool)), true
-
+		return e.ComplexityRoot.AppDict.OrgItems(childComplexity, args["noFilterCode"].(*bool)), true
 	case "AppDict.updatedAt":
-		if e.complexity.AppDict.UpdatedAt == nil {
+		if e.ComplexityRoot.AppDict.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppDict.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppDict.UpdatedAt(childComplexity), true
 	case "AppDict.updatedBy":
-		if e.complexity.AppDict.UpdatedBy == nil {
+		if e.ComplexityRoot.AppDict.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppDict.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.AppDict.UpdatedBy(childComplexity), true
 
 	case "AppDictConnection.edges":
-		if e.complexity.AppDictConnection.Edges == nil {
+		if e.ComplexityRoot.AppDictConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.AppDictConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.AppDictConnection.Edges(childComplexity), true
 	case "AppDictConnection.pageInfo":
-		if e.complexity.AppDictConnection.PageInfo == nil {
+		if e.ComplexityRoot.AppDictConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.AppDictConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.AppDictConnection.PageInfo(childComplexity), true
 	case "AppDictConnection.totalCount":
-		if e.complexity.AppDictConnection.TotalCount == nil {
+		if e.ComplexityRoot.AppDictConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.AppDictConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.AppDictConnection.TotalCount(childComplexity), true
 
 	case "AppDictEdge.cursor":
-		if e.complexity.AppDictEdge.Cursor == nil {
+		if e.ComplexityRoot.AppDictEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.AppDictEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.AppDictEdge.Cursor(childComplexity), true
 	case "AppDictEdge.node":
-		if e.complexity.AppDictEdge.Node == nil {
+		if e.ComplexityRoot.AppDictEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.AppDictEdge.Node(childComplexity), true
+		return e.ComplexityRoot.AppDictEdge.Node(childComplexity), true
 
 	case "AppDictItem.code":
-		if e.complexity.AppDictItem.Code == nil {
+		if e.ComplexityRoot.AppDictItem.Code == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.Code(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.Code(childComplexity), true
 	case "AppDictItem.comments":
-		if e.complexity.AppDictItem.Comments == nil {
+		if e.ComplexityRoot.AppDictItem.Comments == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.Comments(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.Comments(childComplexity), true
 	case "AppDictItem.createdAt":
-		if e.complexity.AppDictItem.CreatedAt == nil {
+		if e.ComplexityRoot.AppDictItem.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.CreatedAt(childComplexity), true
 	case "AppDictItem.createdBy":
-		if e.complexity.AppDictItem.CreatedBy == nil {
+		if e.ComplexityRoot.AppDictItem.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.CreatedBy(childComplexity), true
 	case "AppDictItem.dict":
-		if e.complexity.AppDictItem.Dict == nil {
+		if e.ComplexityRoot.AppDictItem.Dict == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.Dict(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.Dict(childComplexity), true
 	case "AppDictItem.dictID":
-		if e.complexity.AppDictItem.DictID == nil {
+		if e.ComplexityRoot.AppDictItem.DictID == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.DictID(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.DictID(childComplexity), true
 	case "AppDictItem.displaySort":
-		if e.complexity.AppDictItem.DisplaySort == nil {
+		if e.ComplexityRoot.AppDictItem.DisplaySort == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.DisplaySort(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.DisplaySort(childComplexity), true
 	case "AppDictItem.id":
-		if e.complexity.AppDictItem.ID == nil {
+		if e.ComplexityRoot.AppDictItem.ID == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.ID(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.ID(childComplexity), true
 	case "AppDictItem.name":
-		if e.complexity.AppDictItem.Name == nil {
+		if e.ComplexityRoot.AppDictItem.Name == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.Name(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.Name(childComplexity), true
 	case "AppDictItem.org":
-		if e.complexity.AppDictItem.Org == nil {
+		if e.ComplexityRoot.AppDictItem.Org == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.Org(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.Org(childComplexity), true
 	case "AppDictItem.orgID":
-		if e.complexity.AppDictItem.OrgID == nil {
+		if e.ComplexityRoot.AppDictItem.OrgID == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.OrgID(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.OrgID(childComplexity), true
 	case "AppDictItem.refCode":
-		if e.complexity.AppDictItem.RefCode == nil {
+		if e.ComplexityRoot.AppDictItem.RefCode == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.RefCode(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.RefCode(childComplexity), true
 	case "AppDictItem.status":
-		if e.complexity.AppDictItem.Status == nil {
+		if e.ComplexityRoot.AppDictItem.Status == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.Status(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.Status(childComplexity), true
 	case "AppDictItem.updatedAt":
-		if e.complexity.AppDictItem.UpdatedAt == nil {
+		if e.ComplexityRoot.AppDictItem.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppDictItem.UpdatedAt(childComplexity), true
 	case "AppDictItem.updatedBy":
-		if e.complexity.AppDictItem.UpdatedBy == nil {
+		if e.ComplexityRoot.AppDictItem.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppDictItem.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.AppDictItem.UpdatedBy(childComplexity), true
 
 	case "AppEdge.cursor":
-		if e.complexity.AppEdge.Cursor == nil {
+		if e.ComplexityRoot.AppEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.AppEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.AppEdge.Cursor(childComplexity), true
 	case "AppEdge.node":
-		if e.complexity.AppEdge.Node == nil {
+		if e.ComplexityRoot.AppEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.AppEdge.Node(childComplexity), true
+		return e.ComplexityRoot.AppEdge.Node(childComplexity), true
 
 	case "AppMenu.action":
-		if e.complexity.AppMenu.Action == nil {
+		if e.ComplexityRoot.AppMenu.Action == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Action(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Action(childComplexity), true
 	case "AppMenu.actionID":
-		if e.complexity.AppMenu.ActionID == nil {
+		if e.ComplexityRoot.AppMenu.ActionID == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.ActionID(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.ActionID(childComplexity), true
 	case "AppMenu.app":
-		if e.complexity.AppMenu.App == nil {
+		if e.ComplexityRoot.AppMenu.App == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.App(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.App(childComplexity), true
 	case "AppMenu.appID":
-		if e.complexity.AppMenu.AppID == nil {
+		if e.ComplexityRoot.AppMenu.AppID == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.AppID(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.AppID(childComplexity), true
 	case "AppMenu.children":
-		if e.complexity.AppMenu.Children == nil {
+		if e.ComplexityRoot.AppMenu.Children == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Children(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Children(childComplexity), true
 	case "AppMenu.comments":
-		if e.complexity.AppMenu.Comments == nil {
+		if e.ComplexityRoot.AppMenu.Comments == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Comments(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Comments(childComplexity), true
 	case "AppMenu.createdAt":
-		if e.complexity.AppMenu.CreatedAt == nil {
+		if e.ComplexityRoot.AppMenu.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.CreatedAt(childComplexity), true
 	case "AppMenu.createdBy":
-		if e.complexity.AppMenu.CreatedBy == nil {
+		if e.ComplexityRoot.AppMenu.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.CreatedBy(childComplexity), true
 	case "AppMenu.displaySort":
-		if e.complexity.AppMenu.DisplaySort == nil {
+		if e.ComplexityRoot.AppMenu.DisplaySort == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.DisplaySort(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.DisplaySort(childComplexity), true
 	case "AppMenu.id":
-		if e.complexity.AppMenu.ID == nil {
+		if e.ComplexityRoot.AppMenu.ID == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.ID(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.ID(childComplexity), true
 	case "AppMenu.icon":
-		if e.complexity.AppMenu.Icon == nil {
+		if e.ComplexityRoot.AppMenu.Icon == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Icon(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Icon(childComplexity), true
 	case "AppMenu.kind":
-		if e.complexity.AppMenu.Kind == nil {
+		if e.ComplexityRoot.AppMenu.Kind == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Kind(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Kind(childComplexity), true
 	case "AppMenu.name":
-		if e.complexity.AppMenu.Name == nil {
+		if e.ComplexityRoot.AppMenu.Name == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Name(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Name(childComplexity), true
 	case "AppMenu.parent":
-		if e.complexity.AppMenu.Parent == nil {
+		if e.ComplexityRoot.AppMenu.Parent == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Parent(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Parent(childComplexity), true
 	case "AppMenu.parentID":
-		if e.complexity.AppMenu.ParentID == nil {
+		if e.ComplexityRoot.AppMenu.ParentID == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.ParentID(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.ParentID(childComplexity), true
 	case "AppMenu.route":
-		if e.complexity.AppMenu.Route == nil {
+		if e.ComplexityRoot.AppMenu.Route == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Route(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Route(childComplexity), true
 	case "AppMenu.status":
-		if e.complexity.AppMenu.Status == nil {
+		if e.ComplexityRoot.AppMenu.Status == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.Status(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.Status(childComplexity), true
 	case "AppMenu.updatedAt":
-		if e.complexity.AppMenu.UpdatedAt == nil {
+		if e.ComplexityRoot.AppMenu.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppMenu.UpdatedAt(childComplexity), true
 	case "AppMenu.updatedBy":
-		if e.complexity.AppMenu.UpdatedBy == nil {
+		if e.ComplexityRoot.AppMenu.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppMenu.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.AppMenu.UpdatedBy(childComplexity), true
 
 	case "AppMenuConnection.edges":
-		if e.complexity.AppMenuConnection.Edges == nil {
+		if e.ComplexityRoot.AppMenuConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.AppMenuConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.AppMenuConnection.Edges(childComplexity), true
 	case "AppMenuConnection.pageInfo":
-		if e.complexity.AppMenuConnection.PageInfo == nil {
+		if e.ComplexityRoot.AppMenuConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.AppMenuConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.AppMenuConnection.PageInfo(childComplexity), true
 	case "AppMenuConnection.totalCount":
-		if e.complexity.AppMenuConnection.TotalCount == nil {
+		if e.ComplexityRoot.AppMenuConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.AppMenuConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.AppMenuConnection.TotalCount(childComplexity), true
 
 	case "AppMenuEdge.cursor":
-		if e.complexity.AppMenuEdge.Cursor == nil {
+		if e.ComplexityRoot.AppMenuEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.AppMenuEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.AppMenuEdge.Cursor(childComplexity), true
 	case "AppMenuEdge.node":
-		if e.complexity.AppMenuEdge.Node == nil {
+		if e.ComplexityRoot.AppMenuEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.AppMenuEdge.Node(childComplexity), true
+		return e.ComplexityRoot.AppMenuEdge.Node(childComplexity), true
 
 	case "AppPolicy.app":
-		if e.complexity.AppPolicy.App == nil {
+		if e.ComplexityRoot.AppPolicy.App == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.App(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.App(childComplexity), true
 	case "AppPolicy.appID":
-		if e.complexity.AppPolicy.AppID == nil {
+		if e.ComplexityRoot.AppPolicy.AppID == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.AppID(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.AppID(childComplexity), true
 	case "AppPolicy.autoGrant":
-		if e.complexity.AppPolicy.AutoGrant == nil {
+		if e.ComplexityRoot.AppPolicy.AutoGrant == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.AutoGrant(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.AutoGrant(childComplexity), true
 	case "AppPolicy.comments":
-		if e.complexity.AppPolicy.Comments == nil {
+		if e.ComplexityRoot.AppPolicy.Comments == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.Comments(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.Comments(childComplexity), true
 	case "AppPolicy.createdAt":
-		if e.complexity.AppPolicy.CreatedAt == nil {
+		if e.ComplexityRoot.AppPolicy.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.CreatedAt(childComplexity), true
 	case "AppPolicy.createdBy":
-		if e.complexity.AppPolicy.CreatedBy == nil {
+		if e.ComplexityRoot.AppPolicy.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.CreatedBy(childComplexity), true
 	case "AppPolicy.id":
-		if e.complexity.AppPolicy.ID == nil {
+		if e.ComplexityRoot.AppPolicy.ID == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.ID(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.ID(childComplexity), true
 	case "AppPolicy.isGrantAppRole":
-		if e.complexity.AppPolicy.IsGrantAppRole == nil {
+		if e.ComplexityRoot.AppPolicy.IsGrantAppRole == nil {
 			break
 		}
 
-		args, err := ec.field_AppPolicy_isGrantAppRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_AppPolicy_isGrantAppRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.AppPolicy.IsGrantAppRole(childComplexity, args["appRoleID"].(int)), true
-
+		return e.ComplexityRoot.AppPolicy.IsGrantAppRole(childComplexity, args["appRoleID"].(int)), true
 	case "AppPolicy.kind":
-		if e.complexity.AppPolicy.Kind == nil {
+		if e.ComplexityRoot.AppPolicy.Kind == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.Kind(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.Kind(childComplexity), true
 	case "AppPolicy.name":
-		if e.complexity.AppPolicy.Name == nil {
+		if e.ComplexityRoot.AppPolicy.Name == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.Name(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.Name(childComplexity), true
 	case "AppPolicy.orgPolicies":
-		if e.complexity.AppPolicy.OrgPolicies == nil {
+		if e.ComplexityRoot.AppPolicy.OrgPolicies == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.OrgPolicies(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.OrgPolicies(childComplexity), true
 	case "AppPolicy.policyViews":
-		if e.complexity.AppPolicy.PolicyViews == nil {
+		if e.ComplexityRoot.AppPolicy.PolicyViews == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.PolicyViews(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.PolicyViews(childComplexity), true
 	case "AppPolicy.roles":
-		if e.complexity.AppPolicy.Roles == nil {
+		if e.ComplexityRoot.AppPolicy.Roles == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.Roles(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.Roles(childComplexity), true
 	case "AppPolicy.rules":
-		if e.complexity.AppPolicy.Rules == nil {
+		if e.ComplexityRoot.AppPolicy.Rules == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.Rules(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.Rules(childComplexity), true
 	case "AppPolicy.status":
-		if e.complexity.AppPolicy.Status == nil {
+		if e.ComplexityRoot.AppPolicy.Status == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.Status(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.Status(childComplexity), true
 	case "AppPolicy.updatedAt":
-		if e.complexity.AppPolicy.UpdatedAt == nil {
+		if e.ComplexityRoot.AppPolicy.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicy.UpdatedAt(childComplexity), true
 	case "AppPolicy.updatedBy":
-		if e.complexity.AppPolicy.UpdatedBy == nil {
+		if e.ComplexityRoot.AppPolicy.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppPolicy.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.AppPolicy.UpdatedBy(childComplexity), true
 
 	case "AppPolicyConnection.edges":
-		if e.complexity.AppPolicyConnection.Edges == nil {
+		if e.ComplexityRoot.AppPolicyConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyConnection.Edges(childComplexity), true
 	case "AppPolicyConnection.pageInfo":
-		if e.complexity.AppPolicyConnection.PageInfo == nil {
+		if e.ComplexityRoot.AppPolicyConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyConnection.PageInfo(childComplexity), true
 	case "AppPolicyConnection.totalCount":
-		if e.complexity.AppPolicyConnection.TotalCount == nil {
+		if e.ComplexityRoot.AppPolicyConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.AppPolicyConnection.TotalCount(childComplexity), true
 
 	case "AppPolicyEdge.cursor":
-		if e.complexity.AppPolicyEdge.Cursor == nil {
+		if e.ComplexityRoot.AppPolicyEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyEdge.Cursor(childComplexity), true
 	case "AppPolicyEdge.node":
-		if e.complexity.AppPolicyEdge.Node == nil {
+		if e.ComplexityRoot.AppPolicyEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyEdge.Node(childComplexity), true
+		return e.ComplexityRoot.AppPolicyEdge.Node(childComplexity), true
 
 	case "AppPolicyView.app":
-		if e.complexity.AppPolicyView.App == nil {
+		if e.ComplexityRoot.AppPolicyView.App == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.App(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.App(childComplexity), true
 	case "AppPolicyView.appID":
-		if e.complexity.AppPolicyView.AppID == nil {
+		if e.ComplexityRoot.AppPolicyView.AppID == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.AppID(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.AppID(childComplexity), true
 	case "AppPolicyView.appPolicy":
-		if e.complexity.AppPolicyView.AppPolicy == nil {
+		if e.ComplexityRoot.AppPolicyView.AppPolicy == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.AppPolicy(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.AppPolicy(childComplexity), true
 	case "AppPolicyView.children":
-		if e.complexity.AppPolicyView.Children == nil {
+		if e.ComplexityRoot.AppPolicyView.Children == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.Children(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.Children(childComplexity), true
 	case "AppPolicyView.comments":
-		if e.complexity.AppPolicyView.Comments == nil {
+		if e.ComplexityRoot.AppPolicyView.Comments == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.Comments(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.Comments(childComplexity), true
 	case "AppPolicyView.createdAt":
-		if e.complexity.AppPolicyView.CreatedAt == nil {
+		if e.ComplexityRoot.AppPolicyView.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.CreatedAt(childComplexity), true
 	case "AppPolicyView.createdBy":
-		if e.complexity.AppPolicyView.CreatedBy == nil {
+		if e.ComplexityRoot.AppPolicyView.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.CreatedBy(childComplexity), true
 	case "AppPolicyView.displaySort":
-		if e.complexity.AppPolicyView.DisplaySort == nil {
+		if e.ComplexityRoot.AppPolicyView.DisplaySort == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.DisplaySort(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.DisplaySort(childComplexity), true
 	case "AppPolicyView.id":
-		if e.complexity.AppPolicyView.ID == nil {
+		if e.ComplexityRoot.AppPolicyView.ID == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.ID(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.ID(childComplexity), true
 	case "AppPolicyView.kind":
-		if e.complexity.AppPolicyView.Kind == nil {
+		if e.ComplexityRoot.AppPolicyView.Kind == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.Kind(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.Kind(childComplexity), true
 	case "AppPolicyView.name":
-		if e.complexity.AppPolicyView.Name == nil {
+		if e.ComplexityRoot.AppPolicyView.Name == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.Name(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.Name(childComplexity), true
 	case "AppPolicyView.parent":
-		if e.complexity.AppPolicyView.Parent == nil {
+		if e.ComplexityRoot.AppPolicyView.Parent == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.Parent(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.Parent(childComplexity), true
 	case "AppPolicyView.parentID":
-		if e.complexity.AppPolicyView.ParentID == nil {
+		if e.ComplexityRoot.AppPolicyView.ParentID == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.ParentID(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.ParentID(childComplexity), true
 	case "AppPolicyView.path":
-		if e.complexity.AppPolicyView.Path == nil {
+		if e.ComplexityRoot.AppPolicyView.Path == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.Path(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.Path(childComplexity), true
 	case "AppPolicyView.policyID":
-		if e.complexity.AppPolicyView.PolicyID == nil {
+		if e.ComplexityRoot.AppPolicyView.PolicyID == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.PolicyID(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.PolicyID(childComplexity), true
 	case "AppPolicyView.updatedAt":
-		if e.complexity.AppPolicyView.UpdatedAt == nil {
+		if e.ComplexityRoot.AppPolicyView.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyView.UpdatedAt(childComplexity), true
 	case "AppPolicyView.updatedBy":
-		if e.complexity.AppPolicyView.UpdatedBy == nil {
+		if e.ComplexityRoot.AppPolicyView.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyView.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.AppPolicyView.UpdatedBy(childComplexity), true
 
 	case "AppPolicyViewConnection.edges":
-		if e.complexity.AppPolicyViewConnection.Edges == nil {
+		if e.ComplexityRoot.AppPolicyViewConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyViewConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyViewConnection.Edges(childComplexity), true
 	case "AppPolicyViewConnection.pageInfo":
-		if e.complexity.AppPolicyViewConnection.PageInfo == nil {
+		if e.ComplexityRoot.AppPolicyViewConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyViewConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyViewConnection.PageInfo(childComplexity), true
 	case "AppPolicyViewConnection.totalCount":
-		if e.complexity.AppPolicyViewConnection.TotalCount == nil {
+		if e.ComplexityRoot.AppPolicyViewConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyViewConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.AppPolicyViewConnection.TotalCount(childComplexity), true
 
 	case "AppPolicyViewEdge.cursor":
-		if e.complexity.AppPolicyViewEdge.Cursor == nil {
+		if e.ComplexityRoot.AppPolicyViewEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyViewEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyViewEdge.Cursor(childComplexity), true
 	case "AppPolicyViewEdge.node":
-		if e.complexity.AppPolicyViewEdge.Node == nil {
+		if e.ComplexityRoot.AppPolicyViewEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyViewEdge.Node(childComplexity), true
+		return e.ComplexityRoot.AppPolicyViewEdge.Node(childComplexity), true
 
 	case "AppPolicyViewOrgPolicy.appPolicyView":
-		if e.complexity.AppPolicyViewOrgPolicy.AppPolicyView == nil {
+		if e.ComplexityRoot.AppPolicyViewOrgPolicy.AppPolicyView == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyViewOrgPolicy.AppPolicyView(childComplexity), true
-
+		return e.ComplexityRoot.AppPolicyViewOrgPolicy.AppPolicyView(childComplexity), true
 	case "AppPolicyViewOrgPolicy.orgPolicy":
-		if e.complexity.AppPolicyViewOrgPolicy.OrgPolicy == nil {
+		if e.ComplexityRoot.AppPolicyViewOrgPolicy.OrgPolicy == nil {
 			break
 		}
 
-		return e.complexity.AppPolicyViewOrgPolicy.OrgPolicy(childComplexity), true
+		return e.ComplexityRoot.AppPolicyViewOrgPolicy.OrgPolicy(childComplexity), true
 
 	case "AppRes.app":
-		if e.complexity.AppRes.App == nil {
+		if e.ComplexityRoot.AppRes.App == nil {
 			break
 		}
 
-		return e.complexity.AppRes.App(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.App(childComplexity), true
 	case "AppRes.appID":
-		if e.complexity.AppRes.AppID == nil {
+		if e.ComplexityRoot.AppRes.AppID == nil {
 			break
 		}
 
-		return e.complexity.AppRes.AppID(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.AppID(childComplexity), true
 	case "AppRes.arnPattern":
-		if e.complexity.AppRes.ArnPattern == nil {
+		if e.ComplexityRoot.AppRes.ArnPattern == nil {
 			break
 		}
 
-		return e.complexity.AppRes.ArnPattern(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.ArnPattern(childComplexity), true
 	case "AppRes.createdAt":
-		if e.complexity.AppRes.CreatedAt == nil {
+		if e.ComplexityRoot.AppRes.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppRes.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.CreatedAt(childComplexity), true
 	case "AppRes.createdBy":
-		if e.complexity.AppRes.CreatedBy == nil {
+		if e.ComplexityRoot.AppRes.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppRes.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.CreatedBy(childComplexity), true
 	case "AppRes.id":
-		if e.complexity.AppRes.ID == nil {
+		if e.ComplexityRoot.AppRes.ID == nil {
 			break
 		}
 
-		return e.complexity.AppRes.ID(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.ID(childComplexity), true
 	case "AppRes.name":
-		if e.complexity.AppRes.Name == nil {
+		if e.ComplexityRoot.AppRes.Name == nil {
 			break
 		}
 
-		return e.complexity.AppRes.Name(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.Name(childComplexity), true
 	case "AppRes.typeName":
-		if e.complexity.AppRes.TypeName == nil {
+		if e.ComplexityRoot.AppRes.TypeName == nil {
 			break
 		}
 
-		return e.complexity.AppRes.TypeName(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.TypeName(childComplexity), true
 	case "AppRes.updatedAt":
-		if e.complexity.AppRes.UpdatedAt == nil {
+		if e.ComplexityRoot.AppRes.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppRes.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppRes.UpdatedAt(childComplexity), true
 	case "AppRes.updatedBy":
-		if e.complexity.AppRes.UpdatedBy == nil {
+		if e.ComplexityRoot.AppRes.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppRes.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.AppRes.UpdatedBy(childComplexity), true
 
 	case "AppResConnection.edges":
-		if e.complexity.AppResConnection.Edges == nil {
+		if e.ComplexityRoot.AppResConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.AppResConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.AppResConnection.Edges(childComplexity), true
 	case "AppResConnection.pageInfo":
-		if e.complexity.AppResConnection.PageInfo == nil {
+		if e.ComplexityRoot.AppResConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.AppResConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.AppResConnection.PageInfo(childComplexity), true
 	case "AppResConnection.totalCount":
-		if e.complexity.AppResConnection.TotalCount == nil {
+		if e.ComplexityRoot.AppResConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.AppResConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.AppResConnection.TotalCount(childComplexity), true
 
 	case "AppResEdge.cursor":
-		if e.complexity.AppResEdge.Cursor == nil {
+		if e.ComplexityRoot.AppResEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.AppResEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.AppResEdge.Cursor(childComplexity), true
 	case "AppResEdge.node":
-		if e.complexity.AppResEdge.Node == nil {
+		if e.ComplexityRoot.AppResEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.AppResEdge.Node(childComplexity), true
+		return e.ComplexityRoot.AppResEdge.Node(childComplexity), true
 
 	case "AppRole.app":
-		if e.complexity.AppRole.App == nil {
+		if e.ComplexityRoot.AppRole.App == nil {
 			break
 		}
 
-		return e.complexity.AppRole.App(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.App(childComplexity), true
 	case "AppRole.appID":
-		if e.complexity.AppRole.AppID == nil {
+		if e.ComplexityRoot.AppRole.AppID == nil {
 			break
 		}
 
-		return e.complexity.AppRole.AppID(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.AppID(childComplexity), true
 	case "AppRole.autoGrant":
-		if e.complexity.AppRole.AutoGrant == nil {
+		if e.ComplexityRoot.AppRole.AutoGrant == nil {
 			break
 		}
 
-		return e.complexity.AppRole.AutoGrant(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.AutoGrant(childComplexity), true
 	case "AppRole.comments":
-		if e.complexity.AppRole.Comments == nil {
+		if e.ComplexityRoot.AppRole.Comments == nil {
 			break
 		}
 
-		return e.complexity.AppRole.Comments(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.Comments(childComplexity), true
 	case "AppRole.createdAt":
-		if e.complexity.AppRole.CreatedAt == nil {
+		if e.ComplexityRoot.AppRole.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppRole.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.CreatedAt(childComplexity), true
 	case "AppRole.createdBy":
-		if e.complexity.AppRole.CreatedBy == nil {
+		if e.ComplexityRoot.AppRole.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppRole.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.CreatedBy(childComplexity), true
 	case "AppRole.editable":
-		if e.complexity.AppRole.Editable == nil {
+		if e.ComplexityRoot.AppRole.Editable == nil {
 			break
 		}
 
-		return e.complexity.AppRole.Editable(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.Editable(childComplexity), true
 	case "AppRole.id":
-		if e.complexity.AppRole.ID == nil {
+		if e.ComplexityRoot.AppRole.ID == nil {
 			break
 		}
 
-		return e.complexity.AppRole.ID(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.ID(childComplexity), true
 	case "AppRole.name":
-		if e.complexity.AppRole.Name == nil {
+		if e.ComplexityRoot.AppRole.Name == nil {
 			break
 		}
 
-		return e.complexity.AppRole.Name(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.Name(childComplexity), true
 	case "AppRole.policies":
-		if e.complexity.AppRole.Policies == nil {
+		if e.ComplexityRoot.AppRole.Policies == nil {
 			break
 		}
 
-		return e.complexity.AppRole.Policies(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.Policies(childComplexity), true
 	case "AppRole.updatedAt":
-		if e.complexity.AppRole.UpdatedAt == nil {
+		if e.ComplexityRoot.AppRole.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.AppRole.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.AppRole.UpdatedAt(childComplexity), true
 	case "AppRole.updatedBy":
-		if e.complexity.AppRole.UpdatedBy == nil {
+		if e.ComplexityRoot.AppRole.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.AppRole.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.AppRole.UpdatedBy(childComplexity), true
 
 	case "ClientPreference.appCode":
-		if e.complexity.ClientPreference.AppCode == nil {
+		if e.ComplexityRoot.ClientPreference.AppCode == nil {
 			break
 		}
 
-		return e.complexity.ClientPreference.AppCode(childComplexity), true
-
+		return e.ComplexityRoot.ClientPreference.AppCode(childComplexity), true
 	case "ClientPreference.values":
-		if e.complexity.ClientPreference.Values == nil {
+		if e.ComplexityRoot.ClientPreference.Values == nil {
 			break
 		}
 
-		return e.complexity.ClientPreference.Values(childComplexity), true
+		return e.ComplexityRoot.ClientPreference.Values(childComplexity), true
 
 	case "ClientPreferenceValue.extension":
-		if e.complexity.ClientPreferenceValue.Extension == nil {
+		if e.ComplexityRoot.ClientPreferenceValue.Extension == nil {
 			break
 		}
 
-		return e.complexity.ClientPreferenceValue.Extension(childComplexity), true
-
+		return e.ComplexityRoot.ClientPreferenceValue.Extension(childComplexity), true
 	case "ClientPreferenceValue.key":
-		if e.complexity.ClientPreferenceValue.Key == nil {
+		if e.ComplexityRoot.ClientPreferenceValue.Key == nil {
 			break
 		}
 
-		return e.complexity.ClientPreferenceValue.Key(childComplexity), true
-
+		return e.ComplexityRoot.ClientPreferenceValue.Key(childComplexity), true
 	case "ClientPreferenceValue.value":
-		if e.complexity.ClientPreferenceValue.Value == nil {
+		if e.ComplexityRoot.ClientPreferenceValue.Value == nil {
 			break
 		}
 
-		return e.complexity.ClientPreferenceValue.Value(childComplexity), true
+		return e.ComplexityRoot.ClientPreferenceValue.Value(childComplexity), true
 
 	case "Country.code":
-		if e.complexity.Country.Code == nil {
+		if e.ComplexityRoot.Country.Code == nil {
 			break
 		}
 
-		return e.complexity.Country.Code(childComplexity), true
-
+		return e.ComplexityRoot.Country.Code(childComplexity), true
 	case "Country.createdAt":
-		if e.complexity.Country.CreatedAt == nil {
+		if e.ComplexityRoot.Country.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.Country.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Country.CreatedAt(childComplexity), true
 	case "Country.createdBy":
-		if e.complexity.Country.CreatedBy == nil {
+		if e.ComplexityRoot.Country.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.Country.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Country.CreatedBy(childComplexity), true
 	case "Country.displaySort":
-		if e.complexity.Country.DisplaySort == nil {
+		if e.ComplexityRoot.Country.DisplaySort == nil {
 			break
 		}
 
-		return e.complexity.Country.DisplaySort(childComplexity), true
-
+		return e.ComplexityRoot.Country.DisplaySort(childComplexity), true
 	case "Country.id":
-		if e.complexity.Country.ID == nil {
+		if e.ComplexityRoot.Country.ID == nil {
 			break
 		}
 
-		return e.complexity.Country.ID(childComplexity), true
-
+		return e.ComplexityRoot.Country.ID(childComplexity), true
 	case "Country.name":
-		if e.complexity.Country.Name == nil {
+		if e.ComplexityRoot.Country.Name == nil {
 			break
 		}
 
-		return e.complexity.Country.Name(childComplexity), true
-
+		return e.ComplexityRoot.Country.Name(childComplexity), true
 	case "Country.nameEn":
-		if e.complexity.Country.NameEn == nil {
+		if e.ComplexityRoot.Country.NameEn == nil {
 			break
 		}
 
-		return e.complexity.Country.NameEn(childComplexity), true
-
+		return e.ComplexityRoot.Country.NameEn(childComplexity), true
 	case "Country.regions":
-		if e.complexity.Country.Regions == nil {
+		if e.ComplexityRoot.Country.Regions == nil {
 			break
 		}
 
-		return e.complexity.Country.Regions(childComplexity), true
-
+		return e.ComplexityRoot.Country.Regions(childComplexity), true
 	case "Country.status":
-		if e.complexity.Country.Status == nil {
+		if e.ComplexityRoot.Country.Status == nil {
 			break
 		}
 
-		return e.complexity.Country.Status(childComplexity), true
-
+		return e.ComplexityRoot.Country.Status(childComplexity), true
 	case "Country.updatedAt":
-		if e.complexity.Country.UpdatedAt == nil {
+		if e.ComplexityRoot.Country.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.Country.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Country.UpdatedAt(childComplexity), true
 	case "Country.updatedBy":
-		if e.complexity.Country.UpdatedBy == nil {
+		if e.ComplexityRoot.Country.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.Country.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.Country.UpdatedBy(childComplexity), true
 
 	case "CountryConnection.edges":
-		if e.complexity.CountryConnection.Edges == nil {
+		if e.ComplexityRoot.CountryConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.CountryConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.CountryConnection.Edges(childComplexity), true
 	case "CountryConnection.pageInfo":
-		if e.complexity.CountryConnection.PageInfo == nil {
+		if e.ComplexityRoot.CountryConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.CountryConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.CountryConnection.PageInfo(childComplexity), true
 	case "CountryConnection.totalCount":
-		if e.complexity.CountryConnection.TotalCount == nil {
+		if e.ComplexityRoot.CountryConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.CountryConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.CountryConnection.TotalCount(childComplexity), true
 
 	case "CountryEdge.cursor":
-		if e.complexity.CountryEdge.Cursor == nil {
+		if e.ComplexityRoot.CountryEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.CountryEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.CountryEdge.Cursor(childComplexity), true
 	case "CountryEdge.node":
-		if e.complexity.CountryEdge.Node == nil {
+		if e.ComplexityRoot.CountryEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.CountryEdge.Node(childComplexity), true
+		return e.ComplexityRoot.CountryEdge.Node(childComplexity), true
 
 	case "Currency.code":
-		if e.complexity.Currency.Code == nil {
+		if e.ComplexityRoot.Currency.Code == nil {
 			break
 		}
 
-		return e.complexity.Currency.Code(childComplexity), true
-
+		return e.ComplexityRoot.Currency.Code(childComplexity), true
 	case "Currency.createdAt":
-		if e.complexity.Currency.CreatedAt == nil {
+		if e.ComplexityRoot.Currency.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.Currency.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Currency.CreatedAt(childComplexity), true
 	case "Currency.createdBy":
-		if e.complexity.Currency.CreatedBy == nil {
+		if e.ComplexityRoot.Currency.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.Currency.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Currency.CreatedBy(childComplexity), true
 	case "Currency.id":
-		if e.complexity.Currency.ID == nil {
+		if e.ComplexityRoot.Currency.ID == nil {
 			break
 		}
 
-		return e.complexity.Currency.ID(childComplexity), true
-
+		return e.ComplexityRoot.Currency.ID(childComplexity), true
 	case "Currency.name":
-		if e.complexity.Currency.Name == nil {
+		if e.ComplexityRoot.Currency.Name == nil {
 			break
 		}
 
-		return e.complexity.Currency.Name(childComplexity), true
-
+		return e.ComplexityRoot.Currency.Name(childComplexity), true
 	case "Currency.sign":
-		if e.complexity.Currency.Sign == nil {
+		if e.ComplexityRoot.Currency.Sign == nil {
 			break
 		}
 
-		return e.complexity.Currency.Sign(childComplexity), true
-
+		return e.ComplexityRoot.Currency.Sign(childComplexity), true
 	case "Currency.status":
-		if e.complexity.Currency.Status == nil {
+		if e.ComplexityRoot.Currency.Status == nil {
 			break
 		}
 
-		return e.complexity.Currency.Status(childComplexity), true
-
+		return e.ComplexityRoot.Currency.Status(childComplexity), true
 	case "Currency.updatedAt":
-		if e.complexity.Currency.UpdatedAt == nil {
+		if e.ComplexityRoot.Currency.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.Currency.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Currency.UpdatedAt(childComplexity), true
 	case "Currency.updatedBy":
-		if e.complexity.Currency.UpdatedBy == nil {
+		if e.ComplexityRoot.Currency.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.Currency.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.Currency.UpdatedBy(childComplexity), true
 
 	case "CurrencyConnection.edges":
-		if e.complexity.CurrencyConnection.Edges == nil {
+		if e.ComplexityRoot.CurrencyConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.CurrencyConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.CurrencyConnection.Edges(childComplexity), true
 	case "CurrencyConnection.pageInfo":
-		if e.complexity.CurrencyConnection.PageInfo == nil {
+		if e.ComplexityRoot.CurrencyConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.CurrencyConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.CurrencyConnection.PageInfo(childComplexity), true
 	case "CurrencyConnection.totalCount":
-		if e.complexity.CurrencyConnection.TotalCount == nil {
+		if e.ComplexityRoot.CurrencyConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.CurrencyConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.CurrencyConnection.TotalCount(childComplexity), true
 
 	case "CurrencyEdge.cursor":
-		if e.complexity.CurrencyEdge.Cursor == nil {
+		if e.ComplexityRoot.CurrencyEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.CurrencyEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.CurrencyEdge.Cursor(childComplexity), true
 	case "CurrencyEdge.node":
-		if e.complexity.CurrencyEdge.Node == nil {
+		if e.ComplexityRoot.CurrencyEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.CurrencyEdge.Node(childComplexity), true
+		return e.ComplexityRoot.CurrencyEdge.Node(childComplexity), true
 
 	case "FileIdentity.accessKeyID":
-		if e.complexity.FileIdentity.AccessKeyID == nil {
+		if e.ComplexityRoot.FileIdentity.AccessKeyID == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.AccessKeyID(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.AccessKeyID(childComplexity), true
 	case "FileIdentity.comments":
-		if e.complexity.FileIdentity.Comments == nil {
+		if e.ComplexityRoot.FileIdentity.Comments == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.Comments(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.Comments(childComplexity), true
 	case "FileIdentity.createdAt":
-		if e.complexity.FileIdentity.CreatedAt == nil {
+		if e.ComplexityRoot.FileIdentity.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.CreatedAt(childComplexity), true
 	case "FileIdentity.createdBy":
-		if e.complexity.FileIdentity.CreatedBy == nil {
+		if e.ComplexityRoot.FileIdentity.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.CreatedBy(childComplexity), true
 	case "FileIdentity.durationSeconds":
-		if e.complexity.FileIdentity.DurationSeconds == nil {
+		if e.ComplexityRoot.FileIdentity.DurationSeconds == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.DurationSeconds(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.DurationSeconds(childComplexity), true
 	case "FileIdentity.fileSourceID":
-		if e.complexity.FileIdentity.FileSourceID == nil {
+		if e.ComplexityRoot.FileIdentity.FileSourceID == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.FileSourceID(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.FileSourceID(childComplexity), true
 	case "FileIdentity.id":
-		if e.complexity.FileIdentity.ID == nil {
+		if e.ComplexityRoot.FileIdentity.ID == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.ID(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.ID(childComplexity), true
 	case "FileIdentity.isDefault":
-		if e.complexity.FileIdentity.IsDefault == nil {
+		if e.ComplexityRoot.FileIdentity.IsDefault == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.IsDefault(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.IsDefault(childComplexity), true
 	case "FileIdentity.org":
-		if e.complexity.FileIdentity.Org == nil {
+		if e.ComplexityRoot.FileIdentity.Org == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.Org(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.Org(childComplexity), true
 	case "FileIdentity.policy":
-		if e.complexity.FileIdentity.Policy == nil {
+		if e.ComplexityRoot.FileIdentity.Policy == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.Policy(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.Policy(childComplexity), true
 	case "FileIdentity.roleArn":
-		if e.complexity.FileIdentity.RoleArn == nil {
+		if e.ComplexityRoot.FileIdentity.RoleArn == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.RoleArn(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.RoleArn(childComplexity), true
 	case "FileIdentity.source":
-		if e.complexity.FileIdentity.Source == nil {
+		if e.ComplexityRoot.FileIdentity.Source == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.Source(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.Source(childComplexity), true
 	case "FileIdentity.tenantID":
-		if e.complexity.FileIdentity.TenantID == nil {
+		if e.ComplexityRoot.FileIdentity.TenantID == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.TenantID(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.TenantID(childComplexity), true
 	case "FileIdentity.updatedAt":
-		if e.complexity.FileIdentity.UpdatedAt == nil {
+		if e.ComplexityRoot.FileIdentity.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentity.UpdatedAt(childComplexity), true
 	case "FileIdentity.updatedBy":
-		if e.complexity.FileIdentity.UpdatedBy == nil {
+		if e.ComplexityRoot.FileIdentity.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.FileIdentity.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.FileIdentity.UpdatedBy(childComplexity), true
 
 	case "FileIdentityConnection.edges":
-		if e.complexity.FileIdentityConnection.Edges == nil {
+		if e.ComplexityRoot.FileIdentityConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityConnection.Edges(childComplexity), true
 	case "FileIdentityConnection.pageInfo":
-		if e.complexity.FileIdentityConnection.PageInfo == nil {
+		if e.ComplexityRoot.FileIdentityConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityConnection.PageInfo(childComplexity), true
 	case "FileIdentityConnection.totalCount":
-		if e.complexity.FileIdentityConnection.TotalCount == nil {
+		if e.ComplexityRoot.FileIdentityConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.FileIdentityConnection.TotalCount(childComplexity), true
 
 	case "FileIdentityEdge.cursor":
-		if e.complexity.FileIdentityEdge.Cursor == nil {
+		if e.ComplexityRoot.FileIdentityEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityEdge.Cursor(childComplexity), true
 	case "FileIdentityEdge.node":
-		if e.complexity.FileIdentityEdge.Node == nil {
+		if e.ComplexityRoot.FileIdentityEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityEdge.Node(childComplexity), true
+		return e.ComplexityRoot.FileIdentityEdge.Node(childComplexity), true
 
 	case "FileIdentityForApp.accessKeyID":
-		if e.complexity.FileIdentityForApp.AccessKeyID == nil {
+		if e.ComplexityRoot.FileIdentityForApp.AccessKeyID == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.AccessKeyID(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityForApp.AccessKeyID(childComplexity), true
 	case "FileIdentityForApp.accessKeySecret":
-		if e.complexity.FileIdentityForApp.AccessKeySecret == nil {
+		if e.ComplexityRoot.FileIdentityForApp.AccessKeySecret == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.AccessKeySecret(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityForApp.AccessKeySecret(childComplexity), true
 	case "FileIdentityForApp.durationSeconds":
-		if e.complexity.FileIdentityForApp.DurationSeconds == nil {
+		if e.ComplexityRoot.FileIdentityForApp.DurationSeconds == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.DurationSeconds(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityForApp.DurationSeconds(childComplexity), true
 	case "FileIdentityForApp.id":
-		if e.complexity.FileIdentityForApp.ID == nil {
+		if e.ComplexityRoot.FileIdentityForApp.ID == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.ID(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityForApp.ID(childComplexity), true
 	case "FileIdentityForApp.isDefault":
-		if e.complexity.FileIdentityForApp.IsDefault == nil {
+		if e.ComplexityRoot.FileIdentityForApp.IsDefault == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.IsDefault(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityForApp.IsDefault(childComplexity), true
 	case "FileIdentityForApp.policy":
-		if e.complexity.FileIdentityForApp.Policy == nil {
+		if e.ComplexityRoot.FileIdentityForApp.Policy == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.Policy(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityForApp.Policy(childComplexity), true
 	case "FileIdentityForApp.roleArn":
-		if e.complexity.FileIdentityForApp.RoleArn == nil {
+		if e.ComplexityRoot.FileIdentityForApp.RoleArn == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.RoleArn(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityForApp.RoleArn(childComplexity), true
 	case "FileIdentityForApp.source":
-		if e.complexity.FileIdentityForApp.Source == nil {
+		if e.ComplexityRoot.FileIdentityForApp.Source == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.Source(childComplexity), true
-
+		return e.ComplexityRoot.FileIdentityForApp.Source(childComplexity), true
 	case "FileIdentityForApp.tenantID":
-		if e.complexity.FileIdentityForApp.TenantID == nil {
+		if e.ComplexityRoot.FileIdentityForApp.TenantID == nil {
 			break
 		}
 
-		return e.complexity.FileIdentityForApp.TenantID(childComplexity), true
+		return e.ComplexityRoot.FileIdentityForApp.TenantID(childComplexity), true
 
 	case "FileSource.bucket":
-		if e.complexity.FileSource.Bucket == nil {
+		if e.ComplexityRoot.FileSource.Bucket == nil {
 			break
 		}
 
-		return e.complexity.FileSource.Bucket(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.Bucket(childComplexity), true
 	case "FileSource.bucketURL":
-		if e.complexity.FileSource.BucketURL == nil {
+		if e.ComplexityRoot.FileSource.BucketURL == nil {
 			break
 		}
 
-		return e.complexity.FileSource.BucketURL(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.BucketURL(childComplexity), true
 	case "FileSource.comments":
-		if e.complexity.FileSource.Comments == nil {
+		if e.ComplexityRoot.FileSource.Comments == nil {
 			break
 		}
 
-		return e.complexity.FileSource.Comments(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.Comments(childComplexity), true
 	case "FileSource.createdAt":
-		if e.complexity.FileSource.CreatedAt == nil {
+		if e.ComplexityRoot.FileSource.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.FileSource.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.CreatedAt(childComplexity), true
 	case "FileSource.createdBy":
-		if e.complexity.FileSource.CreatedBy == nil {
+		if e.ComplexityRoot.FileSource.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.FileSource.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.CreatedBy(childComplexity), true
 	case "FileSource.endpoint":
-		if e.complexity.FileSource.Endpoint == nil {
+		if e.ComplexityRoot.FileSource.Endpoint == nil {
 			break
 		}
 
-		return e.complexity.FileSource.Endpoint(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.Endpoint(childComplexity), true
 	case "FileSource.endpointImmutable":
-		if e.complexity.FileSource.EndpointImmutable == nil {
+		if e.ComplexityRoot.FileSource.EndpointImmutable == nil {
 			break
 		}
 
-		return e.complexity.FileSource.EndpointImmutable(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.EndpointImmutable(childComplexity), true
 	case "FileSource.id":
-		if e.complexity.FileSource.ID == nil {
+		if e.ComplexityRoot.FileSource.ID == nil {
 			break
 		}
 
-		return e.complexity.FileSource.ID(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.ID(childComplexity), true
 	case "FileSource.kind":
-		if e.complexity.FileSource.Kind == nil {
+		if e.ComplexityRoot.FileSource.Kind == nil {
 			break
 		}
 
-		return e.complexity.FileSource.Kind(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.Kind(childComplexity), true
 	case "FileSource.region":
-		if e.complexity.FileSource.Region == nil {
+		if e.ComplexityRoot.FileSource.Region == nil {
 			break
 		}
 
-		return e.complexity.FileSource.Region(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.Region(childComplexity), true
 	case "FileSource.stsEndpoint":
-		if e.complexity.FileSource.StsEndpoint == nil {
+		if e.ComplexityRoot.FileSource.StsEndpoint == nil {
 			break
 		}
 
-		return e.complexity.FileSource.StsEndpoint(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.StsEndpoint(childComplexity), true
 	case "FileSource.updatedAt":
-		if e.complexity.FileSource.UpdatedAt == nil {
+		if e.ComplexityRoot.FileSource.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.FileSource.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.FileSource.UpdatedAt(childComplexity), true
 	case "FileSource.updatedBy":
-		if e.complexity.FileSource.UpdatedBy == nil {
+		if e.ComplexityRoot.FileSource.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.FileSource.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.FileSource.UpdatedBy(childComplexity), true
 
 	case "FileSourceConnection.edges":
-		if e.complexity.FileSourceConnection.Edges == nil {
+		if e.ComplexityRoot.FileSourceConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.FileSourceConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.FileSourceConnection.Edges(childComplexity), true
 	case "FileSourceConnection.pageInfo":
-		if e.complexity.FileSourceConnection.PageInfo == nil {
+		if e.ComplexityRoot.FileSourceConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.FileSourceConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.FileSourceConnection.PageInfo(childComplexity), true
 	case "FileSourceConnection.totalCount":
-		if e.complexity.FileSourceConnection.TotalCount == nil {
+		if e.ComplexityRoot.FileSourceConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.FileSourceConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.FileSourceConnection.TotalCount(childComplexity), true
 
 	case "FileSourceEdge.cursor":
-		if e.complexity.FileSourceEdge.Cursor == nil {
+		if e.ComplexityRoot.FileSourceEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.FileSourceEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.FileSourceEdge.Cursor(childComplexity), true
 	case "FileSourceEdge.node":
-		if e.complexity.FileSourceEdge.Node == nil {
+		if e.ComplexityRoot.FileSourceEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.FileSourceEdge.Node(childComplexity), true
+		return e.ComplexityRoot.FileSourceEdge.Node(childComplexity), true
 
 	case "Mfa.account":
-		if e.complexity.Mfa.Account == nil {
+		if e.ComplexityRoot.Mfa.Account == nil {
 			break
 		}
 
-		return e.complexity.Mfa.Account(childComplexity), true
-
+		return e.ComplexityRoot.Mfa.Account(childComplexity), true
 	case "Mfa.secret":
-		if e.complexity.Mfa.Secret == nil {
+		if e.ComplexityRoot.Mfa.Secret == nil {
 			break
 		}
 
-		return e.complexity.Mfa.Secret(childComplexity), true
+		return e.ComplexityRoot.Mfa.Secret(childComplexity), true
 
 	case "Mutation.allotOrganizationUser":
-		if e.complexity.Mutation.AllotOrganizationUser == nil {
+		if e.ComplexityRoot.Mutation.AllotOrganizationUser == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_allotOrganizationUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_allotOrganizationUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AllotOrganizationUser(childComplexity, args["input"].(ent.CreateOrgUserInput)), true
-
+		return e.ComplexityRoot.Mutation.AllotOrganizationUser(childComplexity, args["input"].(ent.CreateOrgUserInput)), true
 	case "Mutation.assignAppRolePolicy":
-		if e.complexity.Mutation.AssignAppRolePolicy == nil {
+		if e.ComplexityRoot.Mutation.AssignAppRolePolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_assignAppRolePolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_assignAppRolePolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AssignAppRolePolicy(childComplexity, args["appID"].(int), args["roleID"].(int), args["policyIDs"].([]int)), true
-
+		return e.ComplexityRoot.Mutation.AssignAppRolePolicy(childComplexity, args["appID"].(int), args["roleID"].(int), args["policyIDs"].([]int)), true
 	case "Mutation.assignAppRolePolicyView":
-		if e.complexity.Mutation.AssignAppRolePolicyView == nil {
+		if e.ComplexityRoot.Mutation.AssignAppRolePolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_assignAppRolePolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_assignAppRolePolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AssignAppRolePolicyView(childComplexity, args["appID"].(int), args["roleID"].(int), args["addAppPolicyIDs"].([]int), args["rmAppPolicyIDs"].([]int)), true
-
+		return e.ComplexityRoot.Mutation.AssignAppRolePolicyView(childComplexity, args["appID"].(int), args["roleID"].(int), args["addAppPolicyIDs"].([]int), args["rmAppPolicyIDs"].([]int)), true
 	case "Mutation.assignOrgRolePolicyView":
-		if e.complexity.Mutation.AssignOrgRolePolicyView == nil {
+		if e.ComplexityRoot.Mutation.AssignOrgRolePolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_assignOrgRolePolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_assignOrgRolePolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AssignOrgRolePolicyView(childComplexity, args["orgID"].(int), args["roleID"].(int), args["addOrgPolicyIDs"].([]int), args["rmOrgPolicyIDs"].([]int)), true
-
+		return e.ComplexityRoot.Mutation.AssignOrgRolePolicyView(childComplexity, args["orgID"].(int), args["roleID"].(int), args["addOrgPolicyIDs"].([]int), args["rmOrgPolicyIDs"].([]int)), true
 	case "Mutation.assignOrgUserPolicyView":
-		if e.complexity.Mutation.AssignOrgUserPolicyView == nil {
+		if e.ComplexityRoot.Mutation.AssignOrgUserPolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_assignOrgUserPolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_assignOrgUserPolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AssignOrgUserPolicyView(childComplexity, args["orgID"].(int), args["userID"].(int), args["addOrgPolicyIDs"].([]int), args["rmOrgPolicyIDs"].([]int)), true
-
+		return e.ComplexityRoot.Mutation.AssignOrgUserPolicyView(childComplexity, args["orgID"].(int), args["userID"].(int), args["addOrgPolicyIDs"].([]int), args["rmOrgPolicyIDs"].([]int)), true
 	case "Mutation.assignOrganizationApp":
-		if e.complexity.Mutation.AssignOrganizationApp == nil {
+		if e.ComplexityRoot.Mutation.AssignOrganizationApp == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_assignOrganizationApp_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_assignOrganizationApp_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AssignOrganizationApp(childComplexity, args["orgID"].(int), args["appID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.AssignOrganizationApp(childComplexity, args["orgID"].(int), args["appID"].(int)), true
 	case "Mutation.assignOrganizationAppPolicy":
-		if e.complexity.Mutation.AssignOrganizationAppPolicy == nil {
+		if e.ComplexityRoot.Mutation.AssignOrganizationAppPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_assignOrganizationAppPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_assignOrganizationAppPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AssignOrganizationAppPolicy(childComplexity, args["orgID"].(int), args["appPolicyID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.AssignOrganizationAppPolicy(childComplexity, args["orgID"].(int), args["appPolicyID"].(int)), true
 	case "Mutation.assignOrganizationAppRole":
-		if e.complexity.Mutation.AssignOrganizationAppRole == nil {
+		if e.ComplexityRoot.Mutation.AssignOrganizationAppRole == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_assignOrganizationAppRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_assignOrganizationAppRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AssignOrganizationAppRole(childComplexity, args["orgID"].(int), args["appRoleID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.AssignOrganizationAppRole(childComplexity, args["orgID"].(int), args["appRoleID"].(int)), true
 	case "Mutation.assignRoleUser":
-		if e.complexity.Mutation.AssignRoleUser == nil {
+		if e.ComplexityRoot.Mutation.AssignRoleUser == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_assignRoleUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_assignRoleUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AssignRoleUser(childComplexity, args["input"].(model.AssignRoleUserInput)), true
-
+		return e.ComplexityRoot.Mutation.AssignRoleUser(childComplexity, args["input"].(model.AssignRoleUserInput)), true
 	case "Mutation.autoGrantApp":
-		if e.complexity.Mutation.AutoGrantApp == nil {
+		if e.ComplexityRoot.Mutation.AutoGrantApp == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_autoGrantApp_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_autoGrantApp_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.AutoGrantApp(childComplexity, args["appCode"].(string), args["orgID"].(int), args["userID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.AutoGrantApp(childComplexity, args["appCode"].(string), args["orgID"].(int), args["userID"].(int)), true
 	case "Mutation.bindUserIdentity":
-		if e.complexity.Mutation.BindUserIdentity == nil {
+		if e.ComplexityRoot.Mutation.BindUserIdentity == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_bindUserIdentity_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_bindUserIdentity_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.BindUserIdentity(childComplexity, args["input"].(ent.CreateUserIdentityInput)), true
-
+		return e.ComplexityRoot.Mutation.BindUserIdentity(childComplexity, args["input"].(ent.CreateUserIdentityInput)), true
 	case "Mutation.changeOrgUserType":
-		if e.complexity.Mutation.ChangeOrgUserType == nil {
+		if e.ComplexityRoot.Mutation.ChangeOrgUserType == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_changeOrgUserType_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_changeOrgUserType_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.ChangeOrgUserType(childComplexity, args["userID"].(int), args["orgID"].(int), args["userType"].(orguser.UserType)), true
-
+		return e.ComplexityRoot.Mutation.ChangeOrgUserType(childComplexity, args["userID"].(int), args["orgID"].(int), args["userType"].(orguser.UserType)), true
 	case "Mutation.changePassword":
-		if e.complexity.Mutation.ChangePassword == nil {
+		if e.ComplexityRoot.Mutation.ChangePassword == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_changePassword_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_changePassword_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.ChangePassword(childComplexity, args["oldPwd"].(string), args["newPwd"].(string)), true
-
+		return e.ComplexityRoot.Mutation.ChangePassword(childComplexity, args["oldPwd"].(string), args["newPwd"].(string)), true
 	case "Mutation.createApp":
-		if e.complexity.Mutation.CreateApp == nil {
+		if e.ComplexityRoot.Mutation.CreateApp == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createApp_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createApp_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateApp(childComplexity, args["input"].(ent.CreateAppInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateApp(childComplexity, args["input"].(ent.CreateAppInput)), true
 	case "Mutation.createAppActions":
-		if e.complexity.Mutation.CreateAppActions == nil {
+		if e.ComplexityRoot.Mutation.CreateAppActions == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createAppActions_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAppActions_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateAppActions(childComplexity, args["appID"].(int), args["input"].([]*ent.CreateAppActionInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateAppActions(childComplexity, args["appID"].(int), args["input"].([]*ent.CreateAppActionInput)), true
 	case "Mutation.createAppDict":
-		if e.complexity.Mutation.CreateAppDict == nil {
+		if e.ComplexityRoot.Mutation.CreateAppDict == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createAppDict_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAppDict_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateAppDict(childComplexity, args["appID"].(int), args["input"].(ent.CreateAppDictInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateAppDict(childComplexity, args["appID"].(int), args["input"].(ent.CreateAppDictInput)), true
 	case "Mutation.createAppDictItem":
-		if e.complexity.Mutation.CreateAppDictItem == nil {
+		if e.ComplexityRoot.Mutation.CreateAppDictItem == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createAppDictItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAppDictItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateAppDictItem(childComplexity, args["dictID"].(int), args["input"].(ent.CreateAppDictItemInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateAppDictItem(childComplexity, args["dictID"].(int), args["input"].(ent.CreateAppDictItemInput)), true
 	case "Mutation.createAppMenus":
-		if e.complexity.Mutation.CreateAppMenus == nil {
+		if e.ComplexityRoot.Mutation.CreateAppMenus == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createAppMenus_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAppMenus_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateAppMenus(childComplexity, args["appID"].(int), args["input"].([]*ent.CreateAppMenuInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateAppMenus(childComplexity, args["appID"].(int), args["input"].([]*ent.CreateAppMenuInput)), true
 	case "Mutation.createAppPolicy":
-		if e.complexity.Mutation.CreateAppPolicy == nil {
+		if e.ComplexityRoot.Mutation.CreateAppPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createAppPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAppPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateAppPolicy(childComplexity, args["appID"].(int), args["appPolicyViewID"].(*int), args["input"].(ent.CreateAppPolicyInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateAppPolicy(childComplexity, args["appID"].(int), args["appPolicyViewID"].(*int), args["input"].(ent.CreateAppPolicyInput)), true
 	case "Mutation.createAppPolicyView":
-		if e.complexity.Mutation.CreateAppPolicyView == nil {
+		if e.ComplexityRoot.Mutation.CreateAppPolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createAppPolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAppPolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateAppPolicyView(childComplexity, args["input"].(ent.CreateAppPolicyViewInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateAppPolicyView(childComplexity, args["input"].(ent.CreateAppPolicyViewInput)), true
 	case "Mutation.createAppRole":
-		if e.complexity.Mutation.CreateAppRole == nil {
+		if e.ComplexityRoot.Mutation.CreateAppRole == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createAppRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createAppRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateAppRole(childComplexity, args["appID"].(int), args["input"].(ent.CreateAppRoleInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateAppRole(childComplexity, args["appID"].(int), args["input"].(ent.CreateAppRoleInput)), true
 	case "Mutation.createCountry":
-		if e.complexity.Mutation.CreateCountry == nil {
+		if e.ComplexityRoot.Mutation.CreateCountry == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createCountry_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createCountry_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateCountry(childComplexity, args["input"].(ent.CreateCountryInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateCountry(childComplexity, args["input"].(ent.CreateCountryInput)), true
 	case "Mutation.createCurrency":
-		if e.complexity.Mutation.CreateCurrency == nil {
+		if e.ComplexityRoot.Mutation.CreateCurrency == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createCurrency_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createCurrency_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateCurrency(childComplexity, args["input"].(ent.CreateCurrencyInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateCurrency(childComplexity, args["input"].(ent.CreateCurrencyInput)), true
 	case "Mutation.createFileIdentity":
-		if e.complexity.Mutation.CreateFileIdentity == nil {
+		if e.ComplexityRoot.Mutation.CreateFileIdentity == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createFileIdentity_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createFileIdentity_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateFileIdentity(childComplexity, args["input"].(ent.CreateFileIdentityInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateFileIdentity(childComplexity, args["input"].(ent.CreateFileIdentityInput)), true
 	case "Mutation.createFileSource":
-		if e.complexity.Mutation.CreateFileSource == nil {
+		if e.ComplexityRoot.Mutation.CreateFileSource == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createFileSource_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createFileSource_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateFileSource(childComplexity, args["input"].(ent.CreateFileSourceInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateFileSource(childComplexity, args["input"].(ent.CreateFileSourceInput)), true
 	case "Mutation.createOauthClient":
-		if e.complexity.Mutation.CreateOauthClient == nil {
+		if e.ComplexityRoot.Mutation.CreateOauthClient == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createOauthClient_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createOauthClient_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateOauthClient(childComplexity, args["input"].(ent.CreateOauthClientInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateOauthClient(childComplexity, args["input"].(ent.CreateOauthClientInput)), true
 	case "Mutation.createOrganization":
-		if e.complexity.Mutation.CreateOrganization == nil {
+		if e.ComplexityRoot.Mutation.CreateOrganization == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createOrganization_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createOrganization_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateOrganization(childComplexity, args["input"].(ent.CreateOrgInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateOrganization(childComplexity, args["input"].(ent.CreateOrgInput)), true
 	case "Mutation.createOrganizationAccount":
-		if e.complexity.Mutation.CreateOrganizationAccount == nil {
+		if e.ComplexityRoot.Mutation.CreateOrganizationAccount == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createOrganizationAccount_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createOrganizationAccount_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateOrganizationAccount(childComplexity, args["rootOrgID"].(int), args["input"].(ent.CreateUserInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateOrganizationAccount(childComplexity, args["rootOrgID"].(int), args["input"].(ent.CreateUserInput)), true
 	case "Mutation.createOrganizationPolicy":
-		if e.complexity.Mutation.CreateOrganizationPolicy == nil {
+		if e.ComplexityRoot.Mutation.CreateOrganizationPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createOrganizationPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createOrganizationPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateOrganizationPolicy(childComplexity, args["input"].(ent.CreateOrgPolicyInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateOrganizationPolicy(childComplexity, args["input"].(ent.CreateOrgPolicyInput)), true
 	case "Mutation.createOrganizationUser":
-		if e.complexity.Mutation.CreateOrganizationUser == nil {
+		if e.ComplexityRoot.Mutation.CreateOrganizationUser == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createOrganizationUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createOrganizationUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateOrganizationUser(childComplexity, args["rootOrgID"].(int), args["input"].(ent.CreateUserInput), args["orgUserType"].(*orguser.UserType)), true
-
+		return e.ComplexityRoot.Mutation.CreateOrganizationUser(childComplexity, args["rootOrgID"].(int), args["input"].(ent.CreateUserInput), args["orgUserType"].(*orguser.UserType)), true
 	case "Mutation.createQuota":
-		if e.complexity.Mutation.CreateQuota == nil {
+		if e.ComplexityRoot.Mutation.CreateQuota == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createQuota_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createQuota_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateQuota(childComplexity, args["input"].(ent.CreateQuotaInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateQuota(childComplexity, args["input"].(ent.CreateQuotaInput)), true
 	case "Mutation.createQuotaItem":
-		if e.complexity.Mutation.CreateQuotaItem == nil {
+		if e.ComplexityRoot.Mutation.CreateQuotaItem == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createQuotaItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createQuotaItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateQuotaItem(childComplexity, args["input"].(ent.CreateQuotaItemInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateQuotaItem(childComplexity, args["input"].(ent.CreateQuotaItemInput)), true
 	case "Mutation.createRegion":
-		if e.complexity.Mutation.CreateRegion == nil {
+		if e.ComplexityRoot.Mutation.CreateRegion == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createRegion_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createRegion_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateRegion(childComplexity, args["input"].(ent.CreateRegionInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateRegion(childComplexity, args["input"].(ent.CreateRegionInput)), true
 	case "Mutation.createRole":
-		if e.complexity.Mutation.CreateRole == nil {
+		if e.ComplexityRoot.Mutation.CreateRole == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateRole(childComplexity, args["input"].(ent.CreateOrgRoleInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateRole(childComplexity, args["input"].(ent.CreateOrgRoleInput)), true
 	case "Mutation.createRoot":
-		if e.complexity.Mutation.CreateRoot == nil {
+		if e.ComplexityRoot.Mutation.CreateRoot == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createRoot_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createRoot_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateRoot(childComplexity, args["input"].(ent.CreateOrgInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateRoot(childComplexity, args["input"].(ent.CreateOrgInput)), true
 	case "Mutation.createUserPasswordPolicy":
-		if e.complexity.Mutation.CreateUserPasswordPolicy == nil {
+		if e.ComplexityRoot.Mutation.CreateUserPasswordPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_createUserPasswordPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_createUserPasswordPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.CreateUserPasswordPolicy(childComplexity, args["orgID"].(int), args["input"].(ent.CreateUserPasswordPolicyInput)), true
-
+		return e.ComplexityRoot.Mutation.CreateUserPasswordPolicy(childComplexity, args["orgID"].(int), args["input"].(ent.CreateUserPasswordPolicyInput)), true
 	case "Mutation.deleteApp":
-		if e.complexity.Mutation.DeleteApp == nil {
+		if e.ComplexityRoot.Mutation.DeleteApp == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteApp_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteApp_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteApp(childComplexity, args["appID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteApp(childComplexity, args["appID"].(int)), true
 	case "Mutation.deleteAppAction":
-		if e.complexity.Mutation.DeleteAppAction == nil {
+		if e.ComplexityRoot.Mutation.DeleteAppAction == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAppAction_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAppAction_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteAppAction(childComplexity, args["actionID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteAppAction(childComplexity, args["actionID"].(int)), true
 	case "Mutation.deleteAppDict":
-		if e.complexity.Mutation.DeleteAppDict == nil {
+		if e.ComplexityRoot.Mutation.DeleteAppDict == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAppDict_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAppDict_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteAppDict(childComplexity, args["dictID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteAppDict(childComplexity, args["dictID"].(int)), true
 	case "Mutation.deleteAppDictItem":
-		if e.complexity.Mutation.DeleteAppDictItem == nil {
+		if e.ComplexityRoot.Mutation.DeleteAppDictItem == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAppDictItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAppDictItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteAppDictItem(childComplexity, args["itemID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteAppDictItem(childComplexity, args["itemID"].(int)), true
 	case "Mutation.deleteAppMenu":
-		if e.complexity.Mutation.DeleteAppMenu == nil {
+		if e.ComplexityRoot.Mutation.DeleteAppMenu == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAppMenu_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAppMenu_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteAppMenu(childComplexity, args["menuID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteAppMenu(childComplexity, args["menuID"].(int)), true
 	case "Mutation.deleteAppPolicy":
-		if e.complexity.Mutation.DeleteAppPolicy == nil {
+		if e.ComplexityRoot.Mutation.DeleteAppPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAppPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAppPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteAppPolicy(childComplexity, args["policyID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteAppPolicy(childComplexity, args["policyID"].(int)), true
 	case "Mutation.deleteAppPolicyView":
-		if e.complexity.Mutation.DeleteAppPolicyView == nil {
+		if e.ComplexityRoot.Mutation.DeleteAppPolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAppPolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAppPolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteAppPolicyView(childComplexity, args["appPolicyViewID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteAppPolicyView(childComplexity, args["appPolicyViewID"].(int)), true
 	case "Mutation.deleteAppRole":
-		if e.complexity.Mutation.DeleteAppRole == nil {
+		if e.ComplexityRoot.Mutation.DeleteAppRole == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteAppRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteAppRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteAppRole(childComplexity, args["roleID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteAppRole(childComplexity, args["roleID"].(int)), true
 	case "Mutation.deleteCountry":
-		if e.complexity.Mutation.DeleteCountry == nil {
+		if e.ComplexityRoot.Mutation.DeleteCountry == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteCountry_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteCountry_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteCountry(childComplexity, args["countryID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteCountry(childComplexity, args["countryID"].(int)), true
 	case "Mutation.deleteCurrency":
-		if e.complexity.Mutation.DeleteCurrency == nil {
+		if e.ComplexityRoot.Mutation.DeleteCurrency == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteCurrency_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteCurrency_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteCurrency(childComplexity, args["currencyID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteCurrency(childComplexity, args["currencyID"].(int)), true
 	case "Mutation.deleteFileIdentity":
-		if e.complexity.Mutation.DeleteFileIdentity == nil {
+		if e.ComplexityRoot.Mutation.DeleteFileIdentity == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteFileIdentity_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteFileIdentity_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteFileIdentity(childComplexity, args["id"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteFileIdentity(childComplexity, args["id"].(int)), true
 	case "Mutation.deleteFileSource":
-		if e.complexity.Mutation.DeleteFileSource == nil {
+		if e.ComplexityRoot.Mutation.DeleteFileSource == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteFileSource_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteFileSource_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteFileSource(childComplexity, args["fsID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteFileSource(childComplexity, args["fsID"].(int)), true
 	case "Mutation.deleteOauthClient":
-		if e.complexity.Mutation.DeleteOauthClient == nil {
+		if e.ComplexityRoot.Mutation.DeleteOauthClient == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteOauthClient_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteOauthClient_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteOauthClient(childComplexity, args["id"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteOauthClient(childComplexity, args["id"].(int)), true
 	case "Mutation.deleteOrganization":
-		if e.complexity.Mutation.DeleteOrganization == nil {
+		if e.ComplexityRoot.Mutation.DeleteOrganization == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteOrganization_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteOrganization_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteOrganization(childComplexity, args["orgID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteOrganization(childComplexity, args["orgID"].(int)), true
 	case "Mutation.deleteOrganizationPolicy":
-		if e.complexity.Mutation.DeleteOrganizationPolicy == nil {
+		if e.ComplexityRoot.Mutation.DeleteOrganizationPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteOrganizationPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteOrganizationPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteOrganizationPolicy(childComplexity, args["orgPolicyID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteOrganizationPolicy(childComplexity, args["orgPolicyID"].(int)), true
 	case "Mutation.deleteQuota":
-		if e.complexity.Mutation.DeleteQuota == nil {
+		if e.ComplexityRoot.Mutation.DeleteQuota == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteQuota_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteQuota_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteQuota(childComplexity, args["id"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteQuota(childComplexity, args["id"].(int)), true
 	case "Mutation.deleteQuotaItem":
-		if e.complexity.Mutation.DeleteQuotaItem == nil {
+		if e.ComplexityRoot.Mutation.DeleteQuotaItem == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteQuotaItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteQuotaItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteQuotaItem(childComplexity, args["id"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteQuotaItem(childComplexity, args["id"].(int)), true
 	case "Mutation.deleteRegion":
-		if e.complexity.Mutation.DeleteRegion == nil {
+		if e.ComplexityRoot.Mutation.DeleteRegion == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteRegion_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteRegion_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteRegion(childComplexity, args["regionID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteRegion(childComplexity, args["regionID"].(int)), true
 	case "Mutation.deleteRole":
-		if e.complexity.Mutation.DeleteRole == nil {
+		if e.ComplexityRoot.Mutation.DeleteRole == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteRole(childComplexity, args["roleID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteRole(childComplexity, args["roleID"].(int)), true
 	case "Mutation.deleteUser":
-		if e.complexity.Mutation.DeleteUser == nil {
+		if e.ComplexityRoot.Mutation.DeleteUser == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteUser(childComplexity, args["userID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteUser(childComplexity, args["userID"].(int)), true
 	case "Mutation.deleteUserDevice":
-		if e.complexity.Mutation.DeleteUserDevice == nil {
+		if e.ComplexityRoot.Mutation.DeleteUserDevice == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteUserDevice_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteUserDevice_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteUserDevice(childComplexity, args["userID"].(int), args["deviceID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteUserDevice(childComplexity, args["userID"].(int), args["deviceID"].(int)), true
 	case "Mutation.deleteUserIdentity":
-		if e.complexity.Mutation.DeleteUserIdentity == nil {
+		if e.ComplexityRoot.Mutation.DeleteUserIdentity == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_deleteUserIdentity_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_deleteUserIdentity_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DeleteUserIdentity(childComplexity, args["id"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DeleteUserIdentity(childComplexity, args["id"].(int)), true
 	case "Mutation.deleteUserPasswordPolicy":
-		if e.complexity.Mutation.DeleteUserPasswordPolicy == nil {
+		if e.ComplexityRoot.Mutation.DeleteUserPasswordPolicy == nil {
 			break
 		}
 
-		return e.complexity.Mutation.DeleteUserPasswordPolicy(childComplexity), true
-
+		return e.ComplexityRoot.Mutation.DeleteUserPasswordPolicy(childComplexity), true
 	case "Mutation.disableMFA":
-		if e.complexity.Mutation.DisableMfa == nil {
+		if e.ComplexityRoot.Mutation.DisableMfa == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_disableMFA_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_disableMFA_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DisableMfa(childComplexity, args["userID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DisableMfa(childComplexity, args["userID"].(int)), true
 	case "Mutation.disableOauthClient":
-		if e.complexity.Mutation.DisableOauthClient == nil {
+		if e.ComplexityRoot.Mutation.DisableOauthClient == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_disableOauthClient_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_disableOauthClient_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.DisableOauthClient(childComplexity, args["id"].(int)), true
-
+		return e.ComplexityRoot.Mutation.DisableOauthClient(childComplexity, args["id"].(int)), true
 	case "Mutation.enableDirectory":
-		if e.complexity.Mutation.EnableDirectory == nil {
+		if e.ComplexityRoot.Mutation.EnableDirectory == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_enableDirectory_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_enableDirectory_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.EnableDirectory(childComplexity, args["input"].(model.EnableDirectoryInput)), true
-
+		return e.ComplexityRoot.Mutation.EnableDirectory(childComplexity, args["input"].(model.EnableDirectoryInput)), true
 	case "Mutation.enableMFA":
-		if e.complexity.Mutation.EnableMfa == nil {
+		if e.ComplexityRoot.Mutation.EnableMfa == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_enableMFA_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_enableMFA_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.EnableMfa(childComplexity, args["userID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.EnableMfa(childComplexity, args["userID"].(int)), true
 	case "Mutation.enableOauthClient":
-		if e.complexity.Mutation.EnableOauthClient == nil {
+		if e.ComplexityRoot.Mutation.EnableOauthClient == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_enableOauthClient_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_enableOauthClient_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.EnableOauthClient(childComplexity, args["id"].(int)), true
-
+		return e.ComplexityRoot.Mutation.EnableOauthClient(childComplexity, args["id"].(int)), true
 	case "Mutation.enableVerifyUserDevice":
-		if e.complexity.Mutation.EnableVerifyUserDevice == nil {
+		if e.ComplexityRoot.Mutation.EnableVerifyUserDevice == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_enableVerifyUserDevice_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_enableVerifyUserDevice_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.EnableVerifyUserDevice(childComplexity, args["userID"].(int), args["enable"].(bool), args["deviceInfoInput"].(ent.CreateUserDeviceInput)), true
-
+		return e.ComplexityRoot.Mutation.EnableVerifyUserDevice(childComplexity, args["userID"].(int), args["enable"].(bool), args["deviceInfoInput"].(ent.CreateUserDeviceInput)), true
 	case "Mutation.grant":
-		if e.complexity.Mutation.Grant == nil {
+		if e.ComplexityRoot.Mutation.Grant == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_grant_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_grant_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.Grant(childComplexity, args["input"].(ent.CreatePermissionInput)), true
-
+		return e.ComplexityRoot.Mutation.Grant(childComplexity, args["input"].(ent.CreatePermissionInput)), true
 	case "Mutation.moveAppDictItem":
-		if e.complexity.Mutation.MoveAppDictItem == nil {
+		if e.ComplexityRoot.Mutation.MoveAppDictItem == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_moveAppDictItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_moveAppDictItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.MoveAppDictItem(childComplexity, args["sourceID"].(int), args["targetID"].(int), args["action"].(model.TreeAction)), true
-
+		return e.ComplexityRoot.Mutation.MoveAppDictItem(childComplexity, args["sourceID"].(int), args["targetID"].(int), args["action"].(model.TreeAction)), true
 	case "Mutation.moveAppMenu":
-		if e.complexity.Mutation.MoveAppMenu == nil {
+		if e.ComplexityRoot.Mutation.MoveAppMenu == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_moveAppMenu_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_moveAppMenu_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.MoveAppMenu(childComplexity, args["sourceID"].(int), args["targetID"].(int), args["action"].(model.TreeAction)), true
-
+		return e.ComplexityRoot.Mutation.MoveAppMenu(childComplexity, args["sourceID"].(int), args["targetID"].(int), args["action"].(model.TreeAction)), true
 	case "Mutation.moveAppPolicyView":
-		if e.complexity.Mutation.MoveAppPolicyView == nil {
+		if e.ComplexityRoot.Mutation.MoveAppPolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_moveAppPolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_moveAppPolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.MoveAppPolicyView(childComplexity, args["sourceID"].(int), args["targetID"].(int), args["action"].(model.TreeAction)), true
-
+		return e.ComplexityRoot.Mutation.MoveAppPolicyView(childComplexity, args["sourceID"].(int), args["targetID"].(int), args["action"].(model.TreeAction)), true
 	case "Mutation.moveCountry":
-		if e.complexity.Mutation.MoveCountry == nil {
+		if e.ComplexityRoot.Mutation.MoveCountry == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_moveCountry_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_moveCountry_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.MoveCountry(childComplexity, args["sourceID"].(int), args["targetId"].(int), args["action"].(model.ListAction)), true
-
+		return e.ComplexityRoot.Mutation.MoveCountry(childComplexity, args["sourceID"].(int), args["targetId"].(int), args["action"].(model.ListAction)), true
 	case "Mutation.moveOrganization":
-		if e.complexity.Mutation.MoveOrganization == nil {
+		if e.ComplexityRoot.Mutation.MoveOrganization == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_moveOrganization_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_moveOrganization_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.MoveOrganization(childComplexity, args["sourceID"].(int), args["targetId"].(int), args["action"].(model.TreeAction)), true
-
+		return e.ComplexityRoot.Mutation.MoveOrganization(childComplexity, args["sourceID"].(int), args["targetId"].(int), args["action"].(model.TreeAction)), true
 	case "Mutation.moveRegion":
-		if e.complexity.Mutation.MoveRegion == nil {
+		if e.ComplexityRoot.Mutation.MoveRegion == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_moveRegion_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_moveRegion_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.MoveRegion(childComplexity, args["sourceID"].(int), args["targetId"].(int), args["action"].(model.TreeAction)), true
-
+		return e.ComplexityRoot.Mutation.MoveRegion(childComplexity, args["sourceID"].(int), args["targetId"].(int), args["action"].(model.TreeAction)), true
 	case "Mutation.recoverOrgUser":
-		if e.complexity.Mutation.RecoverOrgUser == nil {
+		if e.ComplexityRoot.Mutation.RecoverOrgUser == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_recoverOrgUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_recoverOrgUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.RecoverOrgUser(childComplexity, args["userID"].(int), args["userInput"].(ent.UpdateUserInput), args["pwdKind"].(userloginprofile.SetKind), args["pwdInput"].(*ent.CreateUserPasswordInput), args["contact"].(*ent.UpdateUserAddrInput)), true
-
+		return e.ComplexityRoot.Mutation.RecoverOrgUser(childComplexity, args["userID"].(int), args["userInput"].(ent.UpdateUserInput), args["pwdKind"].(userloginprofile.SetKind), args["pwdInput"].(*ent.CreateUserPasswordInput), args["contact"].(*ent.UpdateUserAddrInput)), true
 	case "Mutation.removeOrganizationUser":
-		if e.complexity.Mutation.RemoveOrganizationUser == nil {
+		if e.ComplexityRoot.Mutation.RemoveOrganizationUser == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_removeOrganizationUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_removeOrganizationUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.RemoveOrganizationUser(childComplexity, args["orgID"].(int), args["userID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.RemoveOrganizationUser(childComplexity, args["orgID"].(int), args["userID"].(int)), true
 	case "Mutation.resetUserPasswordByEmail":
-		if e.complexity.Mutation.ResetUserPasswordByEmail == nil {
+		if e.ComplexityRoot.Mutation.ResetUserPasswordByEmail == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_resetUserPasswordByEmail_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_resetUserPasswordByEmail_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.ResetUserPasswordByEmail(childComplexity, args["userId"].(int)), true
-
+		return e.ComplexityRoot.Mutation.ResetUserPasswordByEmail(childComplexity, args["userId"].(int)), true
 	case "Mutation.revoke":
-		if e.complexity.Mutation.Revoke == nil {
+		if e.ComplexityRoot.Mutation.Revoke == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_revoke_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_revoke_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.Revoke(childComplexity, args["orgID"].(int), args["permissionID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.Revoke(childComplexity, args["orgID"].(int), args["permissionID"].(int)), true
 	case "Mutation.revokeAppRolePolicy":
-		if e.complexity.Mutation.RevokeAppRolePolicy == nil {
+		if e.ComplexityRoot.Mutation.RevokeAppRolePolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_revokeAppRolePolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_revokeAppRolePolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.RevokeAppRolePolicy(childComplexity, args["appID"].(int), args["roleID"].(int), args["policyIDs"].([]int)), true
-
+		return e.ComplexityRoot.Mutation.RevokeAppRolePolicy(childComplexity, args["appID"].(int), args["roleID"].(int), args["policyIDs"].([]int)), true
 	case "Mutation.revokeOrganizationApp":
-		if e.complexity.Mutation.RevokeOrganizationApp == nil {
+		if e.ComplexityRoot.Mutation.RevokeOrganizationApp == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_revokeOrganizationApp_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_revokeOrganizationApp_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.RevokeOrganizationApp(childComplexity, args["orgID"].(int), args["appID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.RevokeOrganizationApp(childComplexity, args["orgID"].(int), args["appID"].(int)), true
 	case "Mutation.revokeOrganizationAppPolicy":
-		if e.complexity.Mutation.RevokeOrganizationAppPolicy == nil {
+		if e.ComplexityRoot.Mutation.RevokeOrganizationAppPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_revokeOrganizationAppPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_revokeOrganizationAppPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.RevokeOrganizationAppPolicy(childComplexity, args["orgID"].(int), args["appPolicyID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.RevokeOrganizationAppPolicy(childComplexity, args["orgID"].(int), args["appPolicyID"].(int)), true
 	case "Mutation.revokeOrganizationAppRole":
-		if e.complexity.Mutation.RevokeOrganizationAppRole == nil {
+		if e.ComplexityRoot.Mutation.RevokeOrganizationAppRole == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_revokeOrganizationAppRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_revokeOrganizationAppRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.RevokeOrganizationAppRole(childComplexity, args["orgID"].(int), args["appRoleID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.RevokeOrganizationAppRole(childComplexity, args["orgID"].(int), args["appRoleID"].(int)), true
 	case "Mutation.revokeRoleUser":
-		if e.complexity.Mutation.RevokeRoleUser == nil {
+		if e.ComplexityRoot.Mutation.RevokeRoleUser == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_revokeRoleUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_revokeRoleUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.RevokeRoleUser(childComplexity, args["roleID"].(int), args["userID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.RevokeRoleUser(childComplexity, args["roleID"].(int), args["userID"].(int)), true
 	case "Mutation.saveOrgUserPreference":
-		if e.complexity.Mutation.SaveOrgUserPreference == nil {
+		if e.ComplexityRoot.Mutation.SaveOrgUserPreference == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_saveOrgUserPreference_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_saveOrgUserPreference_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.SaveOrgUserPreference(childComplexity, args["input"].(model.OrgUserPreferenceInput)), true
-
+		return e.ComplexityRoot.Mutation.SaveOrgUserPreference(childComplexity, args["input"].(model.OrgUserPreferenceInput)), true
 	case "Mutation.sendMFAToUserByEmail":
-		if e.complexity.Mutation.SendMFAToUserByEmail == nil {
+		if e.ComplexityRoot.Mutation.SendMFAToUserByEmail == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_sendMFAToUserByEmail_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_sendMFAToUserByEmail_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.SendMFAToUserByEmail(childComplexity, args["userID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.SendMFAToUserByEmail(childComplexity, args["userID"].(int)), true
 	case "Mutation.setDefaultFileIdentity":
-		if e.complexity.Mutation.SetDefaultFileIdentity == nil {
+		if e.ComplexityRoot.Mutation.SetDefaultFileIdentity == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_setDefaultFileIdentity_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_setDefaultFileIdentity_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.SetDefaultFileIdentity(childComplexity, args["identityID"].(int), args["orgID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.SetDefaultFileIdentity(childComplexity, args["identityID"].(int), args["orgID"].(int)), true
 	case "Mutation.syncAppRoleToOrg":
-		if e.complexity.Mutation.SyncAppRoleToOrg == nil {
+		if e.ComplexityRoot.Mutation.SyncAppRoleToOrg == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_syncAppRoleToOrg_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_syncAppRoleToOrg_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.SyncAppRoleToOrg(childComplexity, args["orgID"].(int), args["appRoleID"].(int)), true
-
+		return e.ComplexityRoot.Mutation.SyncAppRoleToOrg(childComplexity, args["orgID"].(int), args["appRoleID"].(int)), true
 	case "Mutation.updateApp":
-		if e.complexity.Mutation.UpdateApp == nil {
+		if e.ComplexityRoot.Mutation.UpdateApp == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateApp_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateApp_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateApp(childComplexity, args["appID"].(int), args["input"].(ent.UpdateAppInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateApp(childComplexity, args["appID"].(int), args["input"].(ent.UpdateAppInput)), true
 	case "Mutation.updateAppAction":
-		if e.complexity.Mutation.UpdateAppAction == nil {
+		if e.ComplexityRoot.Mutation.UpdateAppAction == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAppAction_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAppAction_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateAppAction(childComplexity, args["actionID"].(int), args["input"].(ent.UpdateAppActionInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateAppAction(childComplexity, args["actionID"].(int), args["input"].(ent.UpdateAppActionInput)), true
 	case "Mutation.updateAppDict":
-		if e.complexity.Mutation.UpdateAppDict == nil {
+		if e.ComplexityRoot.Mutation.UpdateAppDict == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAppDict_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAppDict_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateAppDict(childComplexity, args["dictID"].(int), args["input"].(ent.UpdateAppDictInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateAppDict(childComplexity, args["dictID"].(int), args["input"].(ent.UpdateAppDictInput)), true
 	case "Mutation.updateAppDictItem":
-		if e.complexity.Mutation.UpdateAppDictItem == nil {
+		if e.ComplexityRoot.Mutation.UpdateAppDictItem == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAppDictItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAppDictItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateAppDictItem(childComplexity, args["itemID"].(int), args["input"].(ent.UpdateAppDictItemInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateAppDictItem(childComplexity, args["itemID"].(int), args["input"].(ent.UpdateAppDictItemInput)), true
 	case "Mutation.updateAppMenu":
-		if e.complexity.Mutation.UpdateAppMenu == nil {
+		if e.ComplexityRoot.Mutation.UpdateAppMenu == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAppMenu_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAppMenu_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateAppMenu(childComplexity, args["menuID"].(int), args["input"].(ent.UpdateAppMenuInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateAppMenu(childComplexity, args["menuID"].(int), args["input"].(ent.UpdateAppMenuInput)), true
 	case "Mutation.updateAppPolicy":
-		if e.complexity.Mutation.UpdateAppPolicy == nil {
+		if e.ComplexityRoot.Mutation.UpdateAppPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAppPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAppPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateAppPolicy(childComplexity, args["policyID"].(int), args["input"].(ent.UpdateAppPolicyInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateAppPolicy(childComplexity, args["policyID"].(int), args["input"].(ent.UpdateAppPolicyInput)), true
 	case "Mutation.updateAppPolicyView":
-		if e.complexity.Mutation.UpdateAppPolicyView == nil {
+		if e.ComplexityRoot.Mutation.UpdateAppPolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAppPolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAppPolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateAppPolicyView(childComplexity, args["appPolicyViewID"].(int), args["input"].(ent.UpdateAppPolicyViewInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateAppPolicyView(childComplexity, args["appPolicyViewID"].(int), args["input"].(ent.UpdateAppPolicyViewInput)), true
 	case "Mutation.updateAppRes":
-		if e.complexity.Mutation.UpdateAppRes == nil {
+		if e.ComplexityRoot.Mutation.UpdateAppRes == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAppRes_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAppRes_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateAppRes(childComplexity, args["appResID"].(int), args["input"].(ent.UpdateAppResInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateAppRes(childComplexity, args["appResID"].(int), args["input"].(ent.UpdateAppResInput)), true
 	case "Mutation.updateAppRole":
-		if e.complexity.Mutation.UpdateAppRole == nil {
+		if e.ComplexityRoot.Mutation.UpdateAppRole == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateAppRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateAppRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateAppRole(childComplexity, args["roleID"].(int), args["input"].(ent.UpdateAppRoleInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateAppRole(childComplexity, args["roleID"].(int), args["input"].(ent.UpdateAppRoleInput)), true
 	case "Mutation.updateCountry":
-		if e.complexity.Mutation.UpdateCountry == nil {
+		if e.ComplexityRoot.Mutation.UpdateCountry == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateCountry_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateCountry_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateCountry(childComplexity, args["countryID"].(int), args["input"].(ent.UpdateCountryInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateCountry(childComplexity, args["countryID"].(int), args["input"].(ent.UpdateCountryInput)), true
 	case "Mutation.updateCurrency":
-		if e.complexity.Mutation.UpdateCurrency == nil {
+		if e.ComplexityRoot.Mutation.UpdateCurrency == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateCurrency_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateCurrency_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateCurrency(childComplexity, args["currencyID"].(int), args["input"].(ent.UpdateCurrencyInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateCurrency(childComplexity, args["currencyID"].(int), args["input"].(ent.UpdateCurrencyInput)), true
 	case "Mutation.updateFileIdentity":
-		if e.complexity.Mutation.UpdateFileIdentity == nil {
+		if e.ComplexityRoot.Mutation.UpdateFileIdentity == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateFileIdentity_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateFileIdentity_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateFileIdentity(childComplexity, args["id"].(int), args["input"].(ent.UpdateFileIdentityInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateFileIdentity(childComplexity, args["id"].(int), args["input"].(ent.UpdateFileIdentityInput)), true
 	case "Mutation.updateFileSource":
-		if e.complexity.Mutation.UpdateFileSource == nil {
+		if e.ComplexityRoot.Mutation.UpdateFileSource == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateFileSource_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateFileSource_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateFileSource(childComplexity, args["fsID"].(int), args["input"].(ent.UpdateFileSourceInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateFileSource(childComplexity, args["fsID"].(int), args["input"].(ent.UpdateFileSourceInput)), true
 	case "Mutation.updateLoginProfile":
-		if e.complexity.Mutation.UpdateLoginProfile == nil {
+		if e.ComplexityRoot.Mutation.UpdateLoginProfile == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateLoginProfile_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateLoginProfile_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateLoginProfile(childComplexity, args["userID"].(int), args["input"].(ent.UpdateUserLoginProfileInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateLoginProfile(childComplexity, args["userID"].(int), args["input"].(ent.UpdateUserLoginProfileInput)), true
 	case "Mutation.updateOrganization":
-		if e.complexity.Mutation.UpdateOrganization == nil {
+		if e.ComplexityRoot.Mutation.UpdateOrganization == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateOrganization_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateOrganization_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateOrganization(childComplexity, args["orgID"].(int), args["input"].(ent.UpdateOrgInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateOrganization(childComplexity, args["orgID"].(int), args["input"].(ent.UpdateOrgInput)), true
 	case "Mutation.updateOrganizationPolicy":
-		if e.complexity.Mutation.UpdateOrganizationPolicy == nil {
+		if e.ComplexityRoot.Mutation.UpdateOrganizationPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateOrganizationPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateOrganizationPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateOrganizationPolicy(childComplexity, args["orgPolicyID"].(int), args["input"].(ent.UpdateOrgPolicyInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateOrganizationPolicy(childComplexity, args["orgPolicyID"].(int), args["input"].(ent.UpdateOrgPolicyInput)), true
 	case "Mutation.updatePermission":
-		if e.complexity.Mutation.UpdatePermission == nil {
+		if e.ComplexityRoot.Mutation.UpdatePermission == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updatePermission_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updatePermission_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdatePermission(childComplexity, args["permissionID"].(int), args["input"].(ent.UpdatePermissionInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdatePermission(childComplexity, args["permissionID"].(int), args["input"].(ent.UpdatePermissionInput)), true
 	case "Mutation.updateQuota":
-		if e.complexity.Mutation.UpdateQuota == nil {
+		if e.ComplexityRoot.Mutation.UpdateQuota == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateQuota_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateQuota_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateQuota(childComplexity, args["id"].(int), args["input"].(ent.UpdateQuotaInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateQuota(childComplexity, args["id"].(int), args["input"].(ent.UpdateQuotaInput)), true
 	case "Mutation.updateQuotaItem":
-		if e.complexity.Mutation.UpdateQuotaItem == nil {
+		if e.ComplexityRoot.Mutation.UpdateQuotaItem == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateQuotaItem_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateQuotaItem_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateQuotaItem(childComplexity, args["id"].(int), args["input"].(ent.UpdateQuotaItemInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateQuotaItem(childComplexity, args["id"].(int), args["input"].(ent.UpdateQuotaItemInput)), true
 	case "Mutation.updateRegion":
-		if e.complexity.Mutation.UpdateRegion == nil {
+		if e.ComplexityRoot.Mutation.UpdateRegion == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateRegion_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateRegion_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateRegion(childComplexity, args["regionID"].(int), args["input"].(ent.UpdateRegionInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateRegion(childComplexity, args["regionID"].(int), args["input"].(ent.UpdateRegionInput)), true
 	case "Mutation.updateRole":
-		if e.complexity.Mutation.UpdateRole == nil {
+		if e.ComplexityRoot.Mutation.UpdateRole == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateRole(childComplexity, args["roleID"].(int), args["input"].(ent.UpdateOrgRoleInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateRole(childComplexity, args["roleID"].(int), args["input"].(ent.UpdateOrgRoleInput)), true
 	case "Mutation.updateUser":
-		if e.complexity.Mutation.UpdateUser == nil {
+		if e.ComplexityRoot.Mutation.UpdateUser == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateUser(childComplexity, args["userID"].(int), args["input"].(ent.UpdateUserInput), args["contact"].(*ent.UpdateUserAddrInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateUser(childComplexity, args["userID"].(int), args["input"].(ent.UpdateUserInput), args["contact"].(*ent.UpdateUserAddrInput)), true
 	case "Mutation.updateUserDevice":
-		if e.complexity.Mutation.UpdateUserDevice == nil {
+		if e.ComplexityRoot.Mutation.UpdateUserDevice == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateUserDevice_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateUserDevice_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateUserDevice(childComplexity, args["deviceID"].(int), args["input"].(ent.UpdateUserDeviceInput)), true
-
+		return e.ComplexityRoot.Mutation.UpdateUserDevice(childComplexity, args["deviceID"].(int), args["input"].(ent.UpdateUserDeviceInput)), true
 	case "Mutation.updateUserPasswordPolicy":
-		if e.complexity.Mutation.UpdateUserPasswordPolicy == nil {
+		if e.ComplexityRoot.Mutation.UpdateUserPasswordPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Mutation_updateUserPasswordPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Mutation_updateUserPasswordPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Mutation.UpdateUserPasswordPolicy(childComplexity, args["orgID"].(int), args["input"].(ent.UpdateUserPasswordPolicyInput)), true
+		return e.ComplexityRoot.Mutation.UpdateUserPasswordPolicy(childComplexity, args["orgID"].(int), args["input"].(ent.UpdateUserPasswordPolicyInput)), true
 
 	case "OauthClient.clientID":
-		if e.complexity.OauthClient.ClientID == nil {
+		if e.ComplexityRoot.OauthClient.ClientID == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.ClientID(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.ClientID(childComplexity), true
 	case "OauthClient.clientSecret":
-		if e.complexity.OauthClient.ClientSecret == nil {
+		if e.ComplexityRoot.OauthClient.ClientSecret == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.ClientSecret(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.ClientSecret(childComplexity), true
 	case "OauthClient.createdAt":
-		if e.complexity.OauthClient.CreatedAt == nil {
+		if e.ComplexityRoot.OauthClient.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.CreatedAt(childComplexity), true
 	case "OauthClient.createdBy":
-		if e.complexity.OauthClient.CreatedBy == nil {
+		if e.ComplexityRoot.OauthClient.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.CreatedBy(childComplexity), true
 	case "OauthClient.grantTypes":
-		if e.complexity.OauthClient.GrantTypes == nil {
+		if e.ComplexityRoot.OauthClient.GrantTypes == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.GrantTypes(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.GrantTypes(childComplexity), true
 	case "OauthClient.id":
-		if e.complexity.OauthClient.ID == nil {
+		if e.ComplexityRoot.OauthClient.ID == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.ID(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.ID(childComplexity), true
 	case "OauthClient.lastAuthAt":
-		if e.complexity.OauthClient.LastAuthAt == nil {
+		if e.ComplexityRoot.OauthClient.LastAuthAt == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.LastAuthAt(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.LastAuthAt(childComplexity), true
 	case "OauthClient.name":
-		if e.complexity.OauthClient.Name == nil {
+		if e.ComplexityRoot.OauthClient.Name == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.Name(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.Name(childComplexity), true
 	case "OauthClient.status":
-		if e.complexity.OauthClient.Status == nil {
+		if e.ComplexityRoot.OauthClient.Status == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.Status(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.Status(childComplexity), true
 	case "OauthClient.updatedAt":
-		if e.complexity.OauthClient.UpdatedAt == nil {
+		if e.ComplexityRoot.OauthClient.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.UpdatedAt(childComplexity), true
 	case "OauthClient.updatedBy":
-		if e.complexity.OauthClient.UpdatedBy == nil {
+		if e.ComplexityRoot.OauthClient.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.UpdatedBy(childComplexity), true
 	case "OauthClient.user":
-		if e.complexity.OauthClient.User == nil {
+		if e.ComplexityRoot.OauthClient.User == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.User(childComplexity), true
-
+		return e.ComplexityRoot.OauthClient.User(childComplexity), true
 	case "OauthClient.userID":
-		if e.complexity.OauthClient.UserID == nil {
+		if e.ComplexityRoot.OauthClient.UserID == nil {
 			break
 		}
 
-		return e.complexity.OauthClient.UserID(childComplexity), true
+		return e.ComplexityRoot.OauthClient.UserID(childComplexity), true
 
 	case "Org.actualDomain":
-		if e.complexity.Org.ActualDomain == nil {
+		if e.ComplexityRoot.Org.ActualDomain == nil {
 			break
 		}
 
-		return e.complexity.Org.ActualDomain(childComplexity), true
-
+		return e.ComplexityRoot.Org.ActualDomain(childComplexity), true
 	case "Org.apps":
-		if e.complexity.Org.Apps == nil {
+		if e.ComplexityRoot.Org.Apps == nil {
 			break
 		}
 
-		args, err := ec.field_Org_apps_args(context.TODO(), rawArgs)
+		args, err := ec.field_Org_apps_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Org.Apps(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppOrder), args["where"].(*ent.AppWhereInput)), true
-
+		return e.ComplexityRoot.Org.Apps(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppOrder), args["where"].(*ent.AppWhereInput)), true
 	case "Org.children":
-		if e.complexity.Org.Children == nil {
+		if e.ComplexityRoot.Org.Children == nil {
 			break
 		}
 
-		return e.complexity.Org.Children(childComplexity), true
-
+		return e.ComplexityRoot.Org.Children(childComplexity), true
 	case "Org.code":
-		if e.complexity.Org.Code == nil {
+		if e.ComplexityRoot.Org.Code == nil {
 			break
 		}
 
-		return e.complexity.Org.Code(childComplexity), true
-
+		return e.ComplexityRoot.Org.Code(childComplexity), true
 	case "Org.countryCode":
-		if e.complexity.Org.CountryCode == nil {
+		if e.ComplexityRoot.Org.CountryCode == nil {
 			break
 		}
 
-		return e.complexity.Org.CountryCode(childComplexity), true
-
+		return e.ComplexityRoot.Org.CountryCode(childComplexity), true
 	case "Org.createdAt":
-		if e.complexity.Org.CreatedAt == nil {
+		if e.ComplexityRoot.Org.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.Org.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Org.CreatedAt(childComplexity), true
 	case "Org.createdBy":
-		if e.complexity.Org.CreatedBy == nil {
+		if e.ComplexityRoot.Org.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.Org.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Org.CreatedBy(childComplexity), true
 	case "Org.customDomain":
-		if e.complexity.Org.CustomDomain == nil {
+		if e.ComplexityRoot.Org.CustomDomain == nil {
 			break
 		}
 
-		return e.complexity.Org.CustomDomain(childComplexity), true
-
+		return e.ComplexityRoot.Org.CustomDomain(childComplexity), true
 	case "Org.deletedAt":
-		if e.complexity.Org.DeletedAt == nil {
+		if e.ComplexityRoot.Org.DeletedAt == nil {
 			break
 		}
 
-		return e.complexity.Org.DeletedAt(childComplexity), true
-
+		return e.ComplexityRoot.Org.DeletedAt(childComplexity), true
 	case "Org.displaySort":
-		if e.complexity.Org.DisplaySort == nil {
+		if e.ComplexityRoot.Org.DisplaySort == nil {
 			break
 		}
 
-		return e.complexity.Org.DisplaySort(childComplexity), true
-
+		return e.ComplexityRoot.Org.DisplaySort(childComplexity), true
 	case "Org.domain":
-		if e.complexity.Org.Domain == nil {
+		if e.ComplexityRoot.Org.Domain == nil {
 			break
 		}
 
-		return e.complexity.Org.Domain(childComplexity), true
-
+		return e.ComplexityRoot.Org.Domain(childComplexity), true
 	case "Org.fileIdentities":
-		if e.complexity.Org.FileIdentities == nil {
+		if e.ComplexityRoot.Org.FileIdentities == nil {
 			break
 		}
 
-		return e.complexity.Org.FileIdentities(childComplexity), true
-
+		return e.ComplexityRoot.Org.FileIdentities(childComplexity), true
 	case "Org.id":
-		if e.complexity.Org.ID == nil {
+		if e.ComplexityRoot.Org.ID == nil {
 			break
 		}
 
-		return e.complexity.Org.ID(childComplexity), true
-
+		return e.ComplexityRoot.Org.ID(childComplexity), true
 	case "Org.isAllowRevokeAppPolicy":
-		if e.complexity.Org.IsAllowRevokeAppPolicy == nil {
+		if e.ComplexityRoot.Org.IsAllowRevokeAppPolicy == nil {
 			break
 		}
 
-		args, err := ec.field_Org_isAllowRevokeAppPolicy_args(context.TODO(), rawArgs)
+		args, err := ec.field_Org_isAllowRevokeAppPolicy_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Org.IsAllowRevokeAppPolicy(childComplexity, args["appPolicyID"].(int)), true
-
+		return e.ComplexityRoot.Org.IsAllowRevokeAppPolicy(childComplexity, args["appPolicyID"].(int)), true
 	case "Org.kind":
-		if e.complexity.Org.Kind == nil {
+		if e.ComplexityRoot.Org.Kind == nil {
 			break
 		}
 
-		return e.complexity.Org.Kind(childComplexity), true
-
+		return e.ComplexityRoot.Org.Kind(childComplexity), true
 	case "Org.localCurrency":
-		if e.complexity.Org.LocalCurrency == nil {
+		if e.ComplexityRoot.Org.LocalCurrency == nil {
 			break
 		}
 
-		return e.complexity.Org.LocalCurrency(childComplexity), true
-
+		return e.ComplexityRoot.Org.LocalCurrency(childComplexity), true
 	case "Org.logo":
-		if e.complexity.Org.Logo == nil {
+		if e.ComplexityRoot.Org.Logo == nil {
 			break
 		}
 
-		return e.complexity.Org.Logo(childComplexity), true
-
+		return e.ComplexityRoot.Org.Logo(childComplexity), true
 	case "Org.name":
-		if e.complexity.Org.Name == nil {
+		if e.ComplexityRoot.Org.Name == nil {
 			break
 		}
 
-		return e.complexity.Org.Name(childComplexity), true
-
+		return e.ComplexityRoot.Org.Name(childComplexity), true
 	case "Org.orgQuota":
-		if e.complexity.Org.OrgQuota == nil {
+		if e.ComplexityRoot.Org.OrgQuota == nil {
 			break
 		}
 
-		return e.complexity.Org.OrgQuota(childComplexity), true
-
+		return e.ComplexityRoot.Org.OrgQuota(childComplexity), true
 	case "Org.owner":
-		if e.complexity.Org.Owner == nil {
+		if e.ComplexityRoot.Org.Owner == nil {
 			break
 		}
 
-		return e.complexity.Org.Owner(childComplexity), true
-
+		return e.ComplexityRoot.Org.Owner(childComplexity), true
 	case "Org.ownerID":
-		if e.complexity.Org.OwnerID == nil {
+		if e.ComplexityRoot.Org.OwnerID == nil {
 			break
 		}
 
-		return e.complexity.Org.OwnerID(childComplexity), true
-
+		return e.ComplexityRoot.Org.OwnerID(childComplexity), true
 	case "Org.parent":
-		if e.complexity.Org.Parent == nil {
+		if e.ComplexityRoot.Org.Parent == nil {
 			break
 		}
 
-		return e.complexity.Org.Parent(childComplexity), true
-
+		return e.ComplexityRoot.Org.Parent(childComplexity), true
 	case "Org.parentID":
-		if e.complexity.Org.ParentID == nil {
+		if e.ComplexityRoot.Org.ParentID == nil {
 			break
 		}
 
-		return e.complexity.Org.ParentID(childComplexity), true
-
+		return e.ComplexityRoot.Org.ParentID(childComplexity), true
 	case "Org.path":
-		if e.complexity.Org.Path == nil {
+		if e.ComplexityRoot.Org.Path == nil {
 			break
 		}
 
-		return e.complexity.Org.Path(childComplexity), true
-
+		return e.ComplexityRoot.Org.Path(childComplexity), true
 	case "Org.permissions":
-		if e.complexity.Org.Permissions == nil {
+		if e.ComplexityRoot.Org.Permissions == nil {
 			break
 		}
 
-		args, err := ec.field_Org_permissions_args(context.TODO(), rawArgs)
+		args, err := ec.field_Org_permissions_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Org.Permissions(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
-
+		return e.ComplexityRoot.Org.Permissions(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
 	case "Org.policies":
-		if e.complexity.Org.Policies == nil {
+		if e.ComplexityRoot.Org.Policies == nil {
 			break
 		}
 
-		args, err := ec.field_Org_policies_args(context.TODO(), rawArgs)
+		args, err := ec.field_Org_policies_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Org.Policies(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgPolicyOrder), args["where"].(*ent.OrgPolicyWhereInput)), true
-
+		return e.ComplexityRoot.Org.Policies(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgPolicyOrder), args["where"].(*ent.OrgPolicyWhereInput)), true
 	case "Org.profile":
-		if e.complexity.Org.Profile == nil {
+		if e.ComplexityRoot.Org.Profile == nil {
 			break
 		}
 
-		return e.complexity.Org.Profile(childComplexity), true
-
+		return e.ComplexityRoot.Org.Profile(childComplexity), true
 	case "Org.status":
-		if e.complexity.Org.Status == nil {
+		if e.ComplexityRoot.Org.Status == nil {
 			break
 		}
 
-		return e.complexity.Org.Status(childComplexity), true
-
+		return e.ComplexityRoot.Org.Status(childComplexity), true
 	case "Org.timezone":
-		if e.complexity.Org.Timezone == nil {
+		if e.ComplexityRoot.Org.Timezone == nil {
 			break
 		}
 
-		return e.complexity.Org.Timezone(childComplexity), true
-
+		return e.ComplexityRoot.Org.Timezone(childComplexity), true
 	case "Org.TopOrg":
-		if e.complexity.Org.TopOrg == nil {
+		if e.ComplexityRoot.Org.TopOrg == nil {
 			break
 		}
 
-		return e.complexity.Org.TopOrg(childComplexity), true
-
+		return e.ComplexityRoot.Org.TopOrg(childComplexity), true
 	case "Org.updatedAt":
-		if e.complexity.Org.UpdatedAt == nil {
+		if e.ComplexityRoot.Org.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.Org.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Org.UpdatedAt(childComplexity), true
 	case "Org.updatedBy":
-		if e.complexity.Org.UpdatedBy == nil {
+		if e.ComplexityRoot.Org.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.Org.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Org.UpdatedBy(childComplexity), true
 	case "Org.userPasswordPolicy":
-		if e.complexity.Org.UserPasswordPolicy == nil {
+		if e.ComplexityRoot.Org.UserPasswordPolicy == nil {
 			break
 		}
 
-		return e.complexity.Org.UserPasswordPolicy(childComplexity), true
-
+		return e.ComplexityRoot.Org.UserPasswordPolicy(childComplexity), true
 	case "Org.users":
-		if e.complexity.Org.Users == nil {
+		if e.ComplexityRoot.Org.Users == nil {
 			break
 		}
 
-		args, err := ec.field_Org_users_args(context.TODO(), rawArgs)
+		args, err := ec.field_Org_users_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Org.Users(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
+		return e.ComplexityRoot.Org.Users(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
 
 	case "OrgConnection.edges":
-		if e.complexity.OrgConnection.Edges == nil {
+		if e.ComplexityRoot.OrgConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.OrgConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.OrgConnection.Edges(childComplexity), true
 	case "OrgConnection.pageInfo":
-		if e.complexity.OrgConnection.PageInfo == nil {
+		if e.ComplexityRoot.OrgConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.OrgConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.OrgConnection.PageInfo(childComplexity), true
 	case "OrgConnection.totalCount":
-		if e.complexity.OrgConnection.TotalCount == nil {
+		if e.ComplexityRoot.OrgConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.OrgConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.OrgConnection.TotalCount(childComplexity), true
 
 	case "OrgEdge.cursor":
-		if e.complexity.OrgEdge.Cursor == nil {
+		if e.ComplexityRoot.OrgEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.OrgEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.OrgEdge.Cursor(childComplexity), true
 	case "OrgEdge.node":
-		if e.complexity.OrgEdge.Node == nil {
+		if e.ComplexityRoot.OrgEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.OrgEdge.Node(childComplexity), true
+		return e.ComplexityRoot.OrgEdge.Node(childComplexity), true
 
 	case "OrgFileIdentity.comments":
-		if e.complexity.OrgFileIdentity.Comments == nil {
+		if e.ComplexityRoot.OrgFileIdentity.Comments == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.Comments(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.Comments(childComplexity), true
 	case "OrgFileIdentity.createdAt":
-		if e.complexity.OrgFileIdentity.CreatedAt == nil {
+		if e.ComplexityRoot.OrgFileIdentity.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.CreatedAt(childComplexity), true
 	case "OrgFileIdentity.createdBy":
-		if e.complexity.OrgFileIdentity.CreatedBy == nil {
+		if e.ComplexityRoot.OrgFileIdentity.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.CreatedBy(childComplexity), true
 	case "OrgFileIdentity.fileSourceID":
-		if e.complexity.OrgFileIdentity.FileSourceID == nil {
+		if e.ComplexityRoot.OrgFileIdentity.FileSourceID == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.FileSourceID(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.FileSourceID(childComplexity), true
 	case "OrgFileIdentity.id":
-		if e.complexity.OrgFileIdentity.ID == nil {
+		if e.ComplexityRoot.OrgFileIdentity.ID == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.ID(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.ID(childComplexity), true
 	case "OrgFileIdentity.isDefault":
-		if e.complexity.OrgFileIdentity.IsDefault == nil {
+		if e.ComplexityRoot.OrgFileIdentity.IsDefault == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.IsDefault(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.IsDefault(childComplexity), true
 	case "OrgFileIdentity.source":
-		if e.complexity.OrgFileIdentity.Source == nil {
+		if e.ComplexityRoot.OrgFileIdentity.Source == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.Source(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.Source(childComplexity), true
 	case "OrgFileIdentity.tenantID":
-		if e.complexity.OrgFileIdentity.TenantID == nil {
+		if e.ComplexityRoot.OrgFileIdentity.TenantID == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.TenantID(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.TenantID(childComplexity), true
 	case "OrgFileIdentity.updatedAt":
-		if e.complexity.OrgFileIdentity.UpdatedAt == nil {
+		if e.ComplexityRoot.OrgFileIdentity.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OrgFileIdentity.UpdatedAt(childComplexity), true
 	case "OrgFileIdentity.updatedBy":
-		if e.complexity.OrgFileIdentity.UpdatedBy == nil {
+		if e.ComplexityRoot.OrgFileIdentity.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.OrgFileIdentity.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.OrgFileIdentity.UpdatedBy(childComplexity), true
 
 	case "OrgLogo.favicon":
-		if e.complexity.OrgLogo.Favicon == nil {
+		if e.ComplexityRoot.OrgLogo.Favicon == nil {
 			break
 		}
 
-		return e.complexity.OrgLogo.Favicon(childComplexity), true
-
+		return e.ComplexityRoot.OrgLogo.Favicon(childComplexity), true
 	case "OrgLogo.logo":
-		if e.complexity.OrgLogo.Logo == nil {
+		if e.ComplexityRoot.OrgLogo.Logo == nil {
 			break
 		}
 
-		return e.complexity.OrgLogo.Logo(childComplexity), true
-
+		return e.ComplexityRoot.OrgLogo.Logo(childComplexity), true
 	case "OrgLogo.thumbLogo":
-		if e.complexity.OrgLogo.ThumbLogo == nil {
+		if e.ComplexityRoot.OrgLogo.ThumbLogo == nil {
 			break
 		}
 
-		return e.complexity.OrgLogo.ThumbLogo(childComplexity), true
+		return e.ComplexityRoot.OrgLogo.ThumbLogo(childComplexity), true
 
 	case "OrgPolicy.app":
-		if e.complexity.OrgPolicy.App == nil {
+		if e.ComplexityRoot.OrgPolicy.App == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.App(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.App(childComplexity), true
 	case "OrgPolicy.appPolicy":
-		if e.complexity.OrgPolicy.AppPolicy == nil {
+		if e.ComplexityRoot.OrgPolicy.AppPolicy == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.AppPolicy(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.AppPolicy(childComplexity), true
 	case "OrgPolicy.appPolicyID":
-		if e.complexity.OrgPolicy.AppPolicyID == nil {
+		if e.ComplexityRoot.OrgPolicy.AppPolicyID == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.AppPolicyID(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.AppPolicyID(childComplexity), true
 	case "OrgPolicy.comments":
-		if e.complexity.OrgPolicy.Comments == nil {
+		if e.ComplexityRoot.OrgPolicy.Comments == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.Comments(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.Comments(childComplexity), true
 	case "OrgPolicy.createdAt":
-		if e.complexity.OrgPolicy.CreatedAt == nil {
+		if e.ComplexityRoot.OrgPolicy.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.CreatedAt(childComplexity), true
 	case "OrgPolicy.createdBy":
-		if e.complexity.OrgPolicy.CreatedBy == nil {
+		if e.ComplexityRoot.OrgPolicy.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.CreatedBy(childComplexity), true
 	case "OrgPolicy.id":
-		if e.complexity.OrgPolicy.ID == nil {
+		if e.ComplexityRoot.OrgPolicy.ID == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.ID(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.ID(childComplexity), true
 	case "OrgPolicy.isGrantRole":
-		if e.complexity.OrgPolicy.IsGrantRole == nil {
+		if e.ComplexityRoot.OrgPolicy.IsGrantRole == nil {
 			break
 		}
 
-		args, err := ec.field_OrgPolicy_isGrantRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_OrgPolicy_isGrantRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.OrgPolicy.IsGrantRole(childComplexity, args["roleID"].(int)), true
-
+		return e.ComplexityRoot.OrgPolicy.IsGrantRole(childComplexity, args["roleID"].(int)), true
 	case "OrgPolicy.isGrantUser":
-		if e.complexity.OrgPolicy.IsGrantUser == nil {
+		if e.ComplexityRoot.OrgPolicy.IsGrantUser == nil {
 			break
 		}
 
-		args, err := ec.field_OrgPolicy_isGrantUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_OrgPolicy_isGrantUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.OrgPolicy.IsGrantUser(childComplexity, args["userID"].(int)), true
-
+		return e.ComplexityRoot.OrgPolicy.IsGrantUser(childComplexity, args["userID"].(int)), true
 	case "OrgPolicy.name":
-		if e.complexity.OrgPolicy.Name == nil {
+		if e.ComplexityRoot.OrgPolicy.Name == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.Name(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.Name(childComplexity), true
 	case "OrgPolicy.org":
-		if e.complexity.OrgPolicy.Org == nil {
+		if e.ComplexityRoot.OrgPolicy.Org == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.Org(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.Org(childComplexity), true
 	case "OrgPolicy.orgID":
-		if e.complexity.OrgPolicy.OrgID == nil {
+		if e.ComplexityRoot.OrgPolicy.OrgID == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.OrgID(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.OrgID(childComplexity), true
 	case "OrgPolicy.permissions":
-		if e.complexity.OrgPolicy.Permissions == nil {
+		if e.ComplexityRoot.OrgPolicy.Permissions == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.Permissions(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.Permissions(childComplexity), true
 	case "OrgPolicy.rules":
-		if e.complexity.OrgPolicy.Rules == nil {
+		if e.ComplexityRoot.OrgPolicy.Rules == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.Rules(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.Rules(childComplexity), true
 	case "OrgPolicy.updatedAt":
-		if e.complexity.OrgPolicy.UpdatedAt == nil {
+		if e.ComplexityRoot.OrgPolicy.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicy.UpdatedAt(childComplexity), true
 	case "OrgPolicy.updatedBy":
-		if e.complexity.OrgPolicy.UpdatedBy == nil {
+		if e.ComplexityRoot.OrgPolicy.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicy.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.OrgPolicy.UpdatedBy(childComplexity), true
 
 	case "OrgPolicyConnection.edges":
-		if e.complexity.OrgPolicyConnection.Edges == nil {
+		if e.ComplexityRoot.OrgPolicyConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicyConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicyConnection.Edges(childComplexity), true
 	case "OrgPolicyConnection.pageInfo":
-		if e.complexity.OrgPolicyConnection.PageInfo == nil {
+		if e.ComplexityRoot.OrgPolicyConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicyConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicyConnection.PageInfo(childComplexity), true
 	case "OrgPolicyConnection.totalCount":
-		if e.complexity.OrgPolicyConnection.TotalCount == nil {
+		if e.ComplexityRoot.OrgPolicyConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicyConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.OrgPolicyConnection.TotalCount(childComplexity), true
 
 	case "OrgPolicyEdge.cursor":
-		if e.complexity.OrgPolicyEdge.Cursor == nil {
+		if e.ComplexityRoot.OrgPolicyEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicyEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.OrgPolicyEdge.Cursor(childComplexity), true
 	case "OrgPolicyEdge.node":
-		if e.complexity.OrgPolicyEdge.Node == nil {
+		if e.ComplexityRoot.OrgPolicyEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.OrgPolicyEdge.Node(childComplexity), true
+		return e.ComplexityRoot.OrgPolicyEdge.Node(childComplexity), true
 
 	case "OrgRole.comments":
-		if e.complexity.OrgRole.Comments == nil {
+		if e.ComplexityRoot.OrgRole.Comments == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.Comments(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.Comments(childComplexity), true
 	case "OrgRole.createdAt":
-		if e.complexity.OrgRole.CreatedAt == nil {
+		if e.ComplexityRoot.OrgRole.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.CreatedAt(childComplexity), true
 	case "OrgRole.createdBy":
-		if e.complexity.OrgRole.CreatedBy == nil {
+		if e.ComplexityRoot.OrgRole.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.CreatedBy(childComplexity), true
 	case "OrgRole.id":
-		if e.complexity.OrgRole.ID == nil {
+		if e.ComplexityRoot.OrgRole.ID == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.ID(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.ID(childComplexity), true
 	case "OrgRole.isAppRole":
-		if e.complexity.OrgRole.IsAppRole == nil {
+		if e.ComplexityRoot.OrgRole.IsAppRole == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.IsAppRole(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.IsAppRole(childComplexity), true
 	case "OrgRole.isGrantUser":
-		if e.complexity.OrgRole.IsGrantUser == nil {
+		if e.ComplexityRoot.OrgRole.IsGrantUser == nil {
 			break
 		}
 
-		args, err := ec.field_OrgRole_isGrantUser_args(context.TODO(), rawArgs)
+		args, err := ec.field_OrgRole_isGrantUser_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.OrgRole.IsGrantUser(childComplexity, args["userID"].(int)), true
-
+		return e.ComplexityRoot.OrgRole.IsGrantUser(childComplexity, args["userID"].(int)), true
 	case "OrgRole.kind":
-		if e.complexity.OrgRole.Kind == nil {
+		if e.ComplexityRoot.OrgRole.Kind == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.Kind(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.Kind(childComplexity), true
 	case "OrgRole.name":
-		if e.complexity.OrgRole.Name == nil {
+		if e.ComplexityRoot.OrgRole.Name == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.Name(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.Name(childComplexity), true
 	case "OrgRole.orgID":
-		if e.complexity.OrgRole.OrgID == nil {
+		if e.ComplexityRoot.OrgRole.OrgID == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.OrgID(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.OrgID(childComplexity), true
 	case "OrgRole.updatedAt":
-		if e.complexity.OrgRole.UpdatedAt == nil {
+		if e.ComplexityRoot.OrgRole.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OrgRole.UpdatedAt(childComplexity), true
 	case "OrgRole.updatedBy":
-		if e.complexity.OrgRole.UpdatedBy == nil {
+		if e.ComplexityRoot.OrgRole.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.OrgRole.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.OrgRole.UpdatedBy(childComplexity), true
 
 	case "OrgRoleConnection.edges":
-		if e.complexity.OrgRoleConnection.Edges == nil {
+		if e.ComplexityRoot.OrgRoleConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.OrgRoleConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.OrgRoleConnection.Edges(childComplexity), true
 	case "OrgRoleConnection.pageInfo":
-		if e.complexity.OrgRoleConnection.PageInfo == nil {
+		if e.ComplexityRoot.OrgRoleConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.OrgRoleConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.OrgRoleConnection.PageInfo(childComplexity), true
 	case "OrgRoleConnection.totalCount":
-		if e.complexity.OrgRoleConnection.TotalCount == nil {
+		if e.ComplexityRoot.OrgRoleConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.OrgRoleConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.OrgRoleConnection.TotalCount(childComplexity), true
 
 	case "OrgRoleEdge.cursor":
-		if e.complexity.OrgRoleEdge.Cursor == nil {
+		if e.ComplexityRoot.OrgRoleEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.OrgRoleEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.OrgRoleEdge.Cursor(childComplexity), true
 	case "OrgRoleEdge.node":
-		if e.complexity.OrgRoleEdge.Node == nil {
+		if e.ComplexityRoot.OrgRoleEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.OrgRoleEdge.Node(childComplexity), true
+		return e.ComplexityRoot.OrgRoleEdge.Node(childComplexity), true
 
 	case "OrgUserPreference.clientPreference":
-		if e.complexity.OrgUserPreference.ClientPreference == nil {
+		if e.ComplexityRoot.OrgUserPreference.ClientPreference == nil {
 			break
 		}
 
-		args, err := ec.field_OrgUserPreference_clientPreference_args(context.TODO(), rawArgs)
+		args, err := ec.field_OrgUserPreference_clientPreference_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.OrgUserPreference.ClientPreference(childComplexity, args["appCode"].(string)), true
-
+		return e.ComplexityRoot.OrgUserPreference.ClientPreference(childComplexity, args["appCode"].(string)), true
 	case "OrgUserPreference.clientPreferences":
-		if e.complexity.OrgUserPreference.ClientPreferences == nil {
+		if e.ComplexityRoot.OrgUserPreference.ClientPreferences == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.ClientPreferences(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.ClientPreferences(childComplexity), true
 	case "OrgUserPreference.createdAt":
-		if e.complexity.OrgUserPreference.CreatedAt == nil {
+		if e.ComplexityRoot.OrgUserPreference.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.CreatedAt(childComplexity), true
 	case "OrgUserPreference.createdBy":
-		if e.complexity.OrgUserPreference.CreatedBy == nil {
+		if e.ComplexityRoot.OrgUserPreference.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.CreatedBy(childComplexity), true
 	case "OrgUserPreference.id":
-		if e.complexity.OrgUserPreference.ID == nil {
+		if e.ComplexityRoot.OrgUserPreference.ID == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.ID(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.ID(childComplexity), true
 	case "OrgUserPreference.menuFavorite":
-		if e.complexity.OrgUserPreference.MenuFavorite == nil {
+		if e.ComplexityRoot.OrgUserPreference.MenuFavorite == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.MenuFavorite(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.MenuFavorite(childComplexity), true
 	case "OrgUserPreference.menuRecent":
-		if e.complexity.OrgUserPreference.MenuRecent == nil {
+		if e.ComplexityRoot.OrgUserPreference.MenuRecent == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.MenuRecent(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.MenuRecent(childComplexity), true
 	case "OrgUserPreference.org":
-		if e.complexity.OrgUserPreference.Org == nil {
+		if e.ComplexityRoot.OrgUserPreference.Org == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.Org(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.Org(childComplexity), true
 	case "OrgUserPreference.orgID":
-		if e.complexity.OrgUserPreference.OrgID == nil {
+		if e.ComplexityRoot.OrgUserPreference.OrgID == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.OrgID(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.OrgID(childComplexity), true
 	case "OrgUserPreference.updatedAt":
-		if e.complexity.OrgUserPreference.UpdatedAt == nil {
+		if e.ComplexityRoot.OrgUserPreference.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.UpdatedAt(childComplexity), true
 	case "OrgUserPreference.updatedBy":
-		if e.complexity.OrgUserPreference.UpdatedBy == nil {
+		if e.ComplexityRoot.OrgUserPreference.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.UpdatedBy(childComplexity), true
 	case "OrgUserPreference.user":
-		if e.complexity.OrgUserPreference.User == nil {
+		if e.ComplexityRoot.OrgUserPreference.User == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.User(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreference.User(childComplexity), true
 	case "OrgUserPreference.userID":
-		if e.complexity.OrgUserPreference.UserID == nil {
+		if e.ComplexityRoot.OrgUserPreference.UserID == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreference.UserID(childComplexity), true
+		return e.ComplexityRoot.OrgUserPreference.UserID(childComplexity), true
 
 	case "OrgUserPreferenceConnection.edges":
-		if e.complexity.OrgUserPreferenceConnection.Edges == nil {
+		if e.ComplexityRoot.OrgUserPreferenceConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreferenceConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreferenceConnection.Edges(childComplexity), true
 	case "OrgUserPreferenceConnection.pageInfo":
-		if e.complexity.OrgUserPreferenceConnection.PageInfo == nil {
+		if e.ComplexityRoot.OrgUserPreferenceConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreferenceConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreferenceConnection.PageInfo(childComplexity), true
 	case "OrgUserPreferenceConnection.totalCount":
-		if e.complexity.OrgUserPreferenceConnection.TotalCount == nil {
+		if e.ComplexityRoot.OrgUserPreferenceConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreferenceConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.OrgUserPreferenceConnection.TotalCount(childComplexity), true
 
 	case "OrgUserPreferenceEdge.cursor":
-		if e.complexity.OrgUserPreferenceEdge.Cursor == nil {
+		if e.ComplexityRoot.OrgUserPreferenceEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreferenceEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.OrgUserPreferenceEdge.Cursor(childComplexity), true
 	case "OrgUserPreferenceEdge.node":
-		if e.complexity.OrgUserPreferenceEdge.Node == nil {
+		if e.ComplexityRoot.OrgUserPreferenceEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.OrgUserPreferenceEdge.Node(childComplexity), true
+		return e.ComplexityRoot.OrgUserPreferenceEdge.Node(childComplexity), true
 
 	case "PageInfo.endCursor":
-		if e.complexity.PageInfo.EndCursor == nil {
+		if e.ComplexityRoot.PageInfo.EndCursor == nil {
 			break
 		}
 
-		return e.complexity.PageInfo.EndCursor(childComplexity), true
-
+		return e.ComplexityRoot.PageInfo.EndCursor(childComplexity), true
 	case "PageInfo.hasNextPage":
-		if e.complexity.PageInfo.HasNextPage == nil {
+		if e.ComplexityRoot.PageInfo.HasNextPage == nil {
 			break
 		}
 
-		return e.complexity.PageInfo.HasNextPage(childComplexity), true
-
+		return e.ComplexityRoot.PageInfo.HasNextPage(childComplexity), true
 	case "PageInfo.hasPreviousPage":
-		if e.complexity.PageInfo.HasPreviousPage == nil {
+		if e.ComplexityRoot.PageInfo.HasPreviousPage == nil {
 			break
 		}
 
-		return e.complexity.PageInfo.HasPreviousPage(childComplexity), true
-
+		return e.ComplexityRoot.PageInfo.HasPreviousPage(childComplexity), true
 	case "PageInfo.startCursor":
-		if e.complexity.PageInfo.StartCursor == nil {
+		if e.ComplexityRoot.PageInfo.StartCursor == nil {
 			break
 		}
 
-		return e.complexity.PageInfo.StartCursor(childComplexity), true
+		return e.ComplexityRoot.PageInfo.StartCursor(childComplexity), true
 
 	case "Permission.createdAt":
-		if e.complexity.Permission.CreatedAt == nil {
+		if e.ComplexityRoot.Permission.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.Permission.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Permission.CreatedAt(childComplexity), true
 	case "Permission.createdBy":
-		if e.complexity.Permission.CreatedBy == nil {
+		if e.ComplexityRoot.Permission.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.Permission.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Permission.CreatedBy(childComplexity), true
 	case "Permission.endAt":
-		if e.complexity.Permission.EndAt == nil {
+		if e.ComplexityRoot.Permission.EndAt == nil {
 			break
 		}
 
-		return e.complexity.Permission.EndAt(childComplexity), true
-
+		return e.ComplexityRoot.Permission.EndAt(childComplexity), true
 	case "Permission.id":
-		if e.complexity.Permission.ID == nil {
+		if e.ComplexityRoot.Permission.ID == nil {
 			break
 		}
 
-		return e.complexity.Permission.ID(childComplexity), true
-
+		return e.ComplexityRoot.Permission.ID(childComplexity), true
 	case "Permission.isAllowRevoke":
-		if e.complexity.Permission.IsAllowRevoke == nil {
+		if e.ComplexityRoot.Permission.IsAllowRevoke == nil {
 			break
 		}
 
-		return e.complexity.Permission.IsAllowRevoke(childComplexity), true
-
+		return e.ComplexityRoot.Permission.IsAllowRevoke(childComplexity), true
 	case "Permission.org":
-		if e.complexity.Permission.Org == nil {
+		if e.ComplexityRoot.Permission.Org == nil {
 			break
 		}
 
-		return e.complexity.Permission.Org(childComplexity), true
-
+		return e.ComplexityRoot.Permission.Org(childComplexity), true
 	case "Permission.orgID":
-		if e.complexity.Permission.OrgID == nil {
+		if e.ComplexityRoot.Permission.OrgID == nil {
 			break
 		}
 
-		return e.complexity.Permission.OrgID(childComplexity), true
-
+		return e.ComplexityRoot.Permission.OrgID(childComplexity), true
 	case "Permission.orgPolicy":
-		if e.complexity.Permission.OrgPolicy == nil {
+		if e.ComplexityRoot.Permission.OrgPolicy == nil {
 			break
 		}
 
-		return e.complexity.Permission.OrgPolicy(childComplexity), true
-
+		return e.ComplexityRoot.Permission.OrgPolicy(childComplexity), true
 	case "Permission.orgPolicyID":
-		if e.complexity.Permission.OrgPolicyID == nil {
+		if e.ComplexityRoot.Permission.OrgPolicyID == nil {
 			break
 		}
 
-		return e.complexity.Permission.OrgPolicyID(childComplexity), true
-
+		return e.ComplexityRoot.Permission.OrgPolicyID(childComplexity), true
 	case "Permission.principalKind":
-		if e.complexity.Permission.PrincipalKind == nil {
+		if e.ComplexityRoot.Permission.PrincipalKind == nil {
 			break
 		}
 
-		return e.complexity.Permission.PrincipalKind(childComplexity), true
-
+		return e.ComplexityRoot.Permission.PrincipalKind(childComplexity), true
 	case "Permission.role":
-		if e.complexity.Permission.Role == nil {
+		if e.ComplexityRoot.Permission.Role == nil {
 			break
 		}
 
-		return e.complexity.Permission.Role(childComplexity), true
-
+		return e.ComplexityRoot.Permission.Role(childComplexity), true
 	case "Permission.roleID":
-		if e.complexity.Permission.RoleID == nil {
+		if e.ComplexityRoot.Permission.RoleID == nil {
 			break
 		}
 
-		return e.complexity.Permission.RoleID(childComplexity), true
-
+		return e.ComplexityRoot.Permission.RoleID(childComplexity), true
 	case "Permission.startAt":
-		if e.complexity.Permission.StartAt == nil {
+		if e.ComplexityRoot.Permission.StartAt == nil {
 			break
 		}
 
-		return e.complexity.Permission.StartAt(childComplexity), true
-
+		return e.ComplexityRoot.Permission.StartAt(childComplexity), true
 	case "Permission.status":
-		if e.complexity.Permission.Status == nil {
+		if e.ComplexityRoot.Permission.Status == nil {
 			break
 		}
 
-		return e.complexity.Permission.Status(childComplexity), true
-
+		return e.ComplexityRoot.Permission.Status(childComplexity), true
 	case "Permission.updatedAt":
-		if e.complexity.Permission.UpdatedAt == nil {
+		if e.ComplexityRoot.Permission.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.Permission.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Permission.UpdatedAt(childComplexity), true
 	case "Permission.updatedBy":
-		if e.complexity.Permission.UpdatedBy == nil {
+		if e.ComplexityRoot.Permission.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.Permission.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Permission.UpdatedBy(childComplexity), true
 	case "Permission.user":
-		if e.complexity.Permission.User == nil {
+		if e.ComplexityRoot.Permission.User == nil {
 			break
 		}
 
-		return e.complexity.Permission.User(childComplexity), true
-
+		return e.ComplexityRoot.Permission.User(childComplexity), true
 	case "Permission.userID":
-		if e.complexity.Permission.UserID == nil {
+		if e.ComplexityRoot.Permission.UserID == nil {
 			break
 		}
 
-		return e.complexity.Permission.UserID(childComplexity), true
+		return e.ComplexityRoot.Permission.UserID(childComplexity), true
 
 	case "PermissionConnection.edges":
-		if e.complexity.PermissionConnection.Edges == nil {
+		if e.ComplexityRoot.PermissionConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.PermissionConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.PermissionConnection.Edges(childComplexity), true
 	case "PermissionConnection.pageInfo":
-		if e.complexity.PermissionConnection.PageInfo == nil {
+		if e.ComplexityRoot.PermissionConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.PermissionConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.PermissionConnection.PageInfo(childComplexity), true
 	case "PermissionConnection.totalCount":
-		if e.complexity.PermissionConnection.TotalCount == nil {
+		if e.ComplexityRoot.PermissionConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.PermissionConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.PermissionConnection.TotalCount(childComplexity), true
 
 	case "PermissionEdge.cursor":
-		if e.complexity.PermissionEdge.Cursor == nil {
+		if e.ComplexityRoot.PermissionEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.PermissionEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.PermissionEdge.Cursor(childComplexity), true
 	case "PermissionEdge.node":
-		if e.complexity.PermissionEdge.Node == nil {
+		if e.ComplexityRoot.PermissionEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.PermissionEdge.Node(childComplexity), true
+		return e.ComplexityRoot.PermissionEdge.Node(childComplexity), true
 
 	case "PolicyRule.actions":
-		if e.complexity.PolicyRule.Actions == nil {
+		if e.ComplexityRoot.PolicyRule.Actions == nil {
 			break
 		}
 
-		return e.complexity.PolicyRule.Actions(childComplexity), true
-
+		return e.ComplexityRoot.PolicyRule.Actions(childComplexity), true
 	case "PolicyRule.conditions":
-		if e.complexity.PolicyRule.Conditions == nil {
+		if e.ComplexityRoot.PolicyRule.Conditions == nil {
 			break
 		}
 
-		return e.complexity.PolicyRule.Conditions(childComplexity), true
-
+		return e.ComplexityRoot.PolicyRule.Conditions(childComplexity), true
 	case "PolicyRule.effect":
-		if e.complexity.PolicyRule.Effect == nil {
+		if e.ComplexityRoot.PolicyRule.Effect == nil {
 			break
 		}
 
-		return e.complexity.PolicyRule.Effect(childComplexity), true
-
+		return e.ComplexityRoot.PolicyRule.Effect(childComplexity), true
 	case "PolicyRule.resources":
-		if e.complexity.PolicyRule.Resources == nil {
+		if e.ComplexityRoot.PolicyRule.Resources == nil {
 			break
 		}
 
-		return e.complexity.PolicyRule.Resources(childComplexity), true
+		return e.ComplexityRoot.PolicyRule.Resources(childComplexity), true
 
 	case "Query.appAccess":
-		if e.complexity.Query.AppAccess == nil {
+		if e.ComplexityRoot.Query.AppAccess == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appAccess_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appAccess_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppAccess(childComplexity, args["appCode"].(string)), true
-
+		return e.ComplexityRoot.Query.AppAccess(childComplexity, args["appCode"].(string)), true
 	case "Query.appAccessForToken":
-		if e.complexity.Query.AppAccessForToken == nil {
+		if e.ComplexityRoot.Query.AppAccessForToken == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appAccessForToken_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appAccessForToken_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppAccessForToken(childComplexity, args["appCode"].(string), args["clientID"].(string), args["clientSecret"].(string)), true
-
+		return e.ComplexityRoot.Query.AppAccessForToken(childComplexity, args["appCode"].(string), args["clientID"].(string), args["clientSecret"].(string)), true
 	case "Query.appDictByRefCode":
-		if e.complexity.Query.AppDictByRefCode == nil {
+		if e.ComplexityRoot.Query.AppDictByRefCode == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appDictByRefCode_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appDictByRefCode_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppDictByRefCode(childComplexity, args["refCodes"].([]string)), true
-
+		return e.ComplexityRoot.Query.AppDictByRefCode(childComplexity, args["refCodes"].([]string)), true
 	case "Query.appDictItemByRefCode":
-		if e.complexity.Query.AppDictItemByRefCode == nil {
+		if e.ComplexityRoot.Query.AppDictItemByRefCode == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appDictItemByRefCode_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appDictItemByRefCode_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppDictItemByRefCode(childComplexity, args["refCode"].(string)), true
-
+		return e.ComplexityRoot.Query.AppDictItemByRefCode(childComplexity, args["refCode"].(string)), true
 	case "Query.appDicts":
-		if e.complexity.Query.AppDicts == nil {
+		if e.ComplexityRoot.Query.AppDicts == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appDicts_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appDicts_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppDicts(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppDictOrder), args["where"].(*ent.AppDictWhereInput)), true
-
+		return e.ComplexityRoot.Query.AppDicts(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppDictOrder), args["where"].(*ent.AppDictWhereInput)), true
 	case "Query.appPolicyAssignedToOrgs":
-		if e.complexity.Query.AppPolicyAssignedToOrgs == nil {
+		if e.ComplexityRoot.Query.AppPolicyAssignedToOrgs == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appPolicyAssignedToOrgs_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appPolicyAssignedToOrgs_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppPolicyAssignedToOrgs(childComplexity, args["policyID"].(int), args["where"].(*ent.OrgWhereInput)), true
-
+		return e.ComplexityRoot.Query.AppPolicyAssignedToOrgs(childComplexity, args["policyID"].(int), args["where"].(*ent.OrgWhereInput)), true
 	case "Query.appPolicyView":
-		if e.complexity.Query.AppPolicyView == nil {
+		if e.ComplexityRoot.Query.AppPolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appPolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appPolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppPolicyView(childComplexity, args["appCode"].(string)), true
-
+		return e.ComplexityRoot.Query.AppPolicyView(childComplexity, args["appCode"].(string)), true
 	case "Query.appPolicyViewRoleAssigned":
-		if e.complexity.Query.AppPolicyViewRoleAssigned == nil {
+		if e.ComplexityRoot.Query.AppPolicyViewRoleAssigned == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appPolicyViewRoleAssigned_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appPolicyViewRoleAssigned_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppPolicyViewRoleAssigned(childComplexity, args["appRoleID"].(int)), true
-
+		return e.ComplexityRoot.Query.AppPolicyViewRoleAssigned(childComplexity, args["appRoleID"].(int)), true
 	case "Query.appResources":
-		if e.complexity.Query.AppResources == nil {
+		if e.ComplexityRoot.Query.AppResources == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appResources_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appResources_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppResources(childComplexity, args["appID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppResOrder), args["where"].(*ent.AppResWhereInput)), true
-
+		return e.ComplexityRoot.Query.AppResources(childComplexity, args["appID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppResOrder), args["where"].(*ent.AppResWhereInput)), true
 	case "Query.appRoleAssignedToOrgs":
-		if e.complexity.Query.AppRoleAssignedToOrgs == nil {
+		if e.ComplexityRoot.Query.AppRoleAssignedToOrgs == nil {
 			break
 		}
 
-		args, err := ec.field_Query_appRoleAssignedToOrgs_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_appRoleAssignedToOrgs_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.AppRoleAssignedToOrgs(childComplexity, args["roleID"].(int), args["where"].(*ent.OrgWhereInput)), true
-
+		return e.ComplexityRoot.Query.AppRoleAssignedToOrgs(childComplexity, args["roleID"].(int), args["where"].(*ent.OrgWhereInput)), true
 	case "Query.apps":
-		if e.complexity.Query.Apps == nil {
+		if e.ComplexityRoot.Query.Apps == nil {
 			break
 		}
 
-		args, err := ec.field_Query_apps_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_apps_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Apps(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppOrder), args["where"].(*ent.AppWhereInput)), true
-
+		return e.ComplexityRoot.Query.Apps(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppOrder), args["where"].(*ent.AppWhereInput)), true
 	case "Query.checkPermission":
-		if e.complexity.Query.CheckPermission == nil {
+		if e.ComplexityRoot.Query.CheckPermission == nil {
 			break
 		}
 
-		args, err := ec.field_Query_checkPermission_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_checkPermission_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.CheckPermission(childComplexity, args["permission"].(string)), true
-
+		return e.ComplexityRoot.Query.CheckPermission(childComplexity, args["permission"].(string)), true
 	case "Query.checkPermissionByJwt":
-		if e.complexity.Query.CheckPermissionByJwt == nil {
+		if e.ComplexityRoot.Query.CheckPermissionByJwt == nil {
 			break
 		}
 
-		args, err := ec.field_Query_checkPermissionByJwt_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_checkPermissionByJwt_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.CheckPermissionByJwt(childComplexity, args["jwtStr"].(string), args["orgID"].(int), args["action"].(string), args["appCode"].(string)), true
-
+		return e.ComplexityRoot.Query.CheckPermissionByJwt(childComplexity, args["jwtStr"].(string), args["orgID"].(int), args["action"].(string), args["appCode"].(string)), true
 	case "Query.countries":
-		if e.complexity.Query.Countries == nil {
+		if e.ComplexityRoot.Query.Countries == nil {
 			break
 		}
 
-		args, err := ec.field_Query_countries_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_countries_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Countries(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.CountryOrder), args["where"].(*ent.CountryWhereInput)), true
-
+		return e.ComplexityRoot.Query.Countries(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.CountryOrder), args["where"].(*ent.CountryWhereInput)), true
 	case "Query.currencies":
-		if e.complexity.Query.Currencies == nil {
+		if e.ComplexityRoot.Query.Currencies == nil {
 			break
 		}
 
-		args, err := ec.field_Query_currencies_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_currencies_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Currencies(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.CurrencyOrder), args["where"].(*ent.CurrencyWhereInput)), true
-
+		return e.ComplexityRoot.Query.Currencies(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.CurrencyOrder), args["where"].(*ent.CurrencyWhereInput)), true
 	case "Query.fileIdentities":
-		if e.complexity.Query.FileIdentities == nil {
+		if e.ComplexityRoot.Query.FileIdentities == nil {
 			break
 		}
 
-		args, err := ec.field_Query_fileIdentities_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_fileIdentities_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.FileIdentities(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.FileIdentityOrder), args["where"].(*ent.FileIdentityWhereInput)), true
-
+		return e.ComplexityRoot.Query.FileIdentities(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.FileIdentityOrder), args["where"].(*ent.FileIdentityWhereInput)), true
 	case "Query.fileIdentitiesForApp":
-		if e.complexity.Query.FileIdentitiesForApp == nil {
+		if e.ComplexityRoot.Query.FileIdentitiesForApp == nil {
 			break
 		}
 
-		args, err := ec.field_Query_fileIdentitiesForApp_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_fileIdentitiesForApp_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.FileIdentitiesForApp(childComplexity, args["where"].(*ent.FileIdentityWhereInput)), true
-
+		return e.ComplexityRoot.Query.FileIdentitiesForApp(childComplexity, args["where"].(*ent.FileIdentityWhereInput)), true
 	case "Query.fileIdentityAccessKeySecret":
-		if e.complexity.Query.FileIdentityAccessKeySecret == nil {
+		if e.ComplexityRoot.Query.FileIdentityAccessKeySecret == nil {
 			break
 		}
 
-		args, err := ec.field_Query_fileIdentityAccessKeySecret_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_fileIdentityAccessKeySecret_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.FileIdentityAccessKeySecret(childComplexity, args["id"].(int)), true
-
+		return e.ComplexityRoot.Query.FileIdentityAccessKeySecret(childComplexity, args["id"].(int)), true
 	case "Query.fileSources":
-		if e.complexity.Query.FileSources == nil {
+		if e.ComplexityRoot.Query.FileSources == nil {
 			break
 		}
 
-		args, err := ec.field_Query_fileSources_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_fileSources_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.FileSources(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.FileSourceOrder), args["where"].(*ent.FileSourceWhereInput)), true
-
+		return e.ComplexityRoot.Query.FileSources(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.FileSourceOrder), args["where"].(*ent.FileSourceWhereInput)), true
 	case "Query.globalID":
-		if e.complexity.Query.GlobalID == nil {
+		if e.ComplexityRoot.Query.GlobalID == nil {
 			break
 		}
 
-		args, err := ec.field_Query_globalID_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_globalID_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.GlobalID(childComplexity, args["type"].(string), args["id"].(int)), true
+		return e.ComplexityRoot.Query.GlobalID(childComplexity, args["type"].(string), args["id"].(int)), true
 
 	case "Query.node":
-		if e.complexity.Query.Node == nil {
+		if e.ComplexityRoot.Query.Node == nil {
 			break
 		}
 
-		args, err := ec.field_Query_node_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_node_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Node(childComplexity, args["id"].(string)), true
-
+		return e.ComplexityRoot.Query.Node(childComplexity, args["id"].(string)), true
 	case "Query.nodes":
-		if e.complexity.Query.Nodes == nil {
+		if e.ComplexityRoot.Query.Nodes == nil {
 			break
 		}
 
-		args, err := ec.field_Query_nodes_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_nodes_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Nodes(childComplexity, args["ids"].([]string)), true
-
+		return e.ComplexityRoot.Query.Nodes(childComplexity, args["ids"].([]string)), true
 	case "Query.orgAppActions":
-		if e.complexity.Query.OrgAppActions == nil {
+		if e.ComplexityRoot.Query.OrgAppActions == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgAppActions_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgAppActions_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgAppActions(childComplexity, args["appCode"].(string), args["orgID"].(int)), true
-
+		return e.ComplexityRoot.Query.OrgAppActions(childComplexity, args["appCode"].(string), args["orgID"].(int)), true
 	case "Query.orgAppResources":
-		if e.complexity.Query.OrgAppResources == nil {
+		if e.ComplexityRoot.Query.OrgAppResources == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgAppResources_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgAppResources_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgAppResources(childComplexity, args["appID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppResOrder), args["where"].(*ent.AppResWhereInput)), true
-
+		return e.ComplexityRoot.Query.OrgAppResources(childComplexity, args["appID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.AppResOrder), args["where"].(*ent.AppResWhereInput)), true
 	case "Query.orgFileIdentities":
-		if e.complexity.Query.OrgFileIdentities == nil {
+		if e.ComplexityRoot.Query.OrgFileIdentities == nil {
 			break
 		}
 
-		return e.complexity.Query.OrgFileIdentities(childComplexity), true
-
+		return e.ComplexityRoot.Query.OrgFileIdentities(childComplexity), true
 	case "Query.orgGroups":
-		if e.complexity.Query.OrgGroups == nil {
+		if e.ComplexityRoot.Query.OrgGroups == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgGroups_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgGroups_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgGroups(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
-
+		return e.ComplexityRoot.Query.OrgGroups(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
 	case "Query.orgPolicyReferences":
-		if e.complexity.Query.OrgPolicyReferences == nil {
+		if e.ComplexityRoot.Query.OrgPolicyReferences == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgPolicyReferences_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgPolicyReferences_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgPolicyReferences(childComplexity, args["policyID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
-
+		return e.ComplexityRoot.Query.OrgPolicyReferences(childComplexity, args["policyID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
 	case "Query.orgPolicyView":
-		if e.complexity.Query.OrgPolicyView == nil {
+		if e.ComplexityRoot.Query.OrgPolicyView == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgPolicyView_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgPolicyView_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgPolicyView(childComplexity, args["appCode"].(string), args["orgID"].(*int)), true
-
+		return e.ComplexityRoot.Query.OrgPolicyView(childComplexity, args["appCode"].(string), args["orgID"].(*int)), true
 	case "Query.orgPolicyViewRoleAssigned":
-		if e.complexity.Query.OrgPolicyViewRoleAssigned == nil {
+		if e.ComplexityRoot.Query.OrgPolicyViewRoleAssigned == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgPolicyViewRoleAssigned_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgPolicyViewRoleAssigned_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgPolicyViewRoleAssigned(childComplexity, args["orgRoleID"].(int), args["appCode"].(string), args["orgID"].(*int)), true
-
+		return e.ComplexityRoot.Query.OrgPolicyViewRoleAssigned(childComplexity, args["orgRoleID"].(int), args["appCode"].(string), args["orgID"].(*int)), true
 	case "Query.orgPolicyViewUserAssigned":
-		if e.complexity.Query.OrgPolicyViewUserAssigned == nil {
+		if e.ComplexityRoot.Query.OrgPolicyViewUserAssigned == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgPolicyViewUserAssigned_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgPolicyViewUserAssigned_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgPolicyViewUserAssigned(childComplexity, args["userID"].(int), args["appCode"].(string), args["orgID"].(*int)), true
-
+		return e.ComplexityRoot.Query.OrgPolicyViewUserAssigned(childComplexity, args["userID"].(int), args["appCode"].(string), args["orgID"].(*int)), true
 	case "Query.orgPolicyViewUserRoleAssigned":
-		if e.complexity.Query.OrgPolicyViewUserRoleAssigned == nil {
+		if e.ComplexityRoot.Query.OrgPolicyViewUserRoleAssigned == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgPolicyViewUserRoleAssigned_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgPolicyViewUserRoleAssigned_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgPolicyViewUserRoleAssigned(childComplexity, args["userID"].(int), args["appCode"].(string), args["orgID"].(int)), true
-
+		return e.ComplexityRoot.Query.OrgPolicyViewUserRoleAssigned(childComplexity, args["userID"].(int), args["appCode"].(string), args["orgID"].(int)), true
 	case "Query.orgRecycleUsers":
-		if e.complexity.Query.OrgRecycleUsers == nil {
+		if e.ComplexityRoot.Query.OrgRecycleUsers == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgRecycleUsers_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgRecycleUsers_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgRecycleUsers(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
-
+		return e.ComplexityRoot.Query.OrgRecycleUsers(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
 	case "Query.orgRoleUsers":
-		if e.complexity.Query.OrgRoleUsers == nil {
+		if e.ComplexityRoot.Query.OrgRoleUsers == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgRoleUsers_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgRoleUsers_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgRoleUsers(childComplexity, args["roleID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
-
+		return e.ComplexityRoot.Query.OrgRoleUsers(childComplexity, args["roleID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
 	case "Query.orgRoles":
-		if e.complexity.Query.OrgRoles == nil {
+		if e.ComplexityRoot.Query.OrgRoles == nil {
 			break
 		}
 
-		args, err := ec.field_Query_orgRoles_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_orgRoles_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.OrgRoles(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
-
+		return e.ComplexityRoot.Query.OrgRoles(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
 	case "Query.orgUserPreference":
-		if e.complexity.Query.OrgUserPreference == nil {
+		if e.ComplexityRoot.Query.OrgUserPreference == nil {
 			break
 		}
 
-		return e.complexity.Query.OrgUserPreference(childComplexity), true
-
+		return e.ComplexityRoot.Query.OrgUserPreference(childComplexity), true
 	case "Query.organizations":
-		if e.complexity.Query.Organizations == nil {
+		if e.ComplexityRoot.Query.Organizations == nil {
 			break
 		}
 
-		args, err := ec.field_Query_organizations_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_organizations_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Organizations(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgOrder), args["where"].(*ent.OrgWhereInput)), true
-
+		return e.ComplexityRoot.Query.Organizations(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgOrder), args["where"].(*ent.OrgWhereInput)), true
 	case "Query.parentOrgUsers":
-		if e.complexity.Query.ParentOrgUsers == nil {
+		if e.ComplexityRoot.Query.ParentOrgUsers == nil {
 			break
 		}
 
-		args, err := ec.field_Query_parentOrgUsers_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_parentOrgUsers_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.ParentOrgUsers(childComplexity, args["orgID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
-
+		return e.ComplexityRoot.Query.ParentOrgUsers(childComplexity, args["orgID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
 	case "Query.quotaItems":
-		if e.complexity.Query.QuotaItems == nil {
+		if e.ComplexityRoot.Query.QuotaItems == nil {
 			break
 		}
 
-		args, err := ec.field_Query_quotaItems_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_quotaItems_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.QuotaItems(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.QuotaItemOrder), args["where"].(*ent.QuotaItemWhereInput)), true
-
+		return e.ComplexityRoot.Query.QuotaItems(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.QuotaItemOrder), args["where"].(*ent.QuotaItemWhereInput)), true
 	case "Query.quotas":
-		if e.complexity.Query.Quotas == nil {
+		if e.ComplexityRoot.Query.Quotas == nil {
 			break
 		}
 
-		args, err := ec.field_Query_quotas_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_quotas_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Quotas(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.QuotaOrder), args["where"].(*ent.QuotaWhereInput)), true
-
+		return e.ComplexityRoot.Query.Quotas(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.QuotaOrder), args["where"].(*ent.QuotaWhereInput)), true
 	case "Query.regions":
-		if e.complexity.Query.Regions == nil {
+		if e.ComplexityRoot.Query.Regions == nil {
 			break
 		}
 
-		args, err := ec.field_Query_regions_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_regions_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Regions(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.RegionOrder), args["where"].(*ent.RegionWhereInput)), true
-
+		return e.ComplexityRoot.Query.Regions(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.RegionOrder), args["where"].(*ent.RegionWhereInput)), true
 	case "Query.userApps":
-		if e.complexity.Query.UserApps == nil {
+		if e.ComplexityRoot.Query.UserApps == nil {
 			break
 		}
 
-		return e.complexity.Query.UserApps(childComplexity), true
-
+		return e.ComplexityRoot.Query.UserApps(childComplexity), true
 	case "Query.userExtendGroupPolicies":
-		if e.complexity.Query.UserExtendGroupPolicies == nil {
+		if e.ComplexityRoot.Query.UserExtendGroupPolicies == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userExtendGroupPolicies_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userExtendGroupPolicies_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserExtendGroupPolicies(childComplexity, args["orgID"].(*int), args["userID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
-
+		return e.ComplexityRoot.Query.UserExtendGroupPolicies(childComplexity, args["orgID"].(*int), args["userID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
 	case "Query.userExtendRolePolicies":
-		if e.complexity.Query.UserExtendRolePolicies == nil {
+		if e.ComplexityRoot.Query.UserExtendRolePolicies == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userExtendRolePolicies_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userExtendRolePolicies_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserExtendRolePolicies(childComplexity, args["orgID"].(*int), args["userID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
-
+		return e.ComplexityRoot.Query.UserExtendRolePolicies(childComplexity, args["orgID"].(*int), args["userID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
 	case "Query.userGroups":
-		if e.complexity.Query.UserGroups == nil {
+		if e.ComplexityRoot.Query.UserGroups == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userGroups_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userGroups_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserGroups(childComplexity, args["orgID"].(*int), args["userID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
-
+		return e.ComplexityRoot.Query.UserGroups(childComplexity, args["orgID"].(*int), args["userID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
 	case "Query.userMembers":
-		if e.complexity.Query.UserMembers == nil {
+		if e.ComplexityRoot.Query.UserMembers == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userMembers_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userMembers_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserMembers(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
-
+		return e.ComplexityRoot.Query.UserMembers(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
 	case "Query.userMenus":
-		if e.complexity.Query.UserMenus == nil {
+		if e.ComplexityRoot.Query.UserMenus == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userMenus_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userMenus_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserMenus(childComplexity, args["appCode"].(string)), true
-
+		return e.ComplexityRoot.Query.UserMenus(childComplexity, args["appCode"].(string)), true
 	case "Query.userMfaInfo":
-		if e.complexity.Query.UserMfaInfo == nil {
+		if e.ComplexityRoot.Query.UserMfaInfo == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userMfaInfo_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userMfaInfo_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserMfaInfo(childComplexity, args["userID"].(int), args["orgID"].(int)), true
-
+		return e.ComplexityRoot.Query.UserMfaInfo(childComplexity, args["userID"].(int), args["orgID"].(int)), true
 	case "Query.userOrgRoles":
-		if e.complexity.Query.UserOrgRoles == nil {
+		if e.ComplexityRoot.Query.UserOrgRoles == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userOrgRoles_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userOrgRoles_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserOrgRoles(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
-
+		return e.ComplexityRoot.Query.UserOrgRoles(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
 	case "Query.userPasswordPolicy":
-		if e.complexity.Query.UserPasswordPolicy == nil {
+		if e.ComplexityRoot.Query.UserPasswordPolicy == nil {
 			break
 		}
 
-		return e.complexity.Query.UserPasswordPolicy(childComplexity), true
-
+		return e.ComplexityRoot.Query.UserPasswordPolicy(childComplexity), true
 	case "Query.userPermissions":
-		if e.complexity.Query.UserPermissions == nil {
+		if e.ComplexityRoot.Query.UserPermissions == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userPermissions_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userPermissions_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserPermissions(childComplexity, args["where"].(*ent.AppActionWhereInput)), true
-
+		return e.ComplexityRoot.Query.UserPermissions(childComplexity, args["where"].(*ent.AppActionWhereInput)), true
 	case "Query.userRoles":
-		if e.complexity.Query.UserRoles == nil {
+		if e.ComplexityRoot.Query.UserRoles == nil {
 			break
 		}
 
-		args, err := ec.field_Query_userRoles_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_userRoles_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.UserRoles(childComplexity, args["orgID"].(*int), args["userID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
-
+		return e.ComplexityRoot.Query.UserRoles(childComplexity, args["orgID"].(*int), args["userID"].(int), args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.OrgRoleOrder), args["where"].(*ent.OrgRoleWhereInput)), true
 	case "Query.userRootOrgs":
-		if e.complexity.Query.UserRootOrgs == nil {
+		if e.ComplexityRoot.Query.UserRootOrgs == nil {
 			break
 		}
 
-		return e.complexity.Query.UserRootOrgs(childComplexity), true
-
+		return e.ComplexityRoot.Query.UserRootOrgs(childComplexity), true
 	case "Query.users":
-		if e.complexity.Query.Users == nil {
+		if e.ComplexityRoot.Query.Users == nil {
 			break
 		}
 
-		args, err := ec.field_Query_users_args(context.TODO(), rawArgs)
+		args, err := ec.field_Query_users_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.Query.Users(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
-
+		return e.ComplexityRoot.Query.Users(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserOrder), args["where"].(*ent.UserWhereInput)), true
 	case "Query.viewer":
-		if e.complexity.Query.Viewer == nil {
+		if e.ComplexityRoot.Query.Viewer == nil {
 			break
 		}
 
-		return e.complexity.Query.Viewer(childComplexity), true
+		return e.ComplexityRoot.Query.Viewer(childComplexity), true
 
 	case "Quota.createdAt":
-		if e.complexity.Quota.CreatedAt == nil {
+		if e.ComplexityRoot.Quota.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.Quota.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Quota.CreatedAt(childComplexity), true
 	case "Quota.createdBy":
-		if e.complexity.Quota.CreatedBy == nil {
+		if e.ComplexityRoot.Quota.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.Quota.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Quota.CreatedBy(childComplexity), true
 	case "Quota.endAt":
-		if e.complexity.Quota.EndAt == nil {
+		if e.ComplexityRoot.Quota.EndAt == nil {
 			break
 		}
 
-		return e.complexity.Quota.EndAt(childComplexity), true
-
+		return e.ComplexityRoot.Quota.EndAt(childComplexity), true
 	case "Quota.id":
-		if e.complexity.Quota.ID == nil {
+		if e.ComplexityRoot.Quota.ID == nil {
 			break
 		}
 
-		return e.complexity.Quota.ID(childComplexity), true
-
+		return e.ComplexityRoot.Quota.ID(childComplexity), true
 	case "Quota.limit":
-		if e.complexity.Quota.Limit == nil {
+		if e.ComplexityRoot.Quota.Limit == nil {
 			break
 		}
 
-		return e.complexity.Quota.Limit(childComplexity), true
-
+		return e.ComplexityRoot.Quota.Limit(childComplexity), true
 	case "Quota.quotaItem":
-		if e.complexity.Quota.QuotaItem == nil {
+		if e.ComplexityRoot.Quota.QuotaItem == nil {
 			break
 		}
 
-		return e.complexity.Quota.QuotaItem(childComplexity), true
-
+		return e.ComplexityRoot.Quota.QuotaItem(childComplexity), true
 	case "Quota.quotaItemID":
-		if e.complexity.Quota.QuotaItemID == nil {
+		if e.ComplexityRoot.Quota.QuotaItemID == nil {
 			break
 		}
 
-		return e.complexity.Quota.QuotaItemID(childComplexity), true
-
+		return e.ComplexityRoot.Quota.QuotaItemID(childComplexity), true
 	case "Quota.quotaOrg":
-		if e.complexity.Quota.QuotaOrg == nil {
+		if e.ComplexityRoot.Quota.QuotaOrg == nil {
 			break
 		}
 
-		return e.complexity.Quota.QuotaOrg(childComplexity), true
-
+		return e.ComplexityRoot.Quota.QuotaOrg(childComplexity), true
 	case "Quota.quotaUser":
-		if e.complexity.Quota.QuotaUser == nil {
+		if e.ComplexityRoot.Quota.QuotaUser == nil {
 			break
 		}
 
-		return e.complexity.Quota.QuotaUser(childComplexity), true
-
+		return e.ComplexityRoot.Quota.QuotaUser(childComplexity), true
 	case "Quota.startAt":
-		if e.complexity.Quota.StartAt == nil {
+		if e.ComplexityRoot.Quota.StartAt == nil {
 			break
 		}
 
-		return e.complexity.Quota.StartAt(childComplexity), true
-
+		return e.ComplexityRoot.Quota.StartAt(childComplexity), true
 	case "Quota.tenantID":
-		if e.complexity.Quota.TenantID == nil {
+		if e.ComplexityRoot.Quota.TenantID == nil {
 			break
 		}
 
-		return e.complexity.Quota.TenantID(childComplexity), true
-
+		return e.ComplexityRoot.Quota.TenantID(childComplexity), true
 	case "Quota.updatedAt":
-		if e.complexity.Quota.UpdatedAt == nil {
+		if e.ComplexityRoot.Quota.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.Quota.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Quota.UpdatedAt(childComplexity), true
 	case "Quota.updatedBy":
-		if e.complexity.Quota.UpdatedBy == nil {
+		if e.ComplexityRoot.Quota.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.Quota.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Quota.UpdatedBy(childComplexity), true
 	case "Quota.used":
-		if e.complexity.Quota.Used == nil {
+		if e.ComplexityRoot.Quota.Used == nil {
 			break
 		}
 
-		return e.complexity.Quota.Used(childComplexity), true
-
+		return e.ComplexityRoot.Quota.Used(childComplexity), true
 	case "Quota.userID":
-		if e.complexity.Quota.UserID == nil {
+		if e.ComplexityRoot.Quota.UserID == nil {
 			break
 		}
 
-		return e.complexity.Quota.UserID(childComplexity), true
+		return e.ComplexityRoot.Quota.UserID(childComplexity), true
 
 	case "QuotaConnection.edges":
-		if e.complexity.QuotaConnection.Edges == nil {
+		if e.ComplexityRoot.QuotaConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.QuotaConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.QuotaConnection.Edges(childComplexity), true
 	case "QuotaConnection.pageInfo":
-		if e.complexity.QuotaConnection.PageInfo == nil {
+		if e.ComplexityRoot.QuotaConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.QuotaConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.QuotaConnection.PageInfo(childComplexity), true
 	case "QuotaConnection.totalCount":
-		if e.complexity.QuotaConnection.TotalCount == nil {
+		if e.ComplexityRoot.QuotaConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.QuotaConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.QuotaConnection.TotalCount(childComplexity), true
 
 	case "QuotaEdge.cursor":
-		if e.complexity.QuotaEdge.Cursor == nil {
+		if e.ComplexityRoot.QuotaEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.QuotaEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.QuotaEdge.Cursor(childComplexity), true
 	case "QuotaEdge.node":
-		if e.complexity.QuotaEdge.Node == nil {
+		if e.ComplexityRoot.QuotaEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.QuotaEdge.Node(childComplexity), true
+		return e.ComplexityRoot.QuotaEdge.Node(childComplexity), true
 
 	case "QuotaItem.active":
-		if e.complexity.QuotaItem.Active == nil {
+		if e.ComplexityRoot.QuotaItem.Active == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.Active(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.Active(childComplexity), true
 	case "QuotaItem.code":
-		if e.complexity.QuotaItem.Code == nil {
+		if e.ComplexityRoot.QuotaItem.Code == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.Code(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.Code(childComplexity), true
 	case "QuotaItem.createdAt":
-		if e.complexity.QuotaItem.CreatedAt == nil {
+		if e.ComplexityRoot.QuotaItem.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.CreatedAt(childComplexity), true
 	case "QuotaItem.createdBy":
-		if e.complexity.QuotaItem.CreatedBy == nil {
+		if e.ComplexityRoot.QuotaItem.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.CreatedBy(childComplexity), true
 	case "QuotaItem.defaultLimit":
-		if e.complexity.QuotaItem.DefaultLimit == nil {
+		if e.ComplexityRoot.QuotaItem.DefaultLimit == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.DefaultLimit(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.DefaultLimit(childComplexity), true
 	case "QuotaItem.description":
-		if e.complexity.QuotaItem.Description == nil {
+		if e.ComplexityRoot.QuotaItem.Description == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.Description(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.Description(childComplexity), true
 	case "QuotaItem.id":
-		if e.complexity.QuotaItem.ID == nil {
+		if e.ComplexityRoot.QuotaItem.ID == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.ID(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.ID(childComplexity), true
 	case "QuotaItem.name":
-		if e.complexity.QuotaItem.Name == nil {
+		if e.ComplexityRoot.QuotaItem.Name == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.Name(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.Name(childComplexity), true
 	case "QuotaItem.quota":
-		if e.complexity.QuotaItem.Quota == nil {
+		if e.ComplexityRoot.QuotaItem.Quota == nil {
 			break
 		}
 
-		args, err := ec.field_QuotaItem_quota_args(context.TODO(), rawArgs)
+		args, err := ec.field_QuotaItem_quota_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.QuotaItem.Quota(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.QuotaOrder), args["where"].(*ent.QuotaWhereInput)), true
-
+		return e.ComplexityRoot.QuotaItem.Quota(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.QuotaOrder), args["where"].(*ent.QuotaWhereInput)), true
 	case "QuotaItem.resourceType":
-		if e.complexity.QuotaItem.ResourceType == nil {
+		if e.ComplexityRoot.QuotaItem.ResourceType == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.ResourceType(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.ResourceType(childComplexity), true
 	case "QuotaItem.unit":
-		if e.complexity.QuotaItem.Unit == nil {
+		if e.ComplexityRoot.QuotaItem.Unit == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.Unit(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.Unit(childComplexity), true
 	case "QuotaItem.updatedAt":
-		if e.complexity.QuotaItem.UpdatedAt == nil {
+		if e.ComplexityRoot.QuotaItem.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItem.UpdatedAt(childComplexity), true
 	case "QuotaItem.updatedBy":
-		if e.complexity.QuotaItem.UpdatedBy == nil {
+		if e.ComplexityRoot.QuotaItem.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.QuotaItem.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.QuotaItem.UpdatedBy(childComplexity), true
 
 	case "QuotaItemConnection.edges":
-		if e.complexity.QuotaItemConnection.Edges == nil {
+		if e.ComplexityRoot.QuotaItemConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.QuotaItemConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItemConnection.Edges(childComplexity), true
 	case "QuotaItemConnection.pageInfo":
-		if e.complexity.QuotaItemConnection.PageInfo == nil {
+		if e.ComplexityRoot.QuotaItemConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.QuotaItemConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItemConnection.PageInfo(childComplexity), true
 	case "QuotaItemConnection.totalCount":
-		if e.complexity.QuotaItemConnection.TotalCount == nil {
+		if e.ComplexityRoot.QuotaItemConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.QuotaItemConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.QuotaItemConnection.TotalCount(childComplexity), true
 
 	case "QuotaItemEdge.cursor":
-		if e.complexity.QuotaItemEdge.Cursor == nil {
+		if e.ComplexityRoot.QuotaItemEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.QuotaItemEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.QuotaItemEdge.Cursor(childComplexity), true
 	case "QuotaItemEdge.node":
-		if e.complexity.QuotaItemEdge.Node == nil {
+		if e.ComplexityRoot.QuotaItemEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.QuotaItemEdge.Node(childComplexity), true
+		return e.ComplexityRoot.QuotaItemEdge.Node(childComplexity), true
 
 	case "Region.children":
-		if e.complexity.Region.Children == nil {
+		if e.ComplexityRoot.Region.Children == nil {
 			break
 		}
 
-		return e.complexity.Region.Children(childComplexity), true
-
+		return e.ComplexityRoot.Region.Children(childComplexity), true
 	case "Region.country":
-		if e.complexity.Region.Country == nil {
+		if e.ComplexityRoot.Region.Country == nil {
 			break
 		}
 
-		return e.complexity.Region.Country(childComplexity), true
-
+		return e.ComplexityRoot.Region.Country(childComplexity), true
 	case "Region.countryID":
-		if e.complexity.Region.CountryID == nil {
+		if e.ComplexityRoot.Region.CountryID == nil {
 			break
 		}
 
-		return e.complexity.Region.CountryID(childComplexity), true
-
+		return e.ComplexityRoot.Region.CountryID(childComplexity), true
 	case "Region.createdAt":
-		if e.complexity.Region.CreatedAt == nil {
+		if e.ComplexityRoot.Region.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.Region.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Region.CreatedAt(childComplexity), true
 	case "Region.createdBy":
-		if e.complexity.Region.CreatedBy == nil {
+		if e.ComplexityRoot.Region.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.Region.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Region.CreatedBy(childComplexity), true
 	case "Region.displaySort":
-		if e.complexity.Region.DisplaySort == nil {
+		if e.ComplexityRoot.Region.DisplaySort == nil {
 			break
 		}
 
-		return e.complexity.Region.DisplaySort(childComplexity), true
-
+		return e.ComplexityRoot.Region.DisplaySort(childComplexity), true
 	case "Region.id":
-		if e.complexity.Region.ID == nil {
+		if e.ComplexityRoot.Region.ID == nil {
 			break
 		}
 
-		return e.complexity.Region.ID(childComplexity), true
-
+		return e.ComplexityRoot.Region.ID(childComplexity), true
 	case "Region.name":
-		if e.complexity.Region.Name == nil {
+		if e.ComplexityRoot.Region.Name == nil {
 			break
 		}
 
-		return e.complexity.Region.Name(childComplexity), true
-
+		return e.ComplexityRoot.Region.Name(childComplexity), true
 	case "Region.nameEn":
-		if e.complexity.Region.NameEn == nil {
+		if e.ComplexityRoot.Region.NameEn == nil {
 			break
 		}
 
-		return e.complexity.Region.NameEn(childComplexity), true
-
+		return e.ComplexityRoot.Region.NameEn(childComplexity), true
 	case "Region.parent":
-		if e.complexity.Region.Parent == nil {
+		if e.ComplexityRoot.Region.Parent == nil {
 			break
 		}
 
-		return e.complexity.Region.Parent(childComplexity), true
-
+		return e.ComplexityRoot.Region.Parent(childComplexity), true
 	case "Region.parentID":
-		if e.complexity.Region.ParentID == nil {
+		if e.ComplexityRoot.Region.ParentID == nil {
 			break
 		}
 
-		return e.complexity.Region.ParentID(childComplexity), true
-
+		return e.ComplexityRoot.Region.ParentID(childComplexity), true
 	case "Region.shortCode":
-		if e.complexity.Region.ShortCode == nil {
+		if e.ComplexityRoot.Region.ShortCode == nil {
 			break
 		}
 
-		return e.complexity.Region.ShortCode(childComplexity), true
-
+		return e.ComplexityRoot.Region.ShortCode(childComplexity), true
 	case "Region.status":
-		if e.complexity.Region.Status == nil {
+		if e.ComplexityRoot.Region.Status == nil {
 			break
 		}
 
-		return e.complexity.Region.Status(childComplexity), true
-
+		return e.ComplexityRoot.Region.Status(childComplexity), true
 	case "Region.updatedAt":
-		if e.complexity.Region.UpdatedAt == nil {
+		if e.ComplexityRoot.Region.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.Region.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.Region.UpdatedAt(childComplexity), true
 	case "Region.updatedBy":
-		if e.complexity.Region.UpdatedBy == nil {
+		if e.ComplexityRoot.Region.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.Region.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.Region.UpdatedBy(childComplexity), true
 	case "Region.zipCode":
-		if e.complexity.Region.ZipCode == nil {
+		if e.ComplexityRoot.Region.ZipCode == nil {
 			break
 		}
 
-		return e.complexity.Region.ZipCode(childComplexity), true
+		return e.ComplexityRoot.Region.ZipCode(childComplexity), true
 
 	case "RegionConnection.edges":
-		if e.complexity.RegionConnection.Edges == nil {
+		if e.ComplexityRoot.RegionConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.RegionConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.RegionConnection.Edges(childComplexity), true
 	case "RegionConnection.pageInfo":
-		if e.complexity.RegionConnection.PageInfo == nil {
+		if e.ComplexityRoot.RegionConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.RegionConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.RegionConnection.PageInfo(childComplexity), true
 	case "RegionConnection.totalCount":
-		if e.complexity.RegionConnection.TotalCount == nil {
+		if e.ComplexityRoot.RegionConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.RegionConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.RegionConnection.TotalCount(childComplexity), true
 
 	case "RegionEdge.cursor":
-		if e.complexity.RegionEdge.Cursor == nil {
+		if e.ComplexityRoot.RegionEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.RegionEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.RegionEdge.Cursor(childComplexity), true
 	case "RegionEdge.node":
-		if e.complexity.RegionEdge.Node == nil {
+		if e.ComplexityRoot.RegionEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.RegionEdge.Node(childComplexity), true
+		return e.ComplexityRoot.RegionEdge.Node(childComplexity), true
 
 	case "User.addresses":
-		if e.complexity.User.Addresses == nil {
+		if e.ComplexityRoot.User.Addresses == nil {
 			break
 		}
 
-		return e.complexity.User.Addresses(childComplexity), true
-
+		return e.ComplexityRoot.User.Addresses(childComplexity), true
 	case "User.avatar":
-		if e.complexity.User.Avatar == nil {
+		if e.ComplexityRoot.User.Avatar == nil {
 			break
 		}
 
-		return e.complexity.User.Avatar(childComplexity), true
-
+		return e.ComplexityRoot.User.Avatar(childComplexity), true
 	case "User.citizenship":
-		if e.complexity.User.Citizenship == nil {
+		if e.ComplexityRoot.User.Citizenship == nil {
 			break
 		}
 
-		return e.complexity.User.Citizenship(childComplexity), true
-
+		return e.ComplexityRoot.User.Citizenship(childComplexity), true
 	case "User.citizenshipID":
-		if e.complexity.User.CitizenshipID == nil {
+		if e.ComplexityRoot.User.CitizenshipID == nil {
 			break
 		}
 
-		return e.complexity.User.CitizenshipID(childComplexity), true
-
+		return e.ComplexityRoot.User.CitizenshipID(childComplexity), true
 	case "User.comments":
-		if e.complexity.User.Comments == nil {
+		if e.ComplexityRoot.User.Comments == nil {
 			break
 		}
 
-		return e.complexity.User.Comments(childComplexity), true
-
+		return e.ComplexityRoot.User.Comments(childComplexity), true
 	case "User.contact":
-		if e.complexity.User.Contact == nil {
+		if e.ComplexityRoot.User.Contact == nil {
 			break
 		}
 
-		return e.complexity.User.Contact(childComplexity), true
-
+		return e.ComplexityRoot.User.Contact(childComplexity), true
 	case "User.createdAt":
-		if e.complexity.User.CreatedAt == nil {
+		if e.ComplexityRoot.User.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.User.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.User.CreatedAt(childComplexity), true
 	case "User.createdBy":
-		if e.complexity.User.CreatedBy == nil {
+		if e.ComplexityRoot.User.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.User.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.User.CreatedBy(childComplexity), true
 	case "User.creationType":
-		if e.complexity.User.CreationType == nil {
+		if e.ComplexityRoot.User.CreationType == nil {
 			break
 		}
 
-		return e.complexity.User.CreationType(childComplexity), true
-
+		return e.ComplexityRoot.User.CreationType(childComplexity), true
 	case "User.deletedAt":
-		if e.complexity.User.DeletedAt == nil {
+		if e.ComplexityRoot.User.DeletedAt == nil {
 			break
 		}
 
-		return e.complexity.User.DeletedAt(childComplexity), true
-
+		return e.ComplexityRoot.User.DeletedAt(childComplexity), true
 	case "User.devices":
-		if e.complexity.User.Devices == nil {
+		if e.ComplexityRoot.User.Devices == nil {
 			break
 		}
 
-		args, err := ec.field_User_devices_args(context.TODO(), rawArgs)
+		args, err := ec.field_User_devices_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.User.Devices(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserDeviceOrder), args["where"].(*ent.UserDeviceWhereInput)), true
-
+		return e.ComplexityRoot.User.Devices(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.UserDeviceOrder), args["where"].(*ent.UserDeviceWhereInput)), true
 	case "User.displayName":
-		if e.complexity.User.DisplayName == nil {
+		if e.ComplexityRoot.User.DisplayName == nil {
 			break
 		}
 
-		return e.complexity.User.DisplayName(childComplexity), true
-
+		return e.ComplexityRoot.User.DisplayName(childComplexity), true
 	case "User.firstName":
-		if e.complexity.User.FirstName == nil {
+		if e.ComplexityRoot.User.FirstName == nil {
 			break
 		}
 
-		return e.complexity.User.FirstName(childComplexity), true
-
+		return e.ComplexityRoot.User.FirstName(childComplexity), true
 	case "User.gender":
-		if e.complexity.User.Gender == nil {
+		if e.ComplexityRoot.User.Gender == nil {
 			break
 		}
 
-		return e.complexity.User.Gender(childComplexity), true
-
+		return e.ComplexityRoot.User.Gender(childComplexity), true
 	case "User.id":
-		if e.complexity.User.ID == nil {
+		if e.ComplexityRoot.User.ID == nil {
 			break
 		}
 
-		return e.complexity.User.ID(childComplexity), true
-
+		return e.ComplexityRoot.User.ID(childComplexity), true
 	case "User.identities":
-		if e.complexity.User.Identities == nil {
+		if e.ComplexityRoot.User.Identities == nil {
 			break
 		}
 
-		return e.complexity.User.Identities(childComplexity), true
-
+		return e.ComplexityRoot.User.Identities(childComplexity), true
 	case "User.isAllowRevokeRole":
-		if e.complexity.User.IsAllowRevokeRole == nil {
+		if e.ComplexityRoot.User.IsAllowRevokeRole == nil {
 			break
 		}
 
-		args, err := ec.field_User_isAllowRevokeRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_User_isAllowRevokeRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.User.IsAllowRevokeRole(childComplexity, args["orgRoleID"].(int)), true
-
+		return e.ComplexityRoot.User.IsAllowRevokeRole(childComplexity, args["orgRoleID"].(int)), true
 	case "User.isAssignOrgRole":
-		if e.complexity.User.IsAssignOrgRole == nil {
+		if e.ComplexityRoot.User.IsAssignOrgRole == nil {
 			break
 		}
 
-		args, err := ec.field_User_isAssignOrgRole_args(context.TODO(), rawArgs)
+		args, err := ec.field_User_isAssignOrgRole_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.User.IsAssignOrgRole(childComplexity, args["orgRoleID"].(int)), true
-
+		return e.ComplexityRoot.User.IsAssignOrgRole(childComplexity, args["orgRoleID"].(int)), true
 	case "User.lang":
-		if e.complexity.User.Lang == nil {
+		if e.ComplexityRoot.User.Lang == nil {
 			break
 		}
 
-		return e.complexity.User.Lang(childComplexity), true
-
+		return e.ComplexityRoot.User.Lang(childComplexity), true
 	case "User.lastName":
-		if e.complexity.User.LastName == nil {
+		if e.ComplexityRoot.User.LastName == nil {
 			break
 		}
 
-		return e.complexity.User.LastName(childComplexity), true
-
+		return e.ComplexityRoot.User.LastName(childComplexity), true
 	case "User.loginProfile":
-		if e.complexity.User.LoginProfile == nil {
+		if e.ComplexityRoot.User.LoginProfile == nil {
 			break
 		}
 
-		return e.complexity.User.LoginProfile(childComplexity), true
-
+		return e.ComplexityRoot.User.LoginProfile(childComplexity), true
 	case "User.middleName":
-		if e.complexity.User.MiddleName == nil {
+		if e.ComplexityRoot.User.MiddleName == nil {
 			break
 		}
 
-		return e.complexity.User.MiddleName(childComplexity), true
-
+		return e.ComplexityRoot.User.MiddleName(childComplexity), true
 	case "User.oauthClients":
-		if e.complexity.User.OauthClients == nil {
+		if e.ComplexityRoot.User.OauthClients == nil {
 			break
 		}
 
-		return e.complexity.User.OauthClients(childComplexity), true
-
+		return e.ComplexityRoot.User.OauthClients(childComplexity), true
 	case "User.orgUserType":
-		if e.complexity.User.OrgUserType == nil {
+		if e.ComplexityRoot.User.OrgUserType == nil {
 			break
 		}
 
-		args, err := ec.field_User_orgUserType_args(context.TODO(), rawArgs)
+		args, err := ec.field_User_orgUserType_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.User.OrgUserType(childComplexity, args["orgID"].(int)), true
-
+		return e.ComplexityRoot.User.OrgUserType(childComplexity, args["orgID"].(int)), true
 	case "User.permissions":
-		if e.complexity.User.Permissions == nil {
+		if e.ComplexityRoot.User.Permissions == nil {
 			break
 		}
 
-		args, err := ec.field_User_permissions_args(context.TODO(), rawArgs)
+		args, err := ec.field_User_permissions_args(ctx, rawArgs)
 		if err != nil {
 			return 0, false
 		}
 
-		return e.complexity.User.Permissions(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
-
+		return e.ComplexityRoot.User.Permissions(childComplexity, args["after"].(*entgql.Cursor[int]), args["first"].(*int), args["before"].(*entgql.Cursor[int]), args["last"].(*int), args["orderBy"].(*ent.PermissionOrder), args["where"].(*ent.PermissionWhereInput)), true
 	case "User.principalName":
-		if e.complexity.User.PrincipalName == nil {
+		if e.ComplexityRoot.User.PrincipalName == nil {
 			break
 		}
 
-		return e.complexity.User.PrincipalName(childComplexity), true
-
+		return e.ComplexityRoot.User.PrincipalName(childComplexity), true
 	case "User.registerIP":
-		if e.complexity.User.RegisterIP == nil {
+		if e.ComplexityRoot.User.RegisterIP == nil {
 			break
 		}
 
-		return e.complexity.User.RegisterIP(childComplexity), true
-
+		return e.ComplexityRoot.User.RegisterIP(childComplexity), true
 	case "User.status":
-		if e.complexity.User.Status == nil {
+		if e.ComplexityRoot.User.Status == nil {
 			break
 		}
 
-		return e.complexity.User.Status(childComplexity), true
-
+		return e.ComplexityRoot.User.Status(childComplexity), true
 	case "User.updatedAt":
-		if e.complexity.User.UpdatedAt == nil {
+		if e.ComplexityRoot.User.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.User.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.User.UpdatedAt(childComplexity), true
 	case "User.updatedBy":
-		if e.complexity.User.UpdatedBy == nil {
+		if e.ComplexityRoot.User.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.User.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.User.UpdatedBy(childComplexity), true
 	case "User.userQuota":
-		if e.complexity.User.UserQuota == nil {
+		if e.ComplexityRoot.User.UserQuota == nil {
 			break
 		}
 
-		return e.complexity.User.UserQuota(childComplexity), true
-
+		return e.ComplexityRoot.User.UserQuota(childComplexity), true
 	case "User.userType":
-		if e.complexity.User.UserType == nil {
+		if e.ComplexityRoot.User.UserType == nil {
 			break
 		}
 
-		return e.complexity.User.UserType(childComplexity), true
+		return e.ComplexityRoot.User.UserType(childComplexity), true
 
 	case "UserAddr.addr":
-		if e.complexity.UserAddr.Addr == nil {
+		if e.ComplexityRoot.UserAddr.Addr == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.Addr(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.Addr(childComplexity), true
 	case "UserAddr.addrType":
-		if e.complexity.UserAddr.AddrType == nil {
+		if e.ComplexityRoot.UserAddr.AddrType == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.AddrType(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.AddrType(childComplexity), true
 	case "UserAddr.createdAt":
-		if e.complexity.UserAddr.CreatedAt == nil {
+		if e.ComplexityRoot.UserAddr.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.CreatedAt(childComplexity), true
 	case "UserAddr.createdBy":
-		if e.complexity.UserAddr.CreatedBy == nil {
+		if e.ComplexityRoot.UserAddr.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.CreatedBy(childComplexity), true
 	case "UserAddr.email":
-		if e.complexity.UserAddr.Email == nil {
+		if e.ComplexityRoot.UserAddr.Email == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.Email(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.Email(childComplexity), true
 	case "UserAddr.fax":
-		if e.complexity.UserAddr.Fax == nil {
+		if e.ComplexityRoot.UserAddr.Fax == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.Fax(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.Fax(childComplexity), true
 	case "UserAddr.id":
-		if e.complexity.UserAddr.ID == nil {
+		if e.ComplexityRoot.UserAddr.ID == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.ID(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.ID(childComplexity), true
 	case "UserAddr.isDefault":
-		if e.complexity.UserAddr.IsDefault == nil {
+		if e.ComplexityRoot.UserAddr.IsDefault == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.IsDefault(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.IsDefault(childComplexity), true
 	case "UserAddr.mobile":
-		if e.complexity.UserAddr.Mobile == nil {
+		if e.ComplexityRoot.UserAddr.Mobile == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.Mobile(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.Mobile(childComplexity), true
 	case "UserAddr.name":
-		if e.complexity.UserAddr.Name == nil {
+		if e.ComplexityRoot.UserAddr.Name == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.Name(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.Name(childComplexity), true
 	case "UserAddr.region":
-		if e.complexity.UserAddr.Region == nil {
+		if e.ComplexityRoot.UserAddr.Region == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.Region(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.Region(childComplexity), true
 	case "UserAddr.regionID":
-		if e.complexity.UserAddr.RegionID == nil {
+		if e.ComplexityRoot.UserAddr.RegionID == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.RegionID(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.RegionID(childComplexity), true
 	case "UserAddr.tel":
-		if e.complexity.UserAddr.Tel == nil {
+		if e.ComplexityRoot.UserAddr.Tel == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.Tel(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.Tel(childComplexity), true
 	case "UserAddr.updatedAt":
-		if e.complexity.UserAddr.UpdatedAt == nil {
+		if e.ComplexityRoot.UserAddr.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.UpdatedAt(childComplexity), true
 	case "UserAddr.updatedBy":
-		if e.complexity.UserAddr.UpdatedBy == nil {
+		if e.ComplexityRoot.UserAddr.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.UpdatedBy(childComplexity), true
 	case "UserAddr.user":
-		if e.complexity.UserAddr.User == nil {
+		if e.ComplexityRoot.UserAddr.User == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.User(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.User(childComplexity), true
 	case "UserAddr.userID":
-		if e.complexity.UserAddr.UserID == nil {
+		if e.ComplexityRoot.UserAddr.UserID == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.UserID(childComplexity), true
-
+		return e.ComplexityRoot.UserAddr.UserID(childComplexity), true
 	case "UserAddr.zipCode":
-		if e.complexity.UserAddr.ZipCode == nil {
+		if e.ComplexityRoot.UserAddr.ZipCode == nil {
 			break
 		}
 
-		return e.complexity.UserAddr.ZipCode(childComplexity), true
+		return e.ComplexityRoot.UserAddr.ZipCode(childComplexity), true
 
 	case "UserConnection.edges":
-		if e.complexity.UserConnection.Edges == nil {
+		if e.ComplexityRoot.UserConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.UserConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.UserConnection.Edges(childComplexity), true
 	case "UserConnection.pageInfo":
-		if e.complexity.UserConnection.PageInfo == nil {
+		if e.ComplexityRoot.UserConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.UserConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.UserConnection.PageInfo(childComplexity), true
 	case "UserConnection.totalCount":
-		if e.complexity.UserConnection.TotalCount == nil {
+		if e.ComplexityRoot.UserConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.UserConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.UserConnection.TotalCount(childComplexity), true
 
 	case "UserDevice.appVersion":
-		if e.complexity.UserDevice.AppVersion == nil {
+		if e.ComplexityRoot.UserDevice.AppVersion == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.AppVersion(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.AppVersion(childComplexity), true
 	case "UserDevice.comments":
-		if e.complexity.UserDevice.Comments == nil {
+		if e.ComplexityRoot.UserDevice.Comments == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.Comments(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.Comments(childComplexity), true
 	case "UserDevice.createdAt":
-		if e.complexity.UserDevice.CreatedAt == nil {
+		if e.ComplexityRoot.UserDevice.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.CreatedAt(childComplexity), true
 	case "UserDevice.createdBy":
-		if e.complexity.UserDevice.CreatedBy == nil {
+		if e.ComplexityRoot.UserDevice.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.CreatedBy(childComplexity), true
 	case "UserDevice.deviceModel":
-		if e.complexity.UserDevice.DeviceModel == nil {
+		if e.ComplexityRoot.UserDevice.DeviceModel == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.DeviceModel(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.DeviceModel(childComplexity), true
 	case "UserDevice.deviceName":
-		if e.complexity.UserDevice.DeviceName == nil {
+		if e.ComplexityRoot.UserDevice.DeviceName == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.DeviceName(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.DeviceName(childComplexity), true
 	case "UserDevice.deviceUID":
-		if e.complexity.UserDevice.DeviceUID == nil {
+		if e.ComplexityRoot.UserDevice.DeviceUID == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.DeviceUID(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.DeviceUID(childComplexity), true
 	case "UserDevice.id":
-		if e.complexity.UserDevice.ID == nil {
+		if e.ComplexityRoot.UserDevice.ID == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.ID(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.ID(childComplexity), true
 	case "UserDevice.status":
-		if e.complexity.UserDevice.Status == nil {
+		if e.ComplexityRoot.UserDevice.Status == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.Status(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.Status(childComplexity), true
 	case "UserDevice.systemName":
-		if e.complexity.UserDevice.SystemName == nil {
+		if e.ComplexityRoot.UserDevice.SystemName == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.SystemName(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.SystemName(childComplexity), true
 	case "UserDevice.systemVersion":
-		if e.complexity.UserDevice.SystemVersion == nil {
+		if e.ComplexityRoot.UserDevice.SystemVersion == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.SystemVersion(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.SystemVersion(childComplexity), true
 	case "UserDevice.updatedAt":
-		if e.complexity.UserDevice.UpdatedAt == nil {
+		if e.ComplexityRoot.UserDevice.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.UpdatedAt(childComplexity), true
 	case "UserDevice.updatedBy":
-		if e.complexity.UserDevice.UpdatedBy == nil {
+		if e.ComplexityRoot.UserDevice.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.UpdatedBy(childComplexity), true
 	case "UserDevice.user":
-		if e.complexity.UserDevice.User == nil {
+		if e.ComplexityRoot.UserDevice.User == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.User(childComplexity), true
-
+		return e.ComplexityRoot.UserDevice.User(childComplexity), true
 	case "UserDevice.userID":
-		if e.complexity.UserDevice.UserID == nil {
+		if e.ComplexityRoot.UserDevice.UserID == nil {
 			break
 		}
 
-		return e.complexity.UserDevice.UserID(childComplexity), true
+		return e.ComplexityRoot.UserDevice.UserID(childComplexity), true
 
 	case "UserDeviceConnection.edges":
-		if e.complexity.UserDeviceConnection.Edges == nil {
+		if e.ComplexityRoot.UserDeviceConnection.Edges == nil {
 			break
 		}
 
-		return e.complexity.UserDeviceConnection.Edges(childComplexity), true
-
+		return e.ComplexityRoot.UserDeviceConnection.Edges(childComplexity), true
 	case "UserDeviceConnection.pageInfo":
-		if e.complexity.UserDeviceConnection.PageInfo == nil {
+		if e.ComplexityRoot.UserDeviceConnection.PageInfo == nil {
 			break
 		}
 
-		return e.complexity.UserDeviceConnection.PageInfo(childComplexity), true
-
+		return e.ComplexityRoot.UserDeviceConnection.PageInfo(childComplexity), true
 	case "UserDeviceConnection.totalCount":
-		if e.complexity.UserDeviceConnection.TotalCount == nil {
+		if e.ComplexityRoot.UserDeviceConnection.TotalCount == nil {
 			break
 		}
 
-		return e.complexity.UserDeviceConnection.TotalCount(childComplexity), true
+		return e.ComplexityRoot.UserDeviceConnection.TotalCount(childComplexity), true
 
 	case "UserDeviceEdge.cursor":
-		if e.complexity.UserDeviceEdge.Cursor == nil {
+		if e.ComplexityRoot.UserDeviceEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.UserDeviceEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.UserDeviceEdge.Cursor(childComplexity), true
 	case "UserDeviceEdge.node":
-		if e.complexity.UserDeviceEdge.Node == nil {
+		if e.ComplexityRoot.UserDeviceEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.UserDeviceEdge.Node(childComplexity), true
+		return e.ComplexityRoot.UserDeviceEdge.Node(childComplexity), true
 
 	case "UserEdge.cursor":
-		if e.complexity.UserEdge.Cursor == nil {
+		if e.ComplexityRoot.UserEdge.Cursor == nil {
 			break
 		}
 
-		return e.complexity.UserEdge.Cursor(childComplexity), true
-
+		return e.ComplexityRoot.UserEdge.Cursor(childComplexity), true
 	case "UserEdge.node":
-		if e.complexity.UserEdge.Node == nil {
+		if e.ComplexityRoot.UserEdge.Node == nil {
 			break
 		}
 
-		return e.complexity.UserEdge.Node(childComplexity), true
+		return e.ComplexityRoot.UserEdge.Node(childComplexity), true
 
 	case "UserIdentity.code":
-		if e.complexity.UserIdentity.Code == nil {
+		if e.ComplexityRoot.UserIdentity.Code == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.Code(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.Code(childComplexity), true
 	case "UserIdentity.codeExtend":
-		if e.complexity.UserIdentity.CodeExtend == nil {
+		if e.ComplexityRoot.UserIdentity.CodeExtend == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.CodeExtend(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.CodeExtend(childComplexity), true
 	case "UserIdentity.createdAt":
-		if e.complexity.UserIdentity.CreatedAt == nil {
+		if e.ComplexityRoot.UserIdentity.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.CreatedAt(childComplexity), true
 	case "UserIdentity.createdBy":
-		if e.complexity.UserIdentity.CreatedBy == nil {
+		if e.ComplexityRoot.UserIdentity.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.CreatedBy(childComplexity), true
 	case "UserIdentity.id":
-		if e.complexity.UserIdentity.ID == nil {
+		if e.ComplexityRoot.UserIdentity.ID == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.ID(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.ID(childComplexity), true
 	case "UserIdentity.kind":
-		if e.complexity.UserIdentity.Kind == nil {
+		if e.ComplexityRoot.UserIdentity.Kind == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.Kind(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.Kind(childComplexity), true
 	case "UserIdentity.status":
-		if e.complexity.UserIdentity.Status == nil {
+		if e.ComplexityRoot.UserIdentity.Status == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.Status(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.Status(childComplexity), true
 	case "UserIdentity.updatedAt":
-		if e.complexity.UserIdentity.UpdatedAt == nil {
+		if e.ComplexityRoot.UserIdentity.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.UpdatedAt(childComplexity), true
 	case "UserIdentity.updatedBy":
-		if e.complexity.UserIdentity.UpdatedBy == nil {
+		if e.ComplexityRoot.UserIdentity.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.UpdatedBy(childComplexity), true
 	case "UserIdentity.user":
-		if e.complexity.UserIdentity.User == nil {
+		if e.ComplexityRoot.UserIdentity.User == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.User(childComplexity), true
-
+		return e.ComplexityRoot.UserIdentity.User(childComplexity), true
 	case "UserIdentity.userID":
-		if e.complexity.UserIdentity.UserID == nil {
+		if e.ComplexityRoot.UserIdentity.UserID == nil {
 			break
 		}
 
-		return e.complexity.UserIdentity.UserID(childComplexity), true
+		return e.ComplexityRoot.UserIdentity.UserID(childComplexity), true
 
 	case "UserLoginProfile.canLogin":
-		if e.complexity.UserLoginProfile.CanLogin == nil {
+		if e.ComplexityRoot.UserLoginProfile.CanLogin == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.CanLogin(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.CanLogin(childComplexity), true
 	case "UserLoginProfile.createdAt":
-		if e.complexity.UserLoginProfile.CreatedAt == nil {
+		if e.ComplexityRoot.UserLoginProfile.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.CreatedAt(childComplexity), true
 	case "UserLoginProfile.createdBy":
-		if e.complexity.UserLoginProfile.CreatedBy == nil {
+		if e.ComplexityRoot.UserLoginProfile.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.CreatedBy(childComplexity), true
 	case "UserLoginProfile.id":
-		if e.complexity.UserLoginProfile.ID == nil {
+		if e.ComplexityRoot.UserLoginProfile.ID == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.ID(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.ID(childComplexity), true
 	case "UserLoginProfile.lastLoginAt":
-		if e.complexity.UserLoginProfile.LastLoginAt == nil {
+		if e.ComplexityRoot.UserLoginProfile.LastLoginAt == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.LastLoginAt(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.LastLoginAt(childComplexity), true
 	case "UserLoginProfile.lastLoginIP":
-		if e.complexity.UserLoginProfile.LastLoginIP == nil {
+		if e.ComplexityRoot.UserLoginProfile.LastLoginIP == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.LastLoginIP(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.LastLoginIP(childComplexity), true
 	case "UserLoginProfile.mfaEnabled":
-		if e.complexity.UserLoginProfile.MfaEnabled == nil {
+		if e.ComplexityRoot.UserLoginProfile.MfaEnabled == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.MfaEnabled(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.MfaEnabled(childComplexity), true
 	case "UserLoginProfile.mfaStatus":
-		if e.complexity.UserLoginProfile.MfaStatus == nil {
+		if e.ComplexityRoot.UserLoginProfile.MfaStatus == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.MfaStatus(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.MfaStatus(childComplexity), true
 	case "UserLoginProfile.passwordReset":
-		if e.complexity.UserLoginProfile.PasswordReset == nil {
+		if e.ComplexityRoot.UserLoginProfile.PasswordReset == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.PasswordReset(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.PasswordReset(childComplexity), true
 	case "UserLoginProfile.setKind":
-		if e.complexity.UserLoginProfile.SetKind == nil {
+		if e.ComplexityRoot.UserLoginProfile.SetKind == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.SetKind(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.SetKind(childComplexity), true
 	case "UserLoginProfile.updatedAt":
-		if e.complexity.UserLoginProfile.UpdatedAt == nil {
+		if e.ComplexityRoot.UserLoginProfile.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.UpdatedAt(childComplexity), true
 	case "UserLoginProfile.updatedBy":
-		if e.complexity.UserLoginProfile.UpdatedBy == nil {
+		if e.ComplexityRoot.UserLoginProfile.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.UpdatedBy(childComplexity), true
 	case "UserLoginProfile.user":
-		if e.complexity.UserLoginProfile.User == nil {
+		if e.ComplexityRoot.UserLoginProfile.User == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.User(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.User(childComplexity), true
 	case "UserLoginProfile.userID":
-		if e.complexity.UserLoginProfile.UserID == nil {
+		if e.ComplexityRoot.UserLoginProfile.UserID == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.UserID(childComplexity), true
-
+		return e.ComplexityRoot.UserLoginProfile.UserID(childComplexity), true
 	case "UserLoginProfile.verifyDevice":
-		if e.complexity.UserLoginProfile.VerifyDevice == nil {
+		if e.ComplexityRoot.UserLoginProfile.VerifyDevice == nil {
 			break
 		}
 
-		return e.complexity.UserLoginProfile.VerifyDevice(childComplexity), true
+		return e.ComplexityRoot.UserLoginProfile.VerifyDevice(childComplexity), true
 
 	case "UserMfaInfo.accountName":
-		if e.complexity.UserMfaInfo.AccountName == nil {
+		if e.ComplexityRoot.UserMfaInfo.AccountName == nil {
 			break
 		}
 
-		return e.complexity.UserMfaInfo.AccountName(childComplexity), true
-
+		return e.ComplexityRoot.UserMfaInfo.AccountName(childComplexity), true
 	case "UserMfaInfo.mfaEnabled":
-		if e.complexity.UserMfaInfo.MfaEnabled == nil {
+		if e.ComplexityRoot.UserMfaInfo.MfaEnabled == nil {
 			break
 		}
 
-		return e.complexity.UserMfaInfo.MfaEnabled(childComplexity), true
-
+		return e.ComplexityRoot.UserMfaInfo.MfaEnabled(childComplexity), true
 	case "UserMfaInfo.qrCodeUri":
-		if e.complexity.UserMfaInfo.QRCodeURI == nil {
+		if e.ComplexityRoot.UserMfaInfo.QRCodeURI == nil {
 			break
 		}
 
-		return e.complexity.UserMfaInfo.QRCodeURI(childComplexity), true
-
+		return e.ComplexityRoot.UserMfaInfo.QRCodeURI(childComplexity), true
 	case "UserMfaInfo.secret":
-		if e.complexity.UserMfaInfo.Secret == nil {
+		if e.ComplexityRoot.UserMfaInfo.Secret == nil {
 			break
 		}
 
-		return e.complexity.UserMfaInfo.Secret(childComplexity), true
+		return e.ComplexityRoot.UserMfaInfo.Secret(childComplexity), true
 
 	case "UserPassword.createdAt":
-		if e.complexity.UserPassword.CreatedAt == nil {
+		if e.ComplexityRoot.UserPassword.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserPassword.CreatedAt(childComplexity), true
 	case "UserPassword.createdBy":
-		if e.complexity.UserPassword.CreatedBy == nil {
+		if e.ComplexityRoot.UserPassword.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserPassword.CreatedBy(childComplexity), true
 	case "UserPassword.id":
-		if e.complexity.UserPassword.ID == nil {
+		if e.ComplexityRoot.UserPassword.ID == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.ID(childComplexity), true
-
+		return e.ComplexityRoot.UserPassword.ID(childComplexity), true
 	case "UserPassword.scene":
-		if e.complexity.UserPassword.Scene == nil {
+		if e.ComplexityRoot.UserPassword.Scene == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.Scene(childComplexity), true
-
+		return e.ComplexityRoot.UserPassword.Scene(childComplexity), true
 	case "UserPassword.status":
-		if e.complexity.UserPassword.Status == nil {
+		if e.ComplexityRoot.UserPassword.Status == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.Status(childComplexity), true
-
+		return e.ComplexityRoot.UserPassword.Status(childComplexity), true
 	case "UserPassword.updatedAt":
-		if e.complexity.UserPassword.UpdatedAt == nil {
+		if e.ComplexityRoot.UserPassword.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserPassword.UpdatedAt(childComplexity), true
 	case "UserPassword.updatedBy":
-		if e.complexity.UserPassword.UpdatedBy == nil {
+		if e.ComplexityRoot.UserPassword.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.UpdatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserPassword.UpdatedBy(childComplexity), true
 	case "UserPassword.user":
-		if e.complexity.UserPassword.User == nil {
+		if e.ComplexityRoot.UserPassword.User == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.User(childComplexity), true
-
+		return e.ComplexityRoot.UserPassword.User(childComplexity), true
 	case "UserPassword.userID":
-		if e.complexity.UserPassword.UserID == nil {
+		if e.ComplexityRoot.UserPassword.UserID == nil {
 			break
 		}
 
-		return e.complexity.UserPassword.UserID(childComplexity), true
+		return e.ComplexityRoot.UserPassword.UserID(childComplexity), true
 
 	case "UserPasswordPolicy.allowIncludeUserName":
-		if e.complexity.UserPasswordPolicy.AllowIncludeUserName == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.AllowIncludeUserName == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.AllowIncludeUserName(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.AllowIncludeUserName(childComplexity), true
 	case "UserPasswordPolicy.captchaTimes":
-		if e.complexity.UserPasswordPolicy.CaptchaTimes == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.CaptchaTimes == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.CaptchaTimes(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.CaptchaTimes(childComplexity), true
 	case "UserPasswordPolicy.createdAt":
-		if e.complexity.UserPasswordPolicy.CreatedAt == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.CreatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.CreatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.CreatedAt(childComplexity), true
 	case "UserPasswordPolicy.createdBy":
-		if e.complexity.UserPasswordPolicy.CreatedBy == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.CreatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.CreatedBy(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.CreatedBy(childComplexity), true
 	case "UserPasswordPolicy.id":
-		if e.complexity.UserPasswordPolicy.ID == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.ID == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.ID(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.ID(childComplexity), true
 	case "UserPasswordPolicy.includeChar":
-		if e.complexity.UserPasswordPolicy.IncludeChar == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.IncludeChar == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.IncludeChar(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.IncludeChar(childComplexity), true
 	case "UserPasswordPolicy.includeElement":
-		if e.complexity.UserPasswordPolicy.IncludeElement == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.IncludeElement == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.IncludeElement(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.IncludeElement(childComplexity), true
 	case "UserPasswordPolicy.invalidDay":
-		if e.complexity.UserPasswordPolicy.InvalidDay == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.InvalidDay == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.InvalidDay(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.InvalidDay(childComplexity), true
 	case "UserPasswordPolicy.invalidLoginLimit":
-		if e.complexity.UserPasswordPolicy.InvalidLoginLimit == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.InvalidLoginLimit == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.InvalidLoginLimit(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.InvalidLoginLimit(childComplexity), true
 	case "UserPasswordPolicy.length":
-		if e.complexity.UserPasswordPolicy.Length == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.Length == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.Length(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.Length(childComplexity), true
 	case "UserPasswordPolicy.org":
-		if e.complexity.UserPasswordPolicy.Org == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.Org == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.Org(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.Org(childComplexity), true
 	case "UserPasswordPolicy.retry":
-		if e.complexity.UserPasswordPolicy.Retry == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.Retry == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.Retry(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.Retry(childComplexity), true
 	case "UserPasswordPolicy.tenantID":
-		if e.complexity.UserPasswordPolicy.TenantID == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.TenantID == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.TenantID(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.TenantID(childComplexity), true
 	case "UserPasswordPolicy.updatedAt":
-		if e.complexity.UserPasswordPolicy.UpdatedAt == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.UpdatedAt == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.UpdatedAt(childComplexity), true
-
+		return e.ComplexityRoot.UserPasswordPolicy.UpdatedAt(childComplexity), true
 	case "UserPasswordPolicy.updatedBy":
-		if e.complexity.UserPasswordPolicy.UpdatedBy == nil {
+		if e.ComplexityRoot.UserPasswordPolicy.UpdatedBy == nil {
 			break
 		}
 
-		return e.complexity.UserPasswordPolicy.UpdatedBy(childComplexity), true
+		return e.ComplexityRoot.UserPasswordPolicy.UpdatedBy(childComplexity), true
 
 	}
 	return 0, false
@@ -7315,141 +6621,143 @@ func (e *executableSchema) Complexity(typeName, field string, childComplexity in
 
 func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	opCtx := graphql.GetOperationContext(ctx)
-	ec := executionContext{opCtx, e, 0, 0, make(chan graphql.DeferredResult)}
-	inputUnmarshalMap := graphql.BuildUnmarshalerMap(
-		ec.unmarshalInputAppActionOrder,
-		ec.unmarshalInputAppActionWhereInput,
-		ec.unmarshalInputAppDictItemOrder,
-		ec.unmarshalInputAppDictItemWhereInput,
-		ec.unmarshalInputAppDictOrder,
-		ec.unmarshalInputAppDictWhereInput,
-		ec.unmarshalInputAppMenuOrder,
-		ec.unmarshalInputAppMenuWhereInput,
-		ec.unmarshalInputAppOrder,
-		ec.unmarshalInputAppPolicyOrder,
-		ec.unmarshalInputAppPolicyViewOrder,
-		ec.unmarshalInputAppPolicyViewWhereInput,
-		ec.unmarshalInputAppPolicyWhereInput,
-		ec.unmarshalInputAppResOrder,
-		ec.unmarshalInputAppResWhereInput,
-		ec.unmarshalInputAppRoleOrder,
-		ec.unmarshalInputAppRolePolicyOrder,
-		ec.unmarshalInputAppRolePolicyWhereInput,
-		ec.unmarshalInputAppRoleWhereInput,
-		ec.unmarshalInputAppWhereInput,
-		ec.unmarshalInputAssignRoleUserInput,
-		ec.unmarshalInputClientPreferenceInput,
-		ec.unmarshalInputClientPreferenceValueInput,
-		ec.unmarshalInputCountryOrder,
-		ec.unmarshalInputCountryWhereInput,
-		ec.unmarshalInputCreateAppActionInput,
-		ec.unmarshalInputCreateAppDictInput,
-		ec.unmarshalInputCreateAppDictItemInput,
-		ec.unmarshalInputCreateAppInput,
-		ec.unmarshalInputCreateAppMenuInput,
-		ec.unmarshalInputCreateAppPolicyInput,
-		ec.unmarshalInputCreateAppPolicyViewInput,
-		ec.unmarshalInputCreateAppResInput,
-		ec.unmarshalInputCreateAppRoleInput,
-		ec.unmarshalInputCreateCountryInput,
-		ec.unmarshalInputCreateCurrencyInput,
-		ec.unmarshalInputCreateFileIdentityInput,
-		ec.unmarshalInputCreateFileSourceInput,
-		ec.unmarshalInputCreateOauthClientInput,
-		ec.unmarshalInputCreateOrgInput,
-		ec.unmarshalInputCreateOrgPolicyInput,
-		ec.unmarshalInputCreateOrgRoleInput,
-		ec.unmarshalInputCreateOrgUserInput,
-		ec.unmarshalInputCreateOrgUserPreferenceInput,
-		ec.unmarshalInputCreatePermissionInput,
-		ec.unmarshalInputCreateQuotaInput,
-		ec.unmarshalInputCreateQuotaItemInput,
-		ec.unmarshalInputCreateRegionInput,
-		ec.unmarshalInputCreateUserAddrInput,
-		ec.unmarshalInputCreateUserDeviceInput,
-		ec.unmarshalInputCreateUserIdentityInput,
-		ec.unmarshalInputCreateUserInput,
-		ec.unmarshalInputCreateUserLoginProfileInput,
-		ec.unmarshalInputCreateUserPasswordInput,
-		ec.unmarshalInputCreateUserPasswordPolicyInput,
-		ec.unmarshalInputCurrencyOrder,
-		ec.unmarshalInputCurrencyWhereInput,
-		ec.unmarshalInputEnableDirectoryInput,
-		ec.unmarshalInputFileIdentityOrder,
-		ec.unmarshalInputFileIdentityWhereInput,
-		ec.unmarshalInputFileSourceOrder,
-		ec.unmarshalInputFileSourceWhereInput,
-		ec.unmarshalInputGrantInput,
-		ec.unmarshalInputOauthClientOrder,
-		ec.unmarshalInputOauthClientWhereInput,
-		ec.unmarshalInputOrgLogoInput,
-		ec.unmarshalInputOrgOrder,
-		ec.unmarshalInputOrgPolicyOrder,
-		ec.unmarshalInputOrgPolicyWhereInput,
-		ec.unmarshalInputOrgRoleOrder,
-		ec.unmarshalInputOrgRoleUserOrder,
-		ec.unmarshalInputOrgRoleUserWhereInput,
-		ec.unmarshalInputOrgRoleWhereInput,
-		ec.unmarshalInputOrgUserOrder,
-		ec.unmarshalInputOrgUserPreferenceInput,
-		ec.unmarshalInputOrgUserPreferenceOrder,
-		ec.unmarshalInputOrgUserPreferenceWhereInput,
-		ec.unmarshalInputOrgUserWhereInput,
-		ec.unmarshalInputOrgWhereInput,
-		ec.unmarshalInputPermissionOrder,
-		ec.unmarshalInputPermissionWhereInput,
-		ec.unmarshalInputPolicyRuleInput,
-		ec.unmarshalInputQuotaItemOrder,
-		ec.unmarshalInputQuotaItemWhereInput,
-		ec.unmarshalInputQuotaOrder,
-		ec.unmarshalInputQuotaWhereInput,
-		ec.unmarshalInputRegionOrder,
-		ec.unmarshalInputRegionWhereInput,
-		ec.unmarshalInputUpdateAppActionInput,
-		ec.unmarshalInputUpdateAppDictInput,
-		ec.unmarshalInputUpdateAppDictItemInput,
-		ec.unmarshalInputUpdateAppInput,
-		ec.unmarshalInputUpdateAppMenuInput,
-		ec.unmarshalInputUpdateAppPolicyInput,
-		ec.unmarshalInputUpdateAppPolicyViewInput,
-		ec.unmarshalInputUpdateAppResInput,
-		ec.unmarshalInputUpdateAppRoleInput,
-		ec.unmarshalInputUpdateCountryInput,
-		ec.unmarshalInputUpdateCurrencyInput,
-		ec.unmarshalInputUpdateFileIdentityInput,
-		ec.unmarshalInputUpdateFileSourceInput,
-		ec.unmarshalInputUpdateOauthClientInput,
-		ec.unmarshalInputUpdateOrgInput,
-		ec.unmarshalInputUpdateOrgPolicyInput,
-		ec.unmarshalInputUpdateOrgRoleInput,
-		ec.unmarshalInputUpdateOrgUserInput,
-		ec.unmarshalInputUpdateOrgUserPreferenceInput,
-		ec.unmarshalInputUpdatePermissionInput,
-		ec.unmarshalInputUpdateQuotaInput,
-		ec.unmarshalInputUpdateQuotaItemInput,
-		ec.unmarshalInputUpdateRegionInput,
-		ec.unmarshalInputUpdateUserAddrInput,
-		ec.unmarshalInputUpdateUserDeviceInput,
-		ec.unmarshalInputUpdateUserIdentityInput,
-		ec.unmarshalInputUpdateUserInput,
-		ec.unmarshalInputUpdateUserLoginProfileInput,
-		ec.unmarshalInputUpdateUserPasswordInput,
-		ec.unmarshalInputUpdateUserPasswordPolicyInput,
-		ec.unmarshalInputUserAddrOrder,
-		ec.unmarshalInputUserAddrWhereInput,
-		ec.unmarshalInputUserDeviceOrder,
-		ec.unmarshalInputUserDeviceWhereInput,
-		ec.unmarshalInputUserIdentityOrder,
-		ec.unmarshalInputUserIdentityWhereInput,
-		ec.unmarshalInputUserLoginProfileOrder,
-		ec.unmarshalInputUserLoginProfileWhereInput,
-		ec.unmarshalInputUserOrder,
-		ec.unmarshalInputUserPasswordOrder,
-		ec.unmarshalInputUserPasswordPolicyOrder,
-		ec.unmarshalInputUserPasswordPolicyWhereInput,
-		ec.unmarshalInputUserPasswordWhereInput,
-		ec.unmarshalInputUserWhereInput,
-	)
+	ec := newExecutionContext(opCtx, e, make(chan graphql.DeferredResult))
+	inputUnmarshalers := func() *graphql.InputUnmarshalerIndex {
+		return graphql.NewInputUnmarshalerIndex(
+			graphql.NewInputUnmarshaler("AppActionOrder", ec.unmarshalInputAppActionOrder),
+			graphql.NewInputUnmarshaler("AppActionWhereInput", ec.unmarshalInputAppActionWhereInput),
+			graphql.NewInputUnmarshaler("AppDictItemOrder", ec.unmarshalInputAppDictItemOrder),
+			graphql.NewInputUnmarshaler("AppDictItemWhereInput", ec.unmarshalInputAppDictItemWhereInput),
+			graphql.NewInputUnmarshaler("AppDictOrder", ec.unmarshalInputAppDictOrder),
+			graphql.NewInputUnmarshaler("AppDictWhereInput", ec.unmarshalInputAppDictWhereInput),
+			graphql.NewInputUnmarshaler("AppMenuOrder", ec.unmarshalInputAppMenuOrder),
+			graphql.NewInputUnmarshaler("AppMenuWhereInput", ec.unmarshalInputAppMenuWhereInput),
+			graphql.NewInputUnmarshaler("AppOrder", ec.unmarshalInputAppOrder),
+			graphql.NewInputUnmarshaler("AppPolicyOrder", ec.unmarshalInputAppPolicyOrder),
+			graphql.NewInputUnmarshaler("AppPolicyViewOrder", ec.unmarshalInputAppPolicyViewOrder),
+			graphql.NewInputUnmarshaler("AppPolicyViewWhereInput", ec.unmarshalInputAppPolicyViewWhereInput),
+			graphql.NewInputUnmarshaler("AppPolicyWhereInput", ec.unmarshalInputAppPolicyWhereInput),
+			graphql.NewInputUnmarshaler("AppResOrder", ec.unmarshalInputAppResOrder),
+			graphql.NewInputUnmarshaler("AppResWhereInput", ec.unmarshalInputAppResWhereInput),
+			graphql.NewInputUnmarshaler("AppRoleOrder", ec.unmarshalInputAppRoleOrder),
+			graphql.NewInputUnmarshaler("AppRolePolicyOrder", ec.unmarshalInputAppRolePolicyOrder),
+			graphql.NewInputUnmarshaler("AppRolePolicyWhereInput", ec.unmarshalInputAppRolePolicyWhereInput),
+			graphql.NewInputUnmarshaler("AppRoleWhereInput", ec.unmarshalInputAppRoleWhereInput),
+			graphql.NewInputUnmarshaler("AppWhereInput", ec.unmarshalInputAppWhereInput),
+			graphql.NewInputUnmarshaler("AssignRoleUserInput", ec.unmarshalInputAssignRoleUserInput),
+			graphql.NewInputUnmarshaler("ClientPreferenceInput", ec.unmarshalInputClientPreferenceInput),
+			graphql.NewInputUnmarshaler("ClientPreferenceValueInput", ec.unmarshalInputClientPreferenceValueInput),
+			graphql.NewInputUnmarshaler("CountryOrder", ec.unmarshalInputCountryOrder),
+			graphql.NewInputUnmarshaler("CountryWhereInput", ec.unmarshalInputCountryWhereInput),
+			graphql.NewInputUnmarshaler("CreateAppActionInput", ec.unmarshalInputCreateAppActionInput),
+			graphql.NewInputUnmarshaler("CreateAppDictInput", ec.unmarshalInputCreateAppDictInput),
+			graphql.NewInputUnmarshaler("CreateAppDictItemInput", ec.unmarshalInputCreateAppDictItemInput),
+			graphql.NewInputUnmarshaler("CreateAppInput", ec.unmarshalInputCreateAppInput),
+			graphql.NewInputUnmarshaler("CreateAppMenuInput", ec.unmarshalInputCreateAppMenuInput),
+			graphql.NewInputUnmarshaler("CreateAppPolicyInput", ec.unmarshalInputCreateAppPolicyInput),
+			graphql.NewInputUnmarshaler("CreateAppPolicyViewInput", ec.unmarshalInputCreateAppPolicyViewInput),
+			graphql.NewInputUnmarshaler("CreateAppResInput", ec.unmarshalInputCreateAppResInput),
+			graphql.NewInputUnmarshaler("CreateAppRoleInput", ec.unmarshalInputCreateAppRoleInput),
+			graphql.NewInputUnmarshaler("CreateCountryInput", ec.unmarshalInputCreateCountryInput),
+			graphql.NewInputUnmarshaler("CreateCurrencyInput", ec.unmarshalInputCreateCurrencyInput),
+			graphql.NewInputUnmarshaler("CreateFileIdentityInput", ec.unmarshalInputCreateFileIdentityInput),
+			graphql.NewInputUnmarshaler("CreateFileSourceInput", ec.unmarshalInputCreateFileSourceInput),
+			graphql.NewInputUnmarshaler("CreateOauthClientInput", ec.unmarshalInputCreateOauthClientInput),
+			graphql.NewInputUnmarshaler("CreateOrgInput", ec.unmarshalInputCreateOrgInput),
+			graphql.NewInputUnmarshaler("CreateOrgPolicyInput", ec.unmarshalInputCreateOrgPolicyInput),
+			graphql.NewInputUnmarshaler("CreateOrgRoleInput", ec.unmarshalInputCreateOrgRoleInput),
+			graphql.NewInputUnmarshaler("CreateOrgUserInput", ec.unmarshalInputCreateOrgUserInput),
+			graphql.NewInputUnmarshaler("CreateOrgUserPreferenceInput", ec.unmarshalInputCreateOrgUserPreferenceInput),
+			graphql.NewInputUnmarshaler("CreatePermissionInput", ec.unmarshalInputCreatePermissionInput),
+			graphql.NewInputUnmarshaler("CreateQuotaInput", ec.unmarshalInputCreateQuotaInput),
+			graphql.NewInputUnmarshaler("CreateQuotaItemInput", ec.unmarshalInputCreateQuotaItemInput),
+			graphql.NewInputUnmarshaler("CreateRegionInput", ec.unmarshalInputCreateRegionInput),
+			graphql.NewInputUnmarshaler("CreateUserAddrInput", ec.unmarshalInputCreateUserAddrInput),
+			graphql.NewInputUnmarshaler("CreateUserDeviceInput", ec.unmarshalInputCreateUserDeviceInput),
+			graphql.NewInputUnmarshaler("CreateUserIdentityInput", ec.unmarshalInputCreateUserIdentityInput),
+			graphql.NewInputUnmarshaler("CreateUserInput", ec.unmarshalInputCreateUserInput),
+			graphql.NewInputUnmarshaler("CreateUserLoginProfileInput", ec.unmarshalInputCreateUserLoginProfileInput),
+			graphql.NewInputUnmarshaler("CreateUserPasswordInput", ec.unmarshalInputCreateUserPasswordInput),
+			graphql.NewInputUnmarshaler("CreateUserPasswordPolicyInput", ec.unmarshalInputCreateUserPasswordPolicyInput),
+			graphql.NewInputUnmarshaler("CurrencyOrder", ec.unmarshalInputCurrencyOrder),
+			graphql.NewInputUnmarshaler("CurrencyWhereInput", ec.unmarshalInputCurrencyWhereInput),
+			graphql.NewInputUnmarshaler("EnableDirectoryInput", ec.unmarshalInputEnableDirectoryInput),
+			graphql.NewInputUnmarshaler("FileIdentityOrder", ec.unmarshalInputFileIdentityOrder),
+			graphql.NewInputUnmarshaler("FileIdentityWhereInput", ec.unmarshalInputFileIdentityWhereInput),
+			graphql.NewInputUnmarshaler("FileSourceOrder", ec.unmarshalInputFileSourceOrder),
+			graphql.NewInputUnmarshaler("FileSourceWhereInput", ec.unmarshalInputFileSourceWhereInput),
+			graphql.NewInputUnmarshaler("GrantInput", ec.unmarshalInputGrantInput),
+			graphql.NewInputUnmarshaler("OauthClientOrder", ec.unmarshalInputOauthClientOrder),
+			graphql.NewInputUnmarshaler("OauthClientWhereInput", ec.unmarshalInputOauthClientWhereInput),
+			graphql.NewInputUnmarshaler("OrgLogoInput", ec.unmarshalInputOrgLogoInput),
+			graphql.NewInputUnmarshaler("OrgOrder", ec.unmarshalInputOrgOrder),
+			graphql.NewInputUnmarshaler("OrgPolicyOrder", ec.unmarshalInputOrgPolicyOrder),
+			graphql.NewInputUnmarshaler("OrgPolicyWhereInput", ec.unmarshalInputOrgPolicyWhereInput),
+			graphql.NewInputUnmarshaler("OrgRoleOrder", ec.unmarshalInputOrgRoleOrder),
+			graphql.NewInputUnmarshaler("OrgRoleUserOrder", ec.unmarshalInputOrgRoleUserOrder),
+			graphql.NewInputUnmarshaler("OrgRoleUserWhereInput", ec.unmarshalInputOrgRoleUserWhereInput),
+			graphql.NewInputUnmarshaler("OrgRoleWhereInput", ec.unmarshalInputOrgRoleWhereInput),
+			graphql.NewInputUnmarshaler("OrgUserOrder", ec.unmarshalInputOrgUserOrder),
+			graphql.NewInputUnmarshaler("OrgUserPreferenceInput", ec.unmarshalInputOrgUserPreferenceInput),
+			graphql.NewInputUnmarshaler("OrgUserPreferenceOrder", ec.unmarshalInputOrgUserPreferenceOrder),
+			graphql.NewInputUnmarshaler("OrgUserPreferenceWhereInput", ec.unmarshalInputOrgUserPreferenceWhereInput),
+			graphql.NewInputUnmarshaler("OrgUserWhereInput", ec.unmarshalInputOrgUserWhereInput),
+			graphql.NewInputUnmarshaler("OrgWhereInput", ec.unmarshalInputOrgWhereInput),
+			graphql.NewInputUnmarshaler("PermissionOrder", ec.unmarshalInputPermissionOrder),
+			graphql.NewInputUnmarshaler("PermissionWhereInput", ec.unmarshalInputPermissionWhereInput),
+			graphql.NewInputUnmarshaler("PolicyRuleInput", ec.unmarshalInputPolicyRuleInput),
+			graphql.NewInputUnmarshaler("QuotaItemOrder", ec.unmarshalInputQuotaItemOrder),
+			graphql.NewInputUnmarshaler("QuotaItemWhereInput", ec.unmarshalInputQuotaItemWhereInput),
+			graphql.NewInputUnmarshaler("QuotaOrder", ec.unmarshalInputQuotaOrder),
+			graphql.NewInputUnmarshaler("QuotaWhereInput", ec.unmarshalInputQuotaWhereInput),
+			graphql.NewInputUnmarshaler("RegionOrder", ec.unmarshalInputRegionOrder),
+			graphql.NewInputUnmarshaler("RegionWhereInput", ec.unmarshalInputRegionWhereInput),
+			graphql.NewInputUnmarshaler("UpdateAppActionInput", ec.unmarshalInputUpdateAppActionInput),
+			graphql.NewInputUnmarshaler("UpdateAppDictInput", ec.unmarshalInputUpdateAppDictInput),
+			graphql.NewInputUnmarshaler("UpdateAppDictItemInput", ec.unmarshalInputUpdateAppDictItemInput),
+			graphql.NewInputUnmarshaler("UpdateAppInput", ec.unmarshalInputUpdateAppInput),
+			graphql.NewInputUnmarshaler("UpdateAppMenuInput", ec.unmarshalInputUpdateAppMenuInput),
+			graphql.NewInputUnmarshaler("UpdateAppPolicyInput", ec.unmarshalInputUpdateAppPolicyInput),
+			graphql.NewInputUnmarshaler("UpdateAppPolicyViewInput", ec.unmarshalInputUpdateAppPolicyViewInput),
+			graphql.NewInputUnmarshaler("UpdateAppResInput", ec.unmarshalInputUpdateAppResInput),
+			graphql.NewInputUnmarshaler("UpdateAppRoleInput", ec.unmarshalInputUpdateAppRoleInput),
+			graphql.NewInputUnmarshaler("UpdateCountryInput", ec.unmarshalInputUpdateCountryInput),
+			graphql.NewInputUnmarshaler("UpdateCurrencyInput", ec.unmarshalInputUpdateCurrencyInput),
+			graphql.NewInputUnmarshaler("UpdateFileIdentityInput", ec.unmarshalInputUpdateFileIdentityInput),
+			graphql.NewInputUnmarshaler("UpdateFileSourceInput", ec.unmarshalInputUpdateFileSourceInput),
+			graphql.NewInputUnmarshaler("UpdateOauthClientInput", ec.unmarshalInputUpdateOauthClientInput),
+			graphql.NewInputUnmarshaler("UpdateOrgInput", ec.unmarshalInputUpdateOrgInput),
+			graphql.NewInputUnmarshaler("UpdateOrgPolicyInput", ec.unmarshalInputUpdateOrgPolicyInput),
+			graphql.NewInputUnmarshaler("UpdateOrgRoleInput", ec.unmarshalInputUpdateOrgRoleInput),
+			graphql.NewInputUnmarshaler("UpdateOrgUserInput", ec.unmarshalInputUpdateOrgUserInput),
+			graphql.NewInputUnmarshaler("UpdateOrgUserPreferenceInput", ec.unmarshalInputUpdateOrgUserPreferenceInput),
+			graphql.NewInputUnmarshaler("UpdatePermissionInput", ec.unmarshalInputUpdatePermissionInput),
+			graphql.NewInputUnmarshaler("UpdateQuotaInput", ec.unmarshalInputUpdateQuotaInput),
+			graphql.NewInputUnmarshaler("UpdateQuotaItemInput", ec.unmarshalInputUpdateQuotaItemInput),
+			graphql.NewInputUnmarshaler("UpdateRegionInput", ec.unmarshalInputUpdateRegionInput),
+			graphql.NewInputUnmarshaler("UpdateUserAddrInput", ec.unmarshalInputUpdateUserAddrInput),
+			graphql.NewInputUnmarshaler("UpdateUserDeviceInput", ec.unmarshalInputUpdateUserDeviceInput),
+			graphql.NewInputUnmarshaler("UpdateUserIdentityInput", ec.unmarshalInputUpdateUserIdentityInput),
+			graphql.NewInputUnmarshaler("UpdateUserInput", ec.unmarshalInputUpdateUserInput),
+			graphql.NewInputUnmarshaler("UpdateUserLoginProfileInput", ec.unmarshalInputUpdateUserLoginProfileInput),
+			graphql.NewInputUnmarshaler("UpdateUserPasswordInput", ec.unmarshalInputUpdateUserPasswordInput),
+			graphql.NewInputUnmarshaler("UpdateUserPasswordPolicyInput", ec.unmarshalInputUpdateUserPasswordPolicyInput),
+			graphql.NewInputUnmarshaler("UserAddrOrder", ec.unmarshalInputUserAddrOrder),
+			graphql.NewInputUnmarshaler("UserAddrWhereInput", ec.unmarshalInputUserAddrWhereInput),
+			graphql.NewInputUnmarshaler("UserDeviceOrder", ec.unmarshalInputUserDeviceOrder),
+			graphql.NewInputUnmarshaler("UserDeviceWhereInput", ec.unmarshalInputUserDeviceWhereInput),
+			graphql.NewInputUnmarshaler("UserIdentityOrder", ec.unmarshalInputUserIdentityOrder),
+			graphql.NewInputUnmarshaler("UserIdentityWhereInput", ec.unmarshalInputUserIdentityWhereInput),
+			graphql.NewInputUnmarshaler("UserLoginProfileOrder", ec.unmarshalInputUserLoginProfileOrder),
+			graphql.NewInputUnmarshaler("UserLoginProfileWhereInput", ec.unmarshalInputUserLoginProfileWhereInput),
+			graphql.NewInputUnmarshaler("UserOrder", ec.unmarshalInputUserOrder),
+			graphql.NewInputUnmarshaler("UserPasswordOrder", ec.unmarshalInputUserPasswordOrder),
+			graphql.NewInputUnmarshaler("UserPasswordPolicyOrder", ec.unmarshalInputUserPasswordPolicyOrder),
+			graphql.NewInputUnmarshaler("UserPasswordPolicyWhereInput", ec.unmarshalInputUserPasswordPolicyWhereInput),
+			graphql.NewInputUnmarshaler("UserPasswordWhereInput", ec.unmarshalInputUserPasswordWhereInput),
+			graphql.NewInputUnmarshaler("UserWhereInput", ec.unmarshalInputUserWhereInput),
+		)
+	}
 	first := true
 
 	switch opCtx.Operation.Operation {
@@ -7459,12 +6767,12 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			var data graphql.Marshaler
 			if first {
 				first = false
-				ctx = graphql.WithUnmarshalerMap(ctx, inputUnmarshalMap)
+				ctx = graphql.WithLazyInputUnmarshalerIndex(ctx, inputUnmarshalers)
 				data = ec._Query(ctx, opCtx.Operation.SelectionSet)
 			} else {
-				if atomic.LoadInt32(&ec.pendingDeferred) > 0 {
-					result := <-ec.deferredResults
-					atomic.AddInt32(&ec.pendingDeferred, -1)
+				if atomic.LoadInt32(&ec.PendingDeferred) > 0 {
+					result := <-ec.DeferredResults
+					atomic.AddInt32(&ec.PendingDeferred, -1)
 					data = result.Result
 					response.Path = result.Path
 					response.Label = result.Label
@@ -7476,8 +6784,8 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 			var buf bytes.Buffer
 			data.MarshalGQL(&buf)
 			response.Data = buf.Bytes()
-			if atomic.LoadInt32(&ec.deferred) > 0 {
-				hasNext := atomic.LoadInt32(&ec.pendingDeferred) > 0
+			if atomic.LoadInt32(&ec.Deferred) > 0 {
+				hasNext := atomic.LoadInt32(&ec.PendingDeferred) > 0
 				response.HasNext = &hasNext
 			}
 
@@ -7489,7 +6797,7 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 				return nil
 			}
 			first = false
-			ctx = graphql.WithUnmarshalerMap(ctx, inputUnmarshalMap)
+			ctx = graphql.WithLazyInputUnmarshalerIndex(ctx, inputUnmarshalers)
 			data := ec._Mutation(ctx, opCtx.Operation.SelectionSet)
 			var buf bytes.Buffer
 			data.MarshalGQL(&buf)
@@ -7505,44 +6813,22 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 }
 
 type executionContext struct {
-	*graphql.OperationContext
-	*executableSchema
-	deferred        int32
-	pendingDeferred int32
-	deferredResults chan graphql.DeferredResult
+	*graphql.ExecutionContextState[ResolverRoot, DirectiveRoot, ComplexityRoot]
 }
 
-func (ec *executionContext) processDeferredGroup(dg graphql.DeferredGroup) {
-	atomic.AddInt32(&ec.pendingDeferred, 1)
-	go func() {
-		ctx := graphql.WithFreshResponseContext(dg.Context)
-		dg.FieldSet.Dispatch(ctx)
-		ds := graphql.DeferredResult{
-			Path:   dg.Path,
-			Label:  dg.Label,
-			Result: dg.FieldSet,
-			Errors: graphql.GetErrors(ctx),
-		}
-		// null fields should bubble up
-		if dg.FieldSet.Invalids > 0 {
-			ds.Result = graphql.Null
-		}
-		ec.deferredResults <- ds
-	}()
-}
-
-func (ec *executionContext) introspectSchema() (*introspection.Schema, error) {
-	if ec.DisableIntrospection {
-		return nil, errors.New("introspection disabled")
+func newExecutionContext(
+	opCtx *graphql.OperationContext,
+	execSchema *executableSchema,
+	deferredResults chan graphql.DeferredResult,
+) *executionContext {
+	return &executionContext{
+		ExecutionContextState: graphql.NewExecutionContextState[ResolverRoot, DirectiveRoot, ComplexityRoot](
+			opCtx,
+			(*graphql.ExecutableSchemaState[ResolverRoot, DirectiveRoot, ComplexityRoot])(execSchema),
+			parsedSchema,
+			deferredResults,
+		),
 	}
-	return introspection.WrapSchema(ec.Schema()), nil
-}
-
-func (ec *executionContext) introspectType(name string) (*introspection.Type, error) {
-	if ec.DisableIntrospection {
-		return nil, errors.New("introspection disabled")
-	}
-	return introspection.WrapTypeFromDef(ec.Schema(), ec.Schema().Types[name]), nil
 }
 
 var sources = []*ast.Source{
@@ -18442,3 +17728,1717 @@ extend type AppDict {
 }`, BuiltIn: false},
 }
 var parsedSchema = gqlparser.MustLoadSchema(sources...)
+
+// childFields_* functions provide shared child field context lookups.
+// Each function is generated once per unique object type, deduplicating the
+// switch statements that were previously inlined in every fieldContext_* function.
+
+func (ec *executionContext) childFields_App(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_App_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_App_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_App_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_App_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_App_updatedAt(ctx, field)
+	case "name":
+		return ec.fieldContext_App_name(ctx, field)
+	case "code":
+		return ec.fieldContext_App_code(ctx, field)
+	case "kind":
+		return ec.fieldContext_App_kind(ctx, field)
+	case "redirectURI":
+		return ec.fieldContext_App_redirectURI(ctx, field)
+	case "appKey":
+		return ec.fieldContext_App_appKey(ctx, field)
+	case "appSecret":
+		return ec.fieldContext_App_appSecret(ctx, field)
+	case "scopes":
+		return ec.fieldContext_App_scopes(ctx, field)
+	case "tokenValidity":
+		return ec.fieldContext_App_tokenValidity(ctx, field)
+	case "refreshTokenValidity":
+		return ec.fieldContext_App_refreshTokenValidity(ctx, field)
+	case "logo":
+		return ec.fieldContext_App_logo(ctx, field)
+	case "comments":
+		return ec.fieldContext_App_comments(ctx, field)
+	case "status":
+		return ec.fieldContext_App_status(ctx, field)
+	case "menus":
+		return ec.fieldContext_App_menus(ctx, field)
+	case "actions":
+		return ec.fieldContext_App_actions(ctx, field)
+	case "resources":
+		return ec.fieldContext_App_resources(ctx, field)
+	case "roles":
+		return ec.fieldContext_App_roles(ctx, field)
+	case "policies":
+		return ec.fieldContext_App_policies(ctx, field)
+	case "policyViews":
+		return ec.fieldContext_App_policyViews(ctx, field)
+	case "orgs":
+		return ec.fieldContext_App_orgs(ctx, field)
+	case "dicts":
+		return ec.fieldContext_App_dicts(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type App", field.Name)
+}
+
+func (ec *executionContext) childFields_AppAction(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AppAction_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_AppAction_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_AppAction_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_AppAction_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AppAction_updatedAt(ctx, field)
+	case "appID":
+		return ec.fieldContext_AppAction_appID(ctx, field)
+	case "name":
+		return ec.fieldContext_AppAction_name(ctx, field)
+	case "kind":
+		return ec.fieldContext_AppAction_kind(ctx, field)
+	case "method":
+		return ec.fieldContext_AppAction_method(ctx, field)
+	case "comments":
+		return ec.fieldContext_AppAction_comments(ctx, field)
+	case "app":
+		return ec.fieldContext_AppAction_app(ctx, field)
+	case "menus":
+		return ec.fieldContext_AppAction_menus(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppAction", field.Name)
+}
+
+func (ec *executionContext) childFields_AppActionConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_AppActionConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_AppActionConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_AppActionConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppActionConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_AppActionEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_AppActionEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_AppActionEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppActionEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_AppConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_AppConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_AppConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_AppConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_AppDict(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AppDict_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_AppDict_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_AppDict_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_AppDict_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AppDict_updatedAt(ctx, field)
+	case "appID":
+		return ec.fieldContext_AppDict_appID(ctx, field)
+	case "code":
+		return ec.fieldContext_AppDict_code(ctx, field)
+	case "name":
+		return ec.fieldContext_AppDict_name(ctx, field)
+	case "comments":
+		return ec.fieldContext_AppDict_comments(ctx, field)
+	case "app":
+		return ec.fieldContext_AppDict_app(ctx, field)
+	case "items":
+		return ec.fieldContext_AppDict_items(ctx, field)
+	case "orgItems":
+		return ec.fieldContext_AppDict_orgItems(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppDict", field.Name)
+}
+
+func (ec *executionContext) childFields_AppDictConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_AppDictConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_AppDictConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_AppDictConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppDictConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_AppDictEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_AppDictEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_AppDictEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppDictEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_AppDictItem(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AppDictItem_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_AppDictItem_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_AppDictItem_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_AppDictItem_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AppDictItem_updatedAt(ctx, field)
+	case "orgID":
+		return ec.fieldContext_AppDictItem_orgID(ctx, field)
+	case "dictID":
+		return ec.fieldContext_AppDictItem_dictID(ctx, field)
+	case "refCode":
+		return ec.fieldContext_AppDictItem_refCode(ctx, field)
+	case "code":
+		return ec.fieldContext_AppDictItem_code(ctx, field)
+	case "name":
+		return ec.fieldContext_AppDictItem_name(ctx, field)
+	case "comments":
+		return ec.fieldContext_AppDictItem_comments(ctx, field)
+	case "displaySort":
+		return ec.fieldContext_AppDictItem_displaySort(ctx, field)
+	case "status":
+		return ec.fieldContext_AppDictItem_status(ctx, field)
+	case "dict":
+		return ec.fieldContext_AppDictItem_dict(ctx, field)
+	case "org":
+		return ec.fieldContext_AppDictItem_org(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppDictItem", field.Name)
+}
+
+func (ec *executionContext) childFields_AppEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_AppEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_AppEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_AppMenu(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AppMenu_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_AppMenu_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_AppMenu_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_AppMenu_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AppMenu_updatedAt(ctx, field)
+	case "appID":
+		return ec.fieldContext_AppMenu_appID(ctx, field)
+	case "parentID":
+		return ec.fieldContext_AppMenu_parentID(ctx, field)
+	case "kind":
+		return ec.fieldContext_AppMenu_kind(ctx, field)
+	case "name":
+		return ec.fieldContext_AppMenu_name(ctx, field)
+	case "icon":
+		return ec.fieldContext_AppMenu_icon(ctx, field)
+	case "route":
+		return ec.fieldContext_AppMenu_route(ctx, field)
+	case "actionID":
+		return ec.fieldContext_AppMenu_actionID(ctx, field)
+	case "comments":
+		return ec.fieldContext_AppMenu_comments(ctx, field)
+	case "displaySort":
+		return ec.fieldContext_AppMenu_displaySort(ctx, field)
+	case "status":
+		return ec.fieldContext_AppMenu_status(ctx, field)
+	case "app":
+		return ec.fieldContext_AppMenu_app(ctx, field)
+	case "action":
+		return ec.fieldContext_AppMenu_action(ctx, field)
+	case "parent":
+		return ec.fieldContext_AppMenu_parent(ctx, field)
+	case "children":
+		return ec.fieldContext_AppMenu_children(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppMenu", field.Name)
+}
+
+func (ec *executionContext) childFields_AppMenuConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_AppMenuConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_AppMenuConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_AppMenuConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppMenuConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_AppMenuEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_AppMenuEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_AppMenuEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppMenuEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_AppPolicy(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AppPolicy_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_AppPolicy_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_AppPolicy_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_AppPolicy_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AppPolicy_updatedAt(ctx, field)
+	case "appID":
+		return ec.fieldContext_AppPolicy_appID(ctx, field)
+	case "kind":
+		return ec.fieldContext_AppPolicy_kind(ctx, field)
+	case "name":
+		return ec.fieldContext_AppPolicy_name(ctx, field)
+	case "comments":
+		return ec.fieldContext_AppPolicy_comments(ctx, field)
+	case "rules":
+		return ec.fieldContext_AppPolicy_rules(ctx, field)
+	case "autoGrant":
+		return ec.fieldContext_AppPolicy_autoGrant(ctx, field)
+	case "status":
+		return ec.fieldContext_AppPolicy_status(ctx, field)
+	case "app":
+		return ec.fieldContext_AppPolicy_app(ctx, field)
+	case "roles":
+		return ec.fieldContext_AppPolicy_roles(ctx, field)
+	case "orgPolicies":
+		return ec.fieldContext_AppPolicy_orgPolicies(ctx, field)
+	case "policyViews":
+		return ec.fieldContext_AppPolicy_policyViews(ctx, field)
+	case "isGrantAppRole":
+		return ec.fieldContext_AppPolicy_isGrantAppRole(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppPolicy", field.Name)
+}
+
+func (ec *executionContext) childFields_AppPolicyEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_AppPolicyEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_AppPolicyEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppPolicyEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_AppPolicyView(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AppPolicyView_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_AppPolicyView_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_AppPolicyView_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_AppPolicyView_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AppPolicyView_updatedAt(ctx, field)
+	case "appID":
+		return ec.fieldContext_AppPolicyView_appID(ctx, field)
+	case "parentID":
+		return ec.fieldContext_AppPolicyView_parentID(ctx, field)
+	case "kind":
+		return ec.fieldContext_AppPolicyView_kind(ctx, field)
+	case "name":
+		return ec.fieldContext_AppPolicyView_name(ctx, field)
+	case "comments":
+		return ec.fieldContext_AppPolicyView_comments(ctx, field)
+	case "policyID":
+		return ec.fieldContext_AppPolicyView_policyID(ctx, field)
+	case "path":
+		return ec.fieldContext_AppPolicyView_path(ctx, field)
+	case "displaySort":
+		return ec.fieldContext_AppPolicyView_displaySort(ctx, field)
+	case "app":
+		return ec.fieldContext_AppPolicyView_app(ctx, field)
+	case "appPolicy":
+		return ec.fieldContext_AppPolicyView_appPolicy(ctx, field)
+	case "parent":
+		return ec.fieldContext_AppPolicyView_parent(ctx, field)
+	case "children":
+		return ec.fieldContext_AppPolicyView_children(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppPolicyView", field.Name)
+}
+
+func (ec *executionContext) childFields_AppPolicyViewEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_AppPolicyViewEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_AppPolicyViewEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppPolicyViewEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_AppPolicyViewOrgPolicy(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "orgPolicy":
+		return ec.fieldContext_AppPolicyViewOrgPolicy_orgPolicy(ctx, field)
+	case "appPolicyView":
+		return ec.fieldContext_AppPolicyViewOrgPolicy_appPolicyView(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppPolicyViewOrgPolicy", field.Name)
+}
+
+func (ec *executionContext) childFields_AppRes(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AppRes_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_AppRes_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_AppRes_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_AppRes_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AppRes_updatedAt(ctx, field)
+	case "appID":
+		return ec.fieldContext_AppRes_appID(ctx, field)
+	case "name":
+		return ec.fieldContext_AppRes_name(ctx, field)
+	case "typeName":
+		return ec.fieldContext_AppRes_typeName(ctx, field)
+	case "arnPattern":
+		return ec.fieldContext_AppRes_arnPattern(ctx, field)
+	case "app":
+		return ec.fieldContext_AppRes_app(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppRes", field.Name)
+}
+
+func (ec *executionContext) childFields_AppResConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_AppResConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_AppResConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_AppResConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppResConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_AppResEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_AppResEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_AppResEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppResEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_AppRole(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_AppRole_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_AppRole_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_AppRole_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_AppRole_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_AppRole_updatedAt(ctx, field)
+	case "appID":
+		return ec.fieldContext_AppRole_appID(ctx, field)
+	case "name":
+		return ec.fieldContext_AppRole_name(ctx, field)
+	case "comments":
+		return ec.fieldContext_AppRole_comments(ctx, field)
+	case "autoGrant":
+		return ec.fieldContext_AppRole_autoGrant(ctx, field)
+	case "editable":
+		return ec.fieldContext_AppRole_editable(ctx, field)
+	case "app":
+		return ec.fieldContext_AppRole_app(ctx, field)
+	case "policies":
+		return ec.fieldContext_AppRole_policies(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type AppRole", field.Name)
+}
+
+func (ec *executionContext) childFields_ClientPreference(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "appCode":
+		return ec.fieldContext_ClientPreference_appCode(ctx, field)
+	case "values":
+		return ec.fieldContext_ClientPreference_values(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ClientPreference", field.Name)
+}
+
+func (ec *executionContext) childFields_ClientPreferenceValue(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "key":
+		return ec.fieldContext_ClientPreferenceValue_key(ctx, field)
+	case "value":
+		return ec.fieldContext_ClientPreferenceValue_value(ctx, field)
+	case "extension":
+		return ec.fieldContext_ClientPreferenceValue_extension(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type ClientPreferenceValue", field.Name)
+}
+
+func (ec *executionContext) childFields_Country(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_Country_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_Country_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_Country_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_Country_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_Country_updatedAt(ctx, field)
+	case "name":
+		return ec.fieldContext_Country_name(ctx, field)
+	case "nameEn":
+		return ec.fieldContext_Country_nameEn(ctx, field)
+	case "code":
+		return ec.fieldContext_Country_code(ctx, field)
+	case "displaySort":
+		return ec.fieldContext_Country_displaySort(ctx, field)
+	case "status":
+		return ec.fieldContext_Country_status(ctx, field)
+	case "regions":
+		return ec.fieldContext_Country_regions(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type Country", field.Name)
+}
+
+func (ec *executionContext) childFields_CountryConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_CountryConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_CountryConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_CountryConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type CountryConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_CountryEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_CountryEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_CountryEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type CountryEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_Currency(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_Currency_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_Currency_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_Currency_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_Currency_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_Currency_updatedAt(ctx, field)
+	case "code":
+		return ec.fieldContext_Currency_code(ctx, field)
+	case "name":
+		return ec.fieldContext_Currency_name(ctx, field)
+	case "sign":
+		return ec.fieldContext_Currency_sign(ctx, field)
+	case "status":
+		return ec.fieldContext_Currency_status(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type Currency", field.Name)
+}
+
+func (ec *executionContext) childFields_CurrencyConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_CurrencyConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_CurrencyConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_CurrencyConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type CurrencyConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_CurrencyEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_CurrencyEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_CurrencyEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type CurrencyEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_FileIdentity(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_FileIdentity_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_FileIdentity_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_FileIdentity_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_FileIdentity_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_FileIdentity_updatedAt(ctx, field)
+	case "tenantID":
+		return ec.fieldContext_FileIdentity_tenantID(ctx, field)
+	case "accessKeyID":
+		return ec.fieldContext_FileIdentity_accessKeyID(ctx, field)
+	case "fileSourceID":
+		return ec.fieldContext_FileIdentity_fileSourceID(ctx, field)
+	case "roleArn":
+		return ec.fieldContext_FileIdentity_roleArn(ctx, field)
+	case "policy":
+		return ec.fieldContext_FileIdentity_policy(ctx, field)
+	case "durationSeconds":
+		return ec.fieldContext_FileIdentity_durationSeconds(ctx, field)
+	case "isDefault":
+		return ec.fieldContext_FileIdentity_isDefault(ctx, field)
+	case "comments":
+		return ec.fieldContext_FileIdentity_comments(ctx, field)
+	case "source":
+		return ec.fieldContext_FileIdentity_source(ctx, field)
+	case "org":
+		return ec.fieldContext_FileIdentity_org(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type FileIdentity", field.Name)
+}
+
+func (ec *executionContext) childFields_FileIdentityConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_FileIdentityConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_FileIdentityConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_FileIdentityConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type FileIdentityConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_FileIdentityEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_FileIdentityEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_FileIdentityEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type FileIdentityEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_FileIdentityForApp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_FileIdentityForApp_id(ctx, field)
+	case "tenantID":
+		return ec.fieldContext_FileIdentityForApp_tenantID(ctx, field)
+	case "accessKeyID":
+		return ec.fieldContext_FileIdentityForApp_accessKeyID(ctx, field)
+	case "accessKeySecret":
+		return ec.fieldContext_FileIdentityForApp_accessKeySecret(ctx, field)
+	case "roleArn":
+		return ec.fieldContext_FileIdentityForApp_roleArn(ctx, field)
+	case "policy":
+		return ec.fieldContext_FileIdentityForApp_policy(ctx, field)
+	case "durationSeconds":
+		return ec.fieldContext_FileIdentityForApp_durationSeconds(ctx, field)
+	case "isDefault":
+		return ec.fieldContext_FileIdentityForApp_isDefault(ctx, field)
+	case "source":
+		return ec.fieldContext_FileIdentityForApp_source(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type FileIdentityForApp", field.Name)
+}
+
+func (ec *executionContext) childFields_FileSource(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_FileSource_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_FileSource_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_FileSource_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_FileSource_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_FileSource_updatedAt(ctx, field)
+	case "kind":
+		return ec.fieldContext_FileSource_kind(ctx, field)
+	case "comments":
+		return ec.fieldContext_FileSource_comments(ctx, field)
+	case "endpoint":
+		return ec.fieldContext_FileSource_endpoint(ctx, field)
+	case "endpointImmutable":
+		return ec.fieldContext_FileSource_endpointImmutable(ctx, field)
+	case "stsEndpoint":
+		return ec.fieldContext_FileSource_stsEndpoint(ctx, field)
+	case "region":
+		return ec.fieldContext_FileSource_region(ctx, field)
+	case "bucket":
+		return ec.fieldContext_FileSource_bucket(ctx, field)
+	case "bucketURL":
+		return ec.fieldContext_FileSource_bucketURL(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type FileSource", field.Name)
+}
+
+func (ec *executionContext) childFields_FileSourceConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_FileSourceConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_FileSourceConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_FileSourceConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type FileSourceConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_FileSourceEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_FileSourceEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_FileSourceEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type FileSourceEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_Mfa(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "secret":
+		return ec.fieldContext_Mfa_secret(ctx, field)
+	case "account":
+		return ec.fieldContext_Mfa_account(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type Mfa", field.Name)
+}
+
+func (ec *executionContext) childFields_OauthClient(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_OauthClient_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_OauthClient_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_OauthClient_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_OauthClient_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_OauthClient_updatedAt(ctx, field)
+	case "name":
+		return ec.fieldContext_OauthClient_name(ctx, field)
+	case "clientID":
+		return ec.fieldContext_OauthClient_clientID(ctx, field)
+	case "clientSecret":
+		return ec.fieldContext_OauthClient_clientSecret(ctx, field)
+	case "grantTypes":
+		return ec.fieldContext_OauthClient_grantTypes(ctx, field)
+	case "userID":
+		return ec.fieldContext_OauthClient_userID(ctx, field)
+	case "lastAuthAt":
+		return ec.fieldContext_OauthClient_lastAuthAt(ctx, field)
+	case "status":
+		return ec.fieldContext_OauthClient_status(ctx, field)
+	case "user":
+		return ec.fieldContext_OauthClient_user(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OauthClient", field.Name)
+}
+
+func (ec *executionContext) childFields_Org(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_Org_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_Org_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_Org_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_Org_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_Org_updatedAt(ctx, field)
+	case "deletedAt":
+		return ec.fieldContext_Org_deletedAt(ctx, field)
+	case "ownerID":
+		return ec.fieldContext_Org_ownerID(ctx, field)
+	case "kind":
+		return ec.fieldContext_Org_kind(ctx, field)
+	case "parentID":
+		return ec.fieldContext_Org_parentID(ctx, field)
+	case "domain":
+		return ec.fieldContext_Org_domain(ctx, field)
+	case "customDomain":
+		return ec.fieldContext_Org_customDomain(ctx, field)
+	case "code":
+		return ec.fieldContext_Org_code(ctx, field)
+	case "name":
+		return ec.fieldContext_Org_name(ctx, field)
+	case "profile":
+		return ec.fieldContext_Org_profile(ctx, field)
+	case "status":
+		return ec.fieldContext_Org_status(ctx, field)
+	case "path":
+		return ec.fieldContext_Org_path(ctx, field)
+	case "displaySort":
+		return ec.fieldContext_Org_displaySort(ctx, field)
+	case "countryCode":
+		return ec.fieldContext_Org_countryCode(ctx, field)
+	case "timezone":
+		return ec.fieldContext_Org_timezone(ctx, field)
+	case "localCurrency":
+		return ec.fieldContext_Org_localCurrency(ctx, field)
+	case "logo":
+		return ec.fieldContext_Org_logo(ctx, field)
+	case "parent":
+		return ec.fieldContext_Org_parent(ctx, field)
+	case "children":
+		return ec.fieldContext_Org_children(ctx, field)
+	case "owner":
+		return ec.fieldContext_Org_owner(ctx, field)
+	case "users":
+		return ec.fieldContext_Org_users(ctx, field)
+	case "permissions":
+		return ec.fieldContext_Org_permissions(ctx, field)
+	case "policies":
+		return ec.fieldContext_Org_policies(ctx, field)
+	case "apps":
+		return ec.fieldContext_Org_apps(ctx, field)
+	case "fileIdentities":
+		return ec.fieldContext_Org_fileIdentities(ctx, field)
+	case "userPasswordPolicy":
+		return ec.fieldContext_Org_userPasswordPolicy(ctx, field)
+	case "orgQuota":
+		return ec.fieldContext_Org_orgQuota(ctx, field)
+	case "TopOrg":
+		return ec.fieldContext_Org_TopOrg(ctx, field)
+	case "isAllowRevokeAppPolicy":
+		return ec.fieldContext_Org_isAllowRevokeAppPolicy(ctx, field)
+	case "actualDomain":
+		return ec.fieldContext_Org_actualDomain(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type Org", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_OrgConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_OrgConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_OrgConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_OrgEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_OrgEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgLogo(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "logo":
+		return ec.fieldContext_OrgLogo_logo(ctx, field)
+	case "thumbLogo":
+		return ec.fieldContext_OrgLogo_thumbLogo(ctx, field)
+	case "favicon":
+		return ec.fieldContext_OrgLogo_favicon(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgLogo", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgPolicy(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_OrgPolicy_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_OrgPolicy_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_OrgPolicy_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_OrgPolicy_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_OrgPolicy_updatedAt(ctx, field)
+	case "orgID":
+		return ec.fieldContext_OrgPolicy_orgID(ctx, field)
+	case "appPolicyID":
+		return ec.fieldContext_OrgPolicy_appPolicyID(ctx, field)
+	case "name":
+		return ec.fieldContext_OrgPolicy_name(ctx, field)
+	case "comments":
+		return ec.fieldContext_OrgPolicy_comments(ctx, field)
+	case "rules":
+		return ec.fieldContext_OrgPolicy_rules(ctx, field)
+	case "org":
+		return ec.fieldContext_OrgPolicy_org(ctx, field)
+	case "permissions":
+		return ec.fieldContext_OrgPolicy_permissions(ctx, field)
+	case "appPolicy":
+		return ec.fieldContext_OrgPolicy_appPolicy(ctx, field)
+	case "app":
+		return ec.fieldContext_OrgPolicy_app(ctx, field)
+	case "isGrantRole":
+		return ec.fieldContext_OrgPolicy_isGrantRole(ctx, field)
+	case "isGrantUser":
+		return ec.fieldContext_OrgPolicy_isGrantUser(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgPolicy", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgPolicyConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_OrgPolicyConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_OrgPolicyConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_OrgPolicyConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgPolicyConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgPolicyEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_OrgPolicyEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_OrgPolicyEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgPolicyEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgRole(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_OrgRole_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_OrgRole_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_OrgRole_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_OrgRole_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_OrgRole_updatedAt(ctx, field)
+	case "orgID":
+		return ec.fieldContext_OrgRole_orgID(ctx, field)
+	case "kind":
+		return ec.fieldContext_OrgRole_kind(ctx, field)
+	case "name":
+		return ec.fieldContext_OrgRole_name(ctx, field)
+	case "comments":
+		return ec.fieldContext_OrgRole_comments(ctx, field)
+	case "isAppRole":
+		return ec.fieldContext_OrgRole_isAppRole(ctx, field)
+	case "isGrantUser":
+		return ec.fieldContext_OrgRole_isGrantUser(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgRole", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgRoleConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_OrgRoleConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_OrgRoleConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_OrgRoleConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgRoleConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgRoleEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_OrgRoleEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_OrgRoleEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgRoleEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgUserPreference(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_OrgUserPreference_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_OrgUserPreference_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_OrgUserPreference_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_OrgUserPreference_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_OrgUserPreference_updatedAt(ctx, field)
+	case "userID":
+		return ec.fieldContext_OrgUserPreference_userID(ctx, field)
+	case "orgID":
+		return ec.fieldContext_OrgUserPreference_orgID(ctx, field)
+	case "menuFavorite":
+		return ec.fieldContext_OrgUserPreference_menuFavorite(ctx, field)
+	case "menuRecent":
+		return ec.fieldContext_OrgUserPreference_menuRecent(ctx, field)
+	case "clientPreferences":
+		return ec.fieldContext_OrgUserPreference_clientPreferences(ctx, field)
+	case "user":
+		return ec.fieldContext_OrgUserPreference_user(ctx, field)
+	case "org":
+		return ec.fieldContext_OrgUserPreference_org(ctx, field)
+	case "clientPreference":
+		return ec.fieldContext_OrgUserPreference_clientPreference(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgUserPreference", field.Name)
+}
+
+func (ec *executionContext) childFields_OrgUserPreferenceEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_OrgUserPreferenceEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_OrgUserPreferenceEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type OrgUserPreferenceEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_PageInfo(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "hasNextPage":
+		return ec.fieldContext_PageInfo_hasNextPage(ctx, field)
+	case "hasPreviousPage":
+		return ec.fieldContext_PageInfo_hasPreviousPage(ctx, field)
+	case "startCursor":
+		return ec.fieldContext_PageInfo_startCursor(ctx, field)
+	case "endCursor":
+		return ec.fieldContext_PageInfo_endCursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PageInfo", field.Name)
+}
+
+func (ec *executionContext) childFields_Permission(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_Permission_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_Permission_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_Permission_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_Permission_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_Permission_updatedAt(ctx, field)
+	case "orgID":
+		return ec.fieldContext_Permission_orgID(ctx, field)
+	case "principalKind":
+		return ec.fieldContext_Permission_principalKind(ctx, field)
+	case "userID":
+		return ec.fieldContext_Permission_userID(ctx, field)
+	case "roleID":
+		return ec.fieldContext_Permission_roleID(ctx, field)
+	case "orgPolicyID":
+		return ec.fieldContext_Permission_orgPolicyID(ctx, field)
+	case "startAt":
+		return ec.fieldContext_Permission_startAt(ctx, field)
+	case "endAt":
+		return ec.fieldContext_Permission_endAt(ctx, field)
+	case "status":
+		return ec.fieldContext_Permission_status(ctx, field)
+	case "org":
+		return ec.fieldContext_Permission_org(ctx, field)
+	case "user":
+		return ec.fieldContext_Permission_user(ctx, field)
+	case "role":
+		return ec.fieldContext_Permission_role(ctx, field)
+	case "orgPolicy":
+		return ec.fieldContext_Permission_orgPolicy(ctx, field)
+	case "isAllowRevoke":
+		return ec.fieldContext_Permission_isAllowRevoke(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type Permission", field.Name)
+}
+
+func (ec *executionContext) childFields_PermissionConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_PermissionConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_PermissionConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_PermissionConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PermissionConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_PermissionEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_PermissionEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_PermissionEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PermissionEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_PolicyRule(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "effect":
+		return ec.fieldContext_PolicyRule_effect(ctx, field)
+	case "actions":
+		return ec.fieldContext_PolicyRule_actions(ctx, field)
+	case "resources":
+		return ec.fieldContext_PolicyRule_resources(ctx, field)
+	case "conditions":
+		return ec.fieldContext_PolicyRule_conditions(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type PolicyRule", field.Name)
+}
+
+func (ec *executionContext) childFields_Quota(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_Quota_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_Quota_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_Quota_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_Quota_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_Quota_updatedAt(ctx, field)
+	case "tenantID":
+		return ec.fieldContext_Quota_tenantID(ctx, field)
+	case "userID":
+		return ec.fieldContext_Quota_userID(ctx, field)
+	case "quotaItemID":
+		return ec.fieldContext_Quota_quotaItemID(ctx, field)
+	case "limit":
+		return ec.fieldContext_Quota_limit(ctx, field)
+	case "used":
+		return ec.fieldContext_Quota_used(ctx, field)
+	case "startAt":
+		return ec.fieldContext_Quota_startAt(ctx, field)
+	case "endAt":
+		return ec.fieldContext_Quota_endAt(ctx, field)
+	case "quotaItem":
+		return ec.fieldContext_Quota_quotaItem(ctx, field)
+	case "quotaOrg":
+		return ec.fieldContext_Quota_quotaOrg(ctx, field)
+	case "quotaUser":
+		return ec.fieldContext_Quota_quotaUser(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type Quota", field.Name)
+}
+
+func (ec *executionContext) childFields_QuotaConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_QuotaConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_QuotaConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_QuotaConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type QuotaConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_QuotaEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_QuotaEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_QuotaEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type QuotaEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_QuotaItem(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_QuotaItem_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_QuotaItem_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_QuotaItem_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_QuotaItem_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_QuotaItem_updatedAt(ctx, field)
+	case "code":
+		return ec.fieldContext_QuotaItem_code(ctx, field)
+	case "name":
+		return ec.fieldContext_QuotaItem_name(ctx, field)
+	case "description":
+		return ec.fieldContext_QuotaItem_description(ctx, field)
+	case "resourceType":
+		return ec.fieldContext_QuotaItem_resourceType(ctx, field)
+	case "unit":
+		return ec.fieldContext_QuotaItem_unit(ctx, field)
+	case "active":
+		return ec.fieldContext_QuotaItem_active(ctx, field)
+	case "defaultLimit":
+		return ec.fieldContext_QuotaItem_defaultLimit(ctx, field)
+	case "quota":
+		return ec.fieldContext_QuotaItem_quota(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type QuotaItem", field.Name)
+}
+
+func (ec *executionContext) childFields_QuotaItemConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_QuotaItemConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_QuotaItemConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_QuotaItemConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type QuotaItemConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_QuotaItemEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_QuotaItemEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_QuotaItemEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type QuotaItemEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_Region(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_Region_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_Region_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_Region_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_Region_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_Region_updatedAt(ctx, field)
+	case "parentID":
+		return ec.fieldContext_Region_parentID(ctx, field)
+	case "name":
+		return ec.fieldContext_Region_name(ctx, field)
+	case "nameEn":
+		return ec.fieldContext_Region_nameEn(ctx, field)
+	case "shortCode":
+		return ec.fieldContext_Region_shortCode(ctx, field)
+	case "zipCode":
+		return ec.fieldContext_Region_zipCode(ctx, field)
+	case "countryID":
+		return ec.fieldContext_Region_countryID(ctx, field)
+	case "displaySort":
+		return ec.fieldContext_Region_displaySort(ctx, field)
+	case "status":
+		return ec.fieldContext_Region_status(ctx, field)
+	case "parent":
+		return ec.fieldContext_Region_parent(ctx, field)
+	case "children":
+		return ec.fieldContext_Region_children(ctx, field)
+	case "country":
+		return ec.fieldContext_Region_country(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type Region", field.Name)
+}
+
+func (ec *executionContext) childFields_RegionConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_RegionConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_RegionConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_RegionConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type RegionConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_RegionEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_RegionEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_RegionEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type RegionEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_User(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_User_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_User_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_User_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_User_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_User_updatedAt(ctx, field)
+	case "deletedAt":
+		return ec.fieldContext_User_deletedAt(ctx, field)
+	case "principalName":
+		return ec.fieldContext_User_principalName(ctx, field)
+	case "displayName":
+		return ec.fieldContext_User_displayName(ctx, field)
+	case "userType":
+		return ec.fieldContext_User_userType(ctx, field)
+	case "creationType":
+		return ec.fieldContext_User_creationType(ctx, field)
+	case "registerIP":
+		return ec.fieldContext_User_registerIP(ctx, field)
+	case "status":
+		return ec.fieldContext_User_status(ctx, field)
+	case "comments":
+		return ec.fieldContext_User_comments(ctx, field)
+	case "avatar":
+		return ec.fieldContext_User_avatar(ctx, field)
+	case "gender":
+		return ec.fieldContext_User_gender(ctx, field)
+	case "citizenshipID":
+		return ec.fieldContext_User_citizenshipID(ctx, field)
+	case "firstName":
+		return ec.fieldContext_User_firstName(ctx, field)
+	case "middleName":
+		return ec.fieldContext_User_middleName(ctx, field)
+	case "lastName":
+		return ec.fieldContext_User_lastName(ctx, field)
+	case "lang":
+		return ec.fieldContext_User_lang(ctx, field)
+	case "identities":
+		return ec.fieldContext_User_identities(ctx, field)
+	case "loginProfile":
+		return ec.fieldContext_User_loginProfile(ctx, field)
+	case "devices":
+		return ec.fieldContext_User_devices(ctx, field)
+	case "permissions":
+		return ec.fieldContext_User_permissions(ctx, field)
+	case "oauthClients":
+		return ec.fieldContext_User_oauthClients(ctx, field)
+	case "addresses":
+		return ec.fieldContext_User_addresses(ctx, field)
+	case "citizenship":
+		return ec.fieldContext_User_citizenship(ctx, field)
+	case "userQuota":
+		return ec.fieldContext_User_userQuota(ctx, field)
+	case "isAssignOrgRole":
+		return ec.fieldContext_User_isAssignOrgRole(ctx, field)
+	case "isAllowRevokeRole":
+		return ec.fieldContext_User_isAllowRevokeRole(ctx, field)
+	case "contact":
+		return ec.fieldContext_User_contact(ctx, field)
+	case "orgUserType":
+		return ec.fieldContext_User_orgUserType(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type User", field.Name)
+}
+
+func (ec *executionContext) childFields_UserAddr(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_UserAddr_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_UserAddr_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_UserAddr_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_UserAddr_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_UserAddr_updatedAt(ctx, field)
+	case "userID":
+		return ec.fieldContext_UserAddr_userID(ctx, field)
+	case "addrType":
+		return ec.fieldContext_UserAddr_addrType(ctx, field)
+	case "regionID":
+		return ec.fieldContext_UserAddr_regionID(ctx, field)
+	case "addr":
+		return ec.fieldContext_UserAddr_addr(ctx, field)
+	case "email":
+		return ec.fieldContext_UserAddr_email(ctx, field)
+	case "fax":
+		return ec.fieldContext_UserAddr_fax(ctx, field)
+	case "zipCode":
+		return ec.fieldContext_UserAddr_zipCode(ctx, field)
+	case "tel":
+		return ec.fieldContext_UserAddr_tel(ctx, field)
+	case "mobile":
+		return ec.fieldContext_UserAddr_mobile(ctx, field)
+	case "name":
+		return ec.fieldContext_UserAddr_name(ctx, field)
+	case "isDefault":
+		return ec.fieldContext_UserAddr_isDefault(ctx, field)
+	case "user":
+		return ec.fieldContext_UserAddr_user(ctx, field)
+	case "region":
+		return ec.fieldContext_UserAddr_region(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserAddr", field.Name)
+}
+
+func (ec *executionContext) childFields_UserConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_UserConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_UserConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_UserConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_UserDevice(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_UserDevice_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_UserDevice_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_UserDevice_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_UserDevice_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_UserDevice_updatedAt(ctx, field)
+	case "userID":
+		return ec.fieldContext_UserDevice_userID(ctx, field)
+	case "deviceUID":
+		return ec.fieldContext_UserDevice_deviceUID(ctx, field)
+	case "deviceName":
+		return ec.fieldContext_UserDevice_deviceName(ctx, field)
+	case "systemName":
+		return ec.fieldContext_UserDevice_systemName(ctx, field)
+	case "systemVersion":
+		return ec.fieldContext_UserDevice_systemVersion(ctx, field)
+	case "appVersion":
+		return ec.fieldContext_UserDevice_appVersion(ctx, field)
+	case "deviceModel":
+		return ec.fieldContext_UserDevice_deviceModel(ctx, field)
+	case "status":
+		return ec.fieldContext_UserDevice_status(ctx, field)
+	case "comments":
+		return ec.fieldContext_UserDevice_comments(ctx, field)
+	case "user":
+		return ec.fieldContext_UserDevice_user(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserDevice", field.Name)
+}
+
+func (ec *executionContext) childFields_UserDeviceConnection(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "edges":
+		return ec.fieldContext_UserDeviceConnection_edges(ctx, field)
+	case "pageInfo":
+		return ec.fieldContext_UserDeviceConnection_pageInfo(ctx, field)
+	case "totalCount":
+		return ec.fieldContext_UserDeviceConnection_totalCount(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserDeviceConnection", field.Name)
+}
+
+func (ec *executionContext) childFields_UserDeviceEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_UserDeviceEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_UserDeviceEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserDeviceEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_UserEdge(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "node":
+		return ec.fieldContext_UserEdge_node(ctx, field)
+	case "cursor":
+		return ec.fieldContext_UserEdge_cursor(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserEdge", field.Name)
+}
+
+func (ec *executionContext) childFields_UserIdentity(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_UserIdentity_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_UserIdentity_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_UserIdentity_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_UserIdentity_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_UserIdentity_updatedAt(ctx, field)
+	case "userID":
+		return ec.fieldContext_UserIdentity_userID(ctx, field)
+	case "kind":
+		return ec.fieldContext_UserIdentity_kind(ctx, field)
+	case "code":
+		return ec.fieldContext_UserIdentity_code(ctx, field)
+	case "codeExtend":
+		return ec.fieldContext_UserIdentity_codeExtend(ctx, field)
+	case "status":
+		return ec.fieldContext_UserIdentity_status(ctx, field)
+	case "user":
+		return ec.fieldContext_UserIdentity_user(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserIdentity", field.Name)
+}
+
+func (ec *executionContext) childFields_UserLoginProfile(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_UserLoginProfile_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_UserLoginProfile_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_UserLoginProfile_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_UserLoginProfile_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_UserLoginProfile_updatedAt(ctx, field)
+	case "userID":
+		return ec.fieldContext_UserLoginProfile_userID(ctx, field)
+	case "lastLoginIP":
+		return ec.fieldContext_UserLoginProfile_lastLoginIP(ctx, field)
+	case "lastLoginAt":
+		return ec.fieldContext_UserLoginProfile_lastLoginAt(ctx, field)
+	case "canLogin":
+		return ec.fieldContext_UserLoginProfile_canLogin(ctx, field)
+	case "setKind":
+		return ec.fieldContext_UserLoginProfile_setKind(ctx, field)
+	case "passwordReset":
+		return ec.fieldContext_UserLoginProfile_passwordReset(ctx, field)
+	case "verifyDevice":
+		return ec.fieldContext_UserLoginProfile_verifyDevice(ctx, field)
+	case "mfaEnabled":
+		return ec.fieldContext_UserLoginProfile_mfaEnabled(ctx, field)
+	case "mfaStatus":
+		return ec.fieldContext_UserLoginProfile_mfaStatus(ctx, field)
+	case "user":
+		return ec.fieldContext_UserLoginProfile_user(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserLoginProfile", field.Name)
+}
+
+func (ec *executionContext) childFields_UserMfaInfo(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "mfaEnabled":
+		return ec.fieldContext_UserMfaInfo_mfaEnabled(ctx, field)
+	case "secret":
+		return ec.fieldContext_UserMfaInfo_secret(ctx, field)
+	case "qrCodeUri":
+		return ec.fieldContext_UserMfaInfo_qrCodeUri(ctx, field)
+	case "accountName":
+		return ec.fieldContext_UserMfaInfo_accountName(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserMfaInfo", field.Name)
+}
+
+func (ec *executionContext) childFields_UserPasswordPolicy(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "id":
+		return ec.fieldContext_UserPasswordPolicy_id(ctx, field)
+	case "createdBy":
+		return ec.fieldContext_UserPasswordPolicy_createdBy(ctx, field)
+	case "createdAt":
+		return ec.fieldContext_UserPasswordPolicy_createdAt(ctx, field)
+	case "updatedBy":
+		return ec.fieldContext_UserPasswordPolicy_updatedBy(ctx, field)
+	case "updatedAt":
+		return ec.fieldContext_UserPasswordPolicy_updatedAt(ctx, field)
+	case "tenantID":
+		return ec.fieldContext_UserPasswordPolicy_tenantID(ctx, field)
+	case "length":
+		return ec.fieldContext_UserPasswordPolicy_length(ctx, field)
+	case "includeElement":
+		return ec.fieldContext_UserPasswordPolicy_includeElement(ctx, field)
+	case "includeChar":
+		return ec.fieldContext_UserPasswordPolicy_includeChar(ctx, field)
+	case "allowIncludeUserName":
+		return ec.fieldContext_UserPasswordPolicy_allowIncludeUserName(ctx, field)
+	case "invalidDay":
+		return ec.fieldContext_UserPasswordPolicy_invalidDay(ctx, field)
+	case "invalidLoginLimit":
+		return ec.fieldContext_UserPasswordPolicy_invalidLoginLimit(ctx, field)
+	case "retry":
+		return ec.fieldContext_UserPasswordPolicy_retry(ctx, field)
+	case "captchaTimes":
+		return ec.fieldContext_UserPasswordPolicy_captchaTimes(ctx, field)
+	case "org":
+		return ec.fieldContext_UserPasswordPolicy_org(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type UserPasswordPolicy", field.Name)
+}
+
+func (ec *executionContext) childFields___Directive(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "name":
+		return ec.fieldContext___Directive_name(ctx, field)
+	case "description":
+		return ec.fieldContext___Directive_description(ctx, field)
+	case "isRepeatable":
+		return ec.fieldContext___Directive_isRepeatable(ctx, field)
+	case "locations":
+		return ec.fieldContext___Directive_locations(ctx, field)
+	case "args":
+		return ec.fieldContext___Directive_args(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type __Directive", field.Name)
+}
+
+func (ec *executionContext) childFields___EnumValue(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "name":
+		return ec.fieldContext___EnumValue_name(ctx, field)
+	case "description":
+		return ec.fieldContext___EnumValue_description(ctx, field)
+	case "isDeprecated":
+		return ec.fieldContext___EnumValue_isDeprecated(ctx, field)
+	case "deprecationReason":
+		return ec.fieldContext___EnumValue_deprecationReason(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type __EnumValue", field.Name)
+}
+
+func (ec *executionContext) childFields___Field(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "name":
+		return ec.fieldContext___Field_name(ctx, field)
+	case "description":
+		return ec.fieldContext___Field_description(ctx, field)
+	case "args":
+		return ec.fieldContext___Field_args(ctx, field)
+	case "type":
+		return ec.fieldContext___Field_type(ctx, field)
+	case "isDeprecated":
+		return ec.fieldContext___Field_isDeprecated(ctx, field)
+	case "deprecationReason":
+		return ec.fieldContext___Field_deprecationReason(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type __Field", field.Name)
+}
+
+func (ec *executionContext) childFields___InputValue(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "name":
+		return ec.fieldContext___InputValue_name(ctx, field)
+	case "description":
+		return ec.fieldContext___InputValue_description(ctx, field)
+	case "type":
+		return ec.fieldContext___InputValue_type(ctx, field)
+	case "defaultValue":
+		return ec.fieldContext___InputValue_defaultValue(ctx, field)
+	case "isDeprecated":
+		return ec.fieldContext___InputValue_isDeprecated(ctx, field)
+	case "deprecationReason":
+		return ec.fieldContext___InputValue_deprecationReason(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type __InputValue", field.Name)
+}
+
+func (ec *executionContext) childFields___Schema(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "description":
+		return ec.fieldContext___Schema_description(ctx, field)
+	case "types":
+		return ec.fieldContext___Schema_types(ctx, field)
+	case "queryType":
+		return ec.fieldContext___Schema_queryType(ctx, field)
+	case "mutationType":
+		return ec.fieldContext___Schema_mutationType(ctx, field)
+	case "subscriptionType":
+		return ec.fieldContext___Schema_subscriptionType(ctx, field)
+	case "directives":
+		return ec.fieldContext___Schema_directives(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type __Schema", field.Name)
+}
+
+func (ec *executionContext) childFields___Type(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
+	switch field.Name {
+	case "kind":
+		return ec.fieldContext___Type_kind(ctx, field)
+	case "name":
+		return ec.fieldContext___Type_name(ctx, field)
+	case "description":
+		return ec.fieldContext___Type_description(ctx, field)
+	case "specifiedByURL":
+		return ec.fieldContext___Type_specifiedByURL(ctx, field)
+	case "fields":
+		return ec.fieldContext___Type_fields(ctx, field)
+	case "interfaces":
+		return ec.fieldContext___Type_interfaces(ctx, field)
+	case "possibleTypes":
+		return ec.fieldContext___Type_possibleTypes(ctx, field)
+	case "enumValues":
+		return ec.fieldContext___Type_enumValues(ctx, field)
+	case "inputFields":
+		return ec.fieldContext___Type_inputFields(ctx, field)
+	case "ofType":
+		return ec.fieldContext___Type_ofType(ctx, field)
+	case "isOneOf":
+		return ec.fieldContext___Type_isOneOf(ctx, field)
+	}
+	return nil, fmt.Errorf("no field named %q was found under type __Type", field.Name)
+}

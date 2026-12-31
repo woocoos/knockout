@@ -35,14 +35,6 @@ func (_c *FileSourceCreate) SetCreatedAt(v time.Time) *FileSourceCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *FileSourceCreate) SetNillableCreatedAt(v *time.Time) *FileSourceCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *FileSourceCreate) SetUpdatedBy(v int) *FileSourceCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -193,13 +185,6 @@ func (_c *FileSourceCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *FileSourceCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if filesource.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized filesource.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := filesource.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.EndpointImmutable(); !ok {
 		v := filesource.DefaultEndpointImmutable
 		_c.mutation.SetEndpointImmutable(v)

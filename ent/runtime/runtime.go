@@ -52,14 +52,8 @@ func init() {
 	app.Hooks[1] = appMixinHooks2[0]
 	appMixinFields0 := appMixin[0].Fields()
 	_ = appMixinFields0
-	appMixinFields1 := appMixin[1].Fields()
-	_ = appMixinFields1
 	appFields := schema.App{}.Fields()
 	_ = appFields
-	// appDescCreatedAt is the schema descriptor for created_at field.
-	appDescCreatedAt := appMixinFields1[1].Descriptor()
-	// app.DefaultCreatedAt holds the default value on creation for the created_at field.
-	app.DefaultCreatedAt = appDescCreatedAt.Default.(func() time.Time)
 	// appDescName is the schema descriptor for name field.
 	appDescName := appFields[0].Descriptor()
 	// app.NameValidator is a validator for the "name" field. It is called by the builders before save.
@@ -113,14 +107,8 @@ func init() {
 	appaction.Hooks[1] = appactionMixinHooks2[0]
 	appactionMixinFields0 := appactionMixin[0].Fields()
 	_ = appactionMixinFields0
-	appactionMixinFields1 := appactionMixin[1].Fields()
-	_ = appactionMixinFields1
 	appactionFields := schema.AppAction{}.Fields()
 	_ = appactionFields
-	// appactionDescCreatedAt is the schema descriptor for created_at field.
-	appactionDescCreatedAt := appactionMixinFields1[1].Descriptor()
-	// appaction.DefaultCreatedAt holds the default value on creation for the created_at field.
-	appaction.DefaultCreatedAt = appactionDescCreatedAt.Default.(func() time.Time)
 	// appactionDescName is the schema descriptor for name field.
 	appactionDescName := appactionFields[1].Descriptor()
 	// appaction.NameValidator is a validator for the "name" field. It is called by the builders before save.
@@ -134,14 +122,8 @@ func init() {
 	appdictMixinHooks2 := appdictMixin[2].Hooks()
 	appdict.Hooks[0] = appdictMixinHooks1[0]
 	appdict.Hooks[1] = appdictMixinHooks2[0]
-	appdictMixinFields1 := appdictMixin[1].Fields()
-	_ = appdictMixinFields1
 	appdictFields := schema.AppDict{}.Fields()
 	_ = appdictFields
-	// appdictDescCreatedAt is the schema descriptor for created_at field.
-	appdictDescCreatedAt := appdictMixinFields1[1].Descriptor()
-	// appdict.DefaultCreatedAt holds the default value on creation for the created_at field.
-	appdict.DefaultCreatedAt = appdictDescCreatedAt.Default.(func() time.Time)
 	// appdictDescCode is the schema descriptor for code field.
 	appdictDescCode := appdictFields[1].Descriptor()
 	// appdict.CodeValidator is a validator for the "code" field. It is called by the builders before save.
@@ -183,14 +165,8 @@ func init() {
 	appdictitemMixinHooks2 := appdictitemMixin[2].Hooks()
 	appdictitem.Hooks[0] = appdictitemMixinHooks1[0]
 	appdictitem.Hooks[1] = appdictitemMixinHooks2[0]
-	appdictitemMixinFields1 := appdictitemMixin[1].Fields()
-	_ = appdictitemMixinFields1
 	appdictitemFields := schema.AppDictItem{}.Fields()
 	_ = appdictitemFields
-	// appdictitemDescCreatedAt is the schema descriptor for created_at field.
-	appdictitemDescCreatedAt := appdictitemMixinFields1[1].Descriptor()
-	// appdictitem.DefaultCreatedAt holds the default value on creation for the created_at field.
-	appdictitem.DefaultCreatedAt = appdictitemDescCreatedAt.Default.(func() time.Time)
 	// appdictitemDescCode is the schema descriptor for code field.
 	appdictitemDescCode := appdictitemFields[3].Descriptor()
 	// appdictitem.CodeValidator is a validator for the "code" field. It is called by the builders before save.
@@ -220,14 +196,8 @@ func init() {
 	appmenu.Hooks[1] = appmenuMixinHooks2[0]
 	appmenuMixinFields0 := appmenuMixin[0].Fields()
 	_ = appmenuMixinFields0
-	appmenuMixinFields1 := appmenuMixin[1].Fields()
-	_ = appmenuMixinFields1
 	appmenuFields := schema.AppMenu{}.Fields()
 	_ = appmenuFields
-	// appmenuDescCreatedAt is the schema descriptor for created_at field.
-	appmenuDescCreatedAt := appmenuMixinFields1[1].Descriptor()
-	// appmenu.DefaultCreatedAt holds the default value on creation for the created_at field.
-	appmenu.DefaultCreatedAt = appmenuDescCreatedAt.Default.(func() time.Time)
 	// appmenuDescID is the schema descriptor for id field.
 	appmenuDescID := appmenuMixinFields0[0].Descriptor()
 	// appmenu.DefaultID holds the default value on creation for the id field.
@@ -239,14 +209,8 @@ func init() {
 	apppolicy.Hooks[1] = apppolicyMixinHooks2[0]
 	apppolicyMixinFields0 := apppolicyMixin[0].Fields()
 	_ = apppolicyMixinFields0
-	apppolicyMixinFields1 := apppolicyMixin[1].Fields()
-	_ = apppolicyMixinFields1
 	apppolicyFields := schema.AppPolicy{}.Fields()
 	_ = apppolicyFields
-	// apppolicyDescCreatedAt is the schema descriptor for created_at field.
-	apppolicyDescCreatedAt := apppolicyMixinFields1[1].Descriptor()
-	// apppolicy.DefaultCreatedAt holds the default value on creation for the created_at field.
-	apppolicy.DefaultCreatedAt = apppolicyDescCreatedAt.Default.(func() time.Time)
 	// apppolicyDescVersion is the schema descriptor for version field.
 	apppolicyDescVersion := apppolicyFields[5].Descriptor()
 	// apppolicy.DefaultVersion holds the default value on creation for the version field.
@@ -266,14 +230,8 @@ func init() {
 	apppolicyview.Hooks[1] = apppolicyviewMixinHooks2[0]
 	apppolicyviewMixinFields0 := apppolicyviewMixin[0].Fields()
 	_ = apppolicyviewMixinFields0
-	apppolicyviewMixinFields1 := apppolicyviewMixin[1].Fields()
-	_ = apppolicyviewMixinFields1
 	apppolicyviewFields := schema.AppPolicyView{}.Fields()
 	_ = apppolicyviewFields
-	// apppolicyviewDescCreatedAt is the schema descriptor for created_at field.
-	apppolicyviewDescCreatedAt := apppolicyviewMixinFields1[1].Descriptor()
-	// apppolicyview.DefaultCreatedAt holds the default value on creation for the created_at field.
-	apppolicyview.DefaultCreatedAt = apppolicyviewDescCreatedAt.Default.(func() time.Time)
 	// apppolicyviewDescParentID is the schema descriptor for parent_id field.
 	apppolicyviewDescParentID := apppolicyviewFields[1].Descriptor()
 	// apppolicyview.DefaultParentID holds the default value on creation for the parent_id field.
@@ -289,14 +247,8 @@ func init() {
 	appres.Hooks[1] = appresMixinHooks2[0]
 	appresMixinFields0 := appresMixin[0].Fields()
 	_ = appresMixinFields0
-	appresMixinFields1 := appresMixin[1].Fields()
-	_ = appresMixinFields1
 	appresFields := schema.AppRes{}.Fields()
 	_ = appresFields
-	// appresDescCreatedAt is the schema descriptor for created_at field.
-	appresDescCreatedAt := appresMixinFields1[1].Descriptor()
-	// appres.DefaultCreatedAt holds the default value on creation for the created_at field.
-	appres.DefaultCreatedAt = appresDescCreatedAt.Default.(func() time.Time)
 	// appresDescID is the schema descriptor for id field.
 	appresDescID := appresMixinFields0[0].Descriptor()
 	// appres.DefaultID holds the default value on creation for the id field.
@@ -308,14 +260,8 @@ func init() {
 	approle.Hooks[1] = approleMixinHooks2[0]
 	approleMixinFields0 := approleMixin[0].Fields()
 	_ = approleMixinFields0
-	approleMixinFields1 := approleMixin[1].Fields()
-	_ = approleMixinFields1
 	approleFields := schema.AppRole{}.Fields()
 	_ = approleFields
-	// approleDescCreatedAt is the schema descriptor for created_at field.
-	approleDescCreatedAt := approleMixinFields1[1].Descriptor()
-	// approle.DefaultCreatedAt holds the default value on creation for the created_at field.
-	approle.DefaultCreatedAt = approleDescCreatedAt.Default.(func() time.Time)
 	// approleDescAutoGrant is the schema descriptor for auto_grant field.
 	approleDescAutoGrant := approleFields[3].Descriptor()
 	// approle.DefaultAutoGrant holds the default value on creation for the auto_grant field.
@@ -333,25 +279,11 @@ func init() {
 	approlepolicyMixinHooks2 := approlepolicyMixin[2].Hooks()
 	approlepolicy.Hooks[0] = approlepolicyMixinHooks1[0]
 	approlepolicy.Hooks[1] = approlepolicyMixinHooks2[0]
-	approlepolicyMixinFields1 := approlepolicyMixin[1].Fields()
-	_ = approlepolicyMixinFields1
-	approlepolicyFields := schema.AppRolePolicy{}.Fields()
-	_ = approlepolicyFields
-	// approlepolicyDescCreatedAt is the schema descriptor for created_at field.
-	approlepolicyDescCreatedAt := approlepolicyMixinFields1[1].Descriptor()
-	// approlepolicy.DefaultCreatedAt holds the default value on creation for the created_at field.
-	approlepolicy.DefaultCreatedAt = approlepolicyDescCreatedAt.Default.(func() time.Time)
 	countryMixin := schema.Country{}.Mixin()
 	countryMixinHooks1 := countryMixin[1].Hooks()
 	country.Hooks[0] = countryMixinHooks1[0]
-	countryMixinFields1 := countryMixin[1].Fields()
-	_ = countryMixinFields1
 	countryFields := schema.Country{}.Fields()
 	_ = countryFields
-	// countryDescCreatedAt is the schema descriptor for created_at field.
-	countryDescCreatedAt := countryMixinFields1[1].Descriptor()
-	// country.DefaultCreatedAt holds the default value on creation for the created_at field.
-	country.DefaultCreatedAt = countryDescCreatedAt.Default.(func() time.Time)
 	// countryDescCode is the schema descriptor for code field.
 	countryDescCode := countryFields[2].Descriptor()
 	// country.CodeValidator is a validator for the "code" field. It is called by the builders before save.
@@ -359,14 +291,8 @@ func init() {
 	currencyMixin := schema.Currency{}.Mixin()
 	currencyMixinHooks1 := currencyMixin[1].Hooks()
 	currency.Hooks[0] = currencyMixinHooks1[0]
-	currencyMixinFields1 := currencyMixin[1].Fields()
-	_ = currencyMixinFields1
 	currencyFields := schema.Currency{}.Fields()
 	_ = currencyFields
-	// currencyDescCreatedAt is the schema descriptor for created_at field.
-	currencyDescCreatedAt := currencyMixinFields1[1].Descriptor()
-	// currency.DefaultCreatedAt holds the default value on creation for the created_at field.
-	currency.DefaultCreatedAt = currencyDescCreatedAt.Default.(func() time.Time)
 	// currencyDescCode is the schema descriptor for code field.
 	currencyDescCode := currencyFields[0].Descriptor()
 	// currency.CodeValidator is a validator for the "code" field. It is called by the builders before save.
@@ -384,14 +310,8 @@ func init() {
 	fileidentityMixinHooks2 := fileidentityMixin[2].Hooks()
 	fileidentity.Hooks[0] = fileidentityMixinHooks1[0]
 	fileidentity.Hooks[1] = fileidentityMixinHooks2[0]
-	fileidentityMixinFields1 := fileidentityMixin[1].Fields()
-	_ = fileidentityMixinFields1
 	fileidentityFields := schema.FileIdentity{}.Fields()
 	_ = fileidentityFields
-	// fileidentityDescCreatedAt is the schema descriptor for created_at field.
-	fileidentityDescCreatedAt := fileidentityMixinFields1[1].Descriptor()
-	// fileidentity.DefaultCreatedAt holds the default value on creation for the created_at field.
-	fileidentity.DefaultCreatedAt = fileidentityDescCreatedAt.Default.(func() time.Time)
 	// fileidentityDescAccessKeyID is the schema descriptor for access_key_id field.
 	fileidentityDescAccessKeyID := fileidentityFields[1].Descriptor()
 	// fileidentity.AccessKeyIDValidator is a validator for the "access_key_id" field. It is called by the builders before save.
@@ -417,14 +337,8 @@ func init() {
 	filesourceMixinHooks2 := filesourceMixin[2].Hooks()
 	filesource.Hooks[0] = filesourceMixinHooks1[0]
 	filesource.Hooks[1] = filesourceMixinHooks2[0]
-	filesourceMixinFields1 := filesourceMixin[1].Fields()
-	_ = filesourceMixinFields1
 	filesourceFields := schema.FileSource{}.Fields()
 	_ = filesourceFields
-	// filesourceDescCreatedAt is the schema descriptor for created_at field.
-	filesourceDescCreatedAt := filesourceMixinFields1[1].Descriptor()
-	// filesource.DefaultCreatedAt holds the default value on creation for the created_at field.
-	filesource.DefaultCreatedAt = filesourceDescCreatedAt.Default.(func() time.Time)
 	// filesourceDescEndpoint is the schema descriptor for endpoint field.
 	filesourceDescEndpoint := filesourceFields[2].Descriptor()
 	// filesource.EndpointValidator is a validator for the "endpoint" field. It is called by the builders before save.
@@ -456,14 +370,8 @@ func init() {
 	oauthclient.Hooks[1] = oauthclientMixinHooks2[0]
 	oauthclientMixinFields0 := oauthclientMixin[0].Fields()
 	_ = oauthclientMixinFields0
-	oauthclientMixinFields1 := oauthclientMixin[1].Fields()
-	_ = oauthclientMixinFields1
 	oauthclientFields := schema.OauthClient{}.Fields()
 	_ = oauthclientFields
-	// oauthclientDescCreatedAt is the schema descriptor for created_at field.
-	oauthclientDescCreatedAt := oauthclientMixinFields1[1].Descriptor()
-	// oauthclient.DefaultCreatedAt holds the default value on creation for the created_at field.
-	oauthclient.DefaultCreatedAt = oauthclientDescCreatedAt.Default.(func() time.Time)
 	// oauthclientDescName is the schema descriptor for name field.
 	oauthclientDescName := oauthclientFields[0].Descriptor()
 	// oauthclient.NameValidator is a validator for the "name" field. It is called by the builders before save.
@@ -489,14 +397,8 @@ func init() {
 	org.Hooks[2] = orgMixinHooks3[0]
 	orgMixinInters2 := orgMixin[2].Interceptors()
 	org.Interceptors[0] = orgMixinInters2[0]
-	orgMixinFields1 := orgMixin[1].Fields()
-	_ = orgMixinFields1
 	orgFields := schema.Org{}.Fields()
 	_ = orgFields
-	// orgDescCreatedAt is the schema descriptor for created_at field.
-	orgDescCreatedAt := orgMixinFields1[1].Descriptor()
-	// org.DefaultCreatedAt holds the default value on creation for the created_at field.
-	org.DefaultCreatedAt = orgDescCreatedAt.Default.(func() time.Time)
 	// orgDescParentID is the schema descriptor for parent_id field.
 	orgDescParentID := orgFields[2].Descriptor()
 	// org.DefaultParentID holds the default value on creation for the parent_id field.
@@ -530,14 +432,6 @@ func init() {
 	orgappMixinHooks2 := orgappMixin[2].Hooks()
 	orgapp.Hooks[0] = orgappMixinHooks1[0]
 	orgapp.Hooks[1] = orgappMixinHooks2[0]
-	orgappMixinFields1 := orgappMixin[1].Fields()
-	_ = orgappMixinFields1
-	orgappFields := schema.OrgApp{}.Fields()
-	_ = orgappFields
-	// orgappDescCreatedAt is the schema descriptor for created_at field.
-	orgappDescCreatedAt := orgappMixinFields1[1].Descriptor()
-	// orgapp.DefaultCreatedAt holds the default value on creation for the created_at field.
-	orgapp.DefaultCreatedAt = orgappDescCreatedAt.Default.(func() time.Time)
 	orgpolicyMixin := schema.OrgPolicy{}.Mixin()
 	orgpolicyMixinHooks1 := orgpolicyMixin[1].Hooks()
 	orgpolicyMixinHooks2 := orgpolicyMixin[2].Hooks()
@@ -545,14 +439,8 @@ func init() {
 	orgpolicy.Hooks[1] = orgpolicyMixinHooks2[0]
 	orgpolicyMixinFields0 := orgpolicyMixin[0].Fields()
 	_ = orgpolicyMixinFields0
-	orgpolicyMixinFields1 := orgpolicyMixin[1].Fields()
-	_ = orgpolicyMixinFields1
 	orgpolicyFields := schema.OrgPolicy{}.Fields()
 	_ = orgpolicyFields
-	// orgpolicyDescCreatedAt is the schema descriptor for created_at field.
-	orgpolicyDescCreatedAt := orgpolicyMixinFields1[1].Descriptor()
-	// orgpolicy.DefaultCreatedAt holds the default value on creation for the created_at field.
-	orgpolicy.DefaultCreatedAt = orgpolicyDescCreatedAt.Default.(func() time.Time)
 	// orgpolicyDescID is the schema descriptor for id field.
 	orgpolicyDescID := orgpolicyMixinFields0[0].Descriptor()
 	// orgpolicy.DefaultID holds the default value on creation for the id field.
@@ -564,14 +452,8 @@ func init() {
 	orgrole.Hooks[1] = orgroleMixinHooks2[0]
 	orgroleMixinFields0 := orgroleMixin[0].Fields()
 	_ = orgroleMixinFields0
-	orgroleMixinFields1 := orgroleMixin[1].Fields()
-	_ = orgroleMixinFields1
 	orgroleFields := schema.OrgRole{}.Fields()
 	_ = orgroleFields
-	// orgroleDescCreatedAt is the schema descriptor for created_at field.
-	orgroleDescCreatedAt := orgroleMixinFields1[1].Descriptor()
-	// orgrole.DefaultCreatedAt holds the default value on creation for the created_at field.
-	orgrole.DefaultCreatedAt = orgroleDescCreatedAt.Default.(func() time.Time)
 	// orgroleDescID is the schema descriptor for id field.
 	orgroleDescID := orgroleMixinFields0[0].Descriptor()
 	// orgrole.DefaultID holds the default value on creation for the id field.
@@ -581,27 +463,13 @@ func init() {
 	orgroleuserMixinHooks2 := orgroleuserMixin[2].Hooks()
 	orgroleuser.Hooks[0] = orgroleuserMixinHooks1[0]
 	orgroleuser.Hooks[1] = orgroleuserMixinHooks2[0]
-	orgroleuserMixinFields1 := orgroleuserMixin[1].Fields()
-	_ = orgroleuserMixinFields1
-	orgroleuserFields := schema.OrgRoleUser{}.Fields()
-	_ = orgroleuserFields
-	// orgroleuserDescCreatedAt is the schema descriptor for created_at field.
-	orgroleuserDescCreatedAt := orgroleuserMixinFields1[1].Descriptor()
-	// orgroleuser.DefaultCreatedAt holds the default value on creation for the created_at field.
-	orgroleuser.DefaultCreatedAt = orgroleuserDescCreatedAt.Default.(func() time.Time)
 	orguserMixin := schema.OrgUser{}.Mixin()
 	orguserMixinHooks1 := orguserMixin[1].Hooks()
 	orguserMixinHooks2 := orguserMixin[2].Hooks()
 	orguser.Hooks[0] = orguserMixinHooks1[0]
 	orguser.Hooks[1] = orguserMixinHooks2[0]
-	orguserMixinFields1 := orguserMixin[1].Fields()
-	_ = orguserMixinFields1
 	orguserFields := schema.OrgUser{}.Fields()
 	_ = orguserFields
-	// orguserDescCreatedAt is the schema descriptor for created_at field.
-	orguserDescCreatedAt := orguserMixinFields1[1].Descriptor()
-	// orguser.DefaultCreatedAt holds the default value on creation for the created_at field.
-	orguser.DefaultCreatedAt = orguserDescCreatedAt.Default.(func() time.Time)
 	// orguserDescJoinedAt is the schema descriptor for joined_at field.
 	orguserDescJoinedAt := orguserFields[2].Descriptor()
 	// orguser.DefaultJoinedAt holds the default value on creation for the joined_at field.
@@ -609,14 +477,6 @@ func init() {
 	orguserpreferenceMixin := schema.OrgUserPreference{}.Mixin()
 	orguserpreferenceMixinHooks1 := orguserpreferenceMixin[1].Hooks()
 	orguserpreference.Hooks[0] = orguserpreferenceMixinHooks1[0]
-	orguserpreferenceMixinFields1 := orguserpreferenceMixin[1].Fields()
-	_ = orguserpreferenceMixinFields1
-	orguserpreferenceFields := schema.OrgUserPreference{}.Fields()
-	_ = orguserpreferenceFields
-	// orguserpreferenceDescCreatedAt is the schema descriptor for created_at field.
-	orguserpreferenceDescCreatedAt := orguserpreferenceMixinFields1[1].Descriptor()
-	// orguserpreference.DefaultCreatedAt holds the default value on creation for the created_at field.
-	orguserpreference.DefaultCreatedAt = orguserpreferenceDescCreatedAt.Default.(func() time.Time)
 	permissionMixin := schema.Permission{}.Mixin()
 	permissionMixinHooks1 := permissionMixin[1].Hooks()
 	permissionMixinHooks2 := permissionMixin[2].Hooks()
@@ -624,14 +484,8 @@ func init() {
 	permission.Hooks[1] = permissionMixinHooks2[0]
 	permissionMixinFields0 := permissionMixin[0].Fields()
 	_ = permissionMixinFields0
-	permissionMixinFields1 := permissionMixin[1].Fields()
-	_ = permissionMixinFields1
 	permissionFields := schema.Permission{}.Fields()
 	_ = permissionFields
-	// permissionDescCreatedAt is the schema descriptor for created_at field.
-	permissionDescCreatedAt := permissionMixinFields1[1].Descriptor()
-	// permission.DefaultCreatedAt holds the default value on creation for the created_at field.
-	permission.DefaultCreatedAt = permissionDescCreatedAt.Default.(func() time.Time)
 	// permissionDescID is the schema descriptor for id field.
 	permissionDescID := permissionMixinFields0[0].Descriptor()
 	// permission.DefaultID holds the default value on creation for the id field.
@@ -639,14 +493,8 @@ func init() {
 	quotaMixin := schema.Quota{}.Mixin()
 	quotaMixinHooks1 := quotaMixin[1].Hooks()
 	quota.Hooks[0] = quotaMixinHooks1[0]
-	quotaMixinFields1 := quotaMixin[1].Fields()
-	_ = quotaMixinFields1
 	quotaFields := schema.Quota{}.Fields()
 	_ = quotaFields
-	// quotaDescCreatedAt is the schema descriptor for created_at field.
-	quotaDescCreatedAt := quotaMixinFields1[1].Descriptor()
-	// quota.DefaultCreatedAt holds the default value on creation for the created_at field.
-	quota.DefaultCreatedAt = quotaDescCreatedAt.Default.(func() time.Time)
 	// quotaDescLimit is the schema descriptor for limit field.
 	quotaDescLimit := quotaFields[3].Descriptor()
 	// quota.LimitValidator is a validator for the "limit" field. It is called by the builders before save.
@@ -658,14 +506,8 @@ func init() {
 	quotaitemMixin := schema.QuotaItem{}.Mixin()
 	quotaitemMixinHooks1 := quotaitemMixin[1].Hooks()
 	quotaitem.Hooks[0] = quotaitemMixinHooks1[0]
-	quotaitemMixinFields1 := quotaitemMixin[1].Fields()
-	_ = quotaitemMixinFields1
 	quotaitemFields := schema.QuotaItem{}.Fields()
 	_ = quotaitemFields
-	// quotaitemDescCreatedAt is the schema descriptor for created_at field.
-	quotaitemDescCreatedAt := quotaitemMixinFields1[1].Descriptor()
-	// quotaitem.DefaultCreatedAt holds the default value on creation for the created_at field.
-	quotaitem.DefaultCreatedAt = quotaitemDescCreatedAt.Default.(func() time.Time)
 	// quotaitemDescActive is the schema descriptor for active field.
 	quotaitemDescActive := quotaitemFields[5].Descriptor()
 	// quotaitem.DefaultActive holds the default value on creation for the active field.
@@ -673,14 +515,8 @@ func init() {
 	regionMixin := schema.Region{}.Mixin()
 	regionMixinHooks1 := regionMixin[1].Hooks()
 	region.Hooks[0] = regionMixinHooks1[0]
-	regionMixinFields1 := regionMixin[1].Fields()
-	_ = regionMixinFields1
 	regionFields := schema.Region{}.Fields()
 	_ = regionFields
-	// regionDescCreatedAt is the schema descriptor for created_at field.
-	regionDescCreatedAt := regionMixinFields1[1].Descriptor()
-	// region.DefaultCreatedAt holds the default value on creation for the created_at field.
-	region.DefaultCreatedAt = regionDescCreatedAt.Default.(func() time.Time)
 	// regionDescParentID is the schema descriptor for parent_id field.
 	regionDescParentID := regionFields[0].Descriptor()
 	// region.DefaultParentID holds the default value on creation for the parent_id field.
@@ -710,14 +546,8 @@ func init() {
 	user.Hooks[2] = userMixinHooks3[0]
 	userMixinInters2 := userMixin[2].Interceptors()
 	user.Interceptors[0] = userMixinInters2[0]
-	userMixinFields1 := userMixin[1].Fields()
-	_ = userMixinFields1
 	userFields := schema.User{}.Fields()
 	_ = userFields
-	// userDescCreatedAt is the schema descriptor for created_at field.
-	userDescCreatedAt := userMixinFields1[1].Descriptor()
-	// user.DefaultCreatedAt holds the default value on creation for the created_at field.
-	user.DefaultCreatedAt = userDescCreatedAt.Default.(func() time.Time)
 	// userDescRegisterIP is the schema descriptor for register_ip field.
 	userDescRegisterIP := userFields[4].Descriptor()
 	// user.RegisterIPValidator is a validator for the "register_ip" field. It is called by the builders before save.
@@ -743,14 +573,8 @@ func init() {
 	useraddrMixinHooks2 := useraddrMixin[2].Hooks()
 	useraddr.Hooks[0] = useraddrMixinHooks1[0]
 	useraddr.Hooks[1] = useraddrMixinHooks2[0]
-	useraddrMixinFields1 := useraddrMixin[1].Fields()
-	_ = useraddrMixinFields1
 	useraddrFields := schema.UserAddr{}.Fields()
 	_ = useraddrFields
-	// useraddrDescCreatedAt is the schema descriptor for created_at field.
-	useraddrDescCreatedAt := useraddrMixinFields1[1].Descriptor()
-	// useraddr.DefaultCreatedAt holds the default value on creation for the created_at field.
-	useraddr.DefaultCreatedAt = useraddrDescCreatedAt.Default.(func() time.Time)
 	// useraddrDescEmail is the schema descriptor for email field.
 	useraddrDescEmail := useraddrFields[4].Descriptor()
 	// useraddr.EmailValidator is a validator for the "email" field. It is called by the builders before save.
@@ -784,14 +608,8 @@ func init() {
 	userdeviceMixinHooks2 := userdeviceMixin[2].Hooks()
 	userdevice.Hooks[0] = userdeviceMixinHooks1[0]
 	userdevice.Hooks[1] = userdeviceMixinHooks2[0]
-	userdeviceMixinFields1 := userdeviceMixin[1].Fields()
-	_ = userdeviceMixinFields1
 	userdeviceFields := schema.UserDevice{}.Fields()
 	_ = userdeviceFields
-	// userdeviceDescCreatedAt is the schema descriptor for created_at field.
-	userdeviceDescCreatedAt := userdeviceMixinFields1[1].Descriptor()
-	// userdevice.DefaultCreatedAt holds the default value on creation for the created_at field.
-	userdevice.DefaultCreatedAt = userdeviceDescCreatedAt.Default.(func() time.Time)
 	// userdeviceDescDeviceUID is the schema descriptor for device_uid field.
 	userdeviceDescDeviceUID := userdeviceFields[1].Descriptor()
 	// userdevice.DeviceUIDValidator is a validator for the "device_uid" field. It is called by the builders before save.
@@ -821,27 +639,13 @@ func init() {
 	useridentityMixinHooks2 := useridentityMixin[2].Hooks()
 	useridentity.Hooks[0] = useridentityMixinHooks1[0]
 	useridentity.Hooks[1] = useridentityMixinHooks2[0]
-	useridentityMixinFields1 := useridentityMixin[1].Fields()
-	_ = useridentityMixinFields1
-	useridentityFields := schema.UserIdentity{}.Fields()
-	_ = useridentityFields
-	// useridentityDescCreatedAt is the schema descriptor for created_at field.
-	useridentityDescCreatedAt := useridentityMixinFields1[1].Descriptor()
-	// useridentity.DefaultCreatedAt holds the default value on creation for the created_at field.
-	useridentity.DefaultCreatedAt = useridentityDescCreatedAt.Default.(func() time.Time)
 	userloginprofileMixin := schema.UserLoginProfile{}.Mixin()
 	userloginprofileMixinHooks1 := userloginprofileMixin[1].Hooks()
 	userloginprofileMixinHooks2 := userloginprofileMixin[2].Hooks()
 	userloginprofile.Hooks[0] = userloginprofileMixinHooks1[0]
 	userloginprofile.Hooks[1] = userloginprofileMixinHooks2[0]
-	userloginprofileMixinFields1 := userloginprofileMixin[1].Fields()
-	_ = userloginprofileMixinFields1
 	userloginprofileFields := schema.UserLoginProfile{}.Fields()
 	_ = userloginprofileFields
-	// userloginprofileDescCreatedAt is the schema descriptor for created_at field.
-	userloginprofileDescCreatedAt := userloginprofileMixinFields1[1].Descriptor()
-	// userloginprofile.DefaultCreatedAt holds the default value on creation for the created_at field.
-	userloginprofile.DefaultCreatedAt = userloginprofileDescCreatedAt.Default.(func() time.Time)
 	// userloginprofileDescVerifyDevice is the schema descriptor for verify_device field.
 	userloginprofileDescVerifyDevice := userloginprofileFields[6].Descriptor()
 	// userloginprofile.DefaultVerifyDevice holds the default value on creation for the verify_device field.
@@ -855,14 +659,8 @@ func init() {
 	userpasswordMixinHooks2 := userpasswordMixin[2].Hooks()
 	userpassword.Hooks[0] = userpasswordMixinHooks1[0]
 	userpassword.Hooks[1] = userpasswordMixinHooks2[0]
-	userpasswordMixinFields1 := userpasswordMixin[1].Fields()
-	_ = userpasswordMixinFields1
 	userpasswordFields := schema.UserPassword{}.Fields()
 	_ = userpasswordFields
-	// userpasswordDescCreatedAt is the schema descriptor for created_at field.
-	userpasswordDescCreatedAt := userpasswordMixinFields1[1].Descriptor()
-	// userpassword.DefaultCreatedAt holds the default value on creation for the created_at field.
-	userpassword.DefaultCreatedAt = userpasswordDescCreatedAt.Default.(func() time.Time)
 	// userpasswordDescSalt is the schema descriptor for salt field.
 	userpasswordDescSalt := userpasswordFields[3].Descriptor()
 	// userpassword.SaltValidator is a validator for the "salt" field. It is called by the builders before save.
@@ -872,14 +670,8 @@ func init() {
 	userpasswordpolicyMixinHooks2 := userpasswordpolicyMixin[2].Hooks()
 	userpasswordpolicy.Hooks[0] = userpasswordpolicyMixinHooks1[0]
 	userpasswordpolicy.Hooks[1] = userpasswordpolicyMixinHooks2[0]
-	userpasswordpolicyMixinFields1 := userpasswordpolicyMixin[1].Fields()
-	_ = userpasswordpolicyMixinFields1
 	userpasswordpolicyFields := schema.UserPasswordPolicy{}.Fields()
 	_ = userpasswordpolicyFields
-	// userpasswordpolicyDescCreatedAt is the schema descriptor for created_at field.
-	userpasswordpolicyDescCreatedAt := userpasswordpolicyMixinFields1[1].Descriptor()
-	// userpasswordpolicy.DefaultCreatedAt holds the default value on creation for the created_at field.
-	userpasswordpolicy.DefaultCreatedAt = userpasswordpolicyDescCreatedAt.Default.(func() time.Time)
 	// userpasswordpolicyDescLength is the schema descriptor for length field.
 	userpasswordpolicyDescLength := userpasswordpolicyFields[1].Descriptor()
 	// userpasswordpolicy.DefaultLength holds the default value on creation for the length field.
@@ -919,6 +711,6 @@ func init() {
 }
 
 const (
-	Version = "v0.14.5"                                         // Version of ent codegen.
-	Sum     = "h1:Rj2WOYJtCkWyFo6a+5wB3EfBRP0rnx1fMk6gGA0UUe4=" // Sum of ent codegen.
+	Version = "v0.14.6"                                         // Version of ent codegen.
+	Sum     = "h1:/f2696BpwuWAEEG6PVGWflg6+Inrpq4pRWuNlWz/Skk=" // Sum of ent codegen.
 )

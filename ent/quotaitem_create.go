@@ -35,14 +35,6 @@ func (_c *QuotaItemCreate) SetCreatedAt(v time.Time) *QuotaItemCreate {
 	return _c
 }
 
-// SetNillableCreatedAt sets the "created_at" field if the given value is not nil.
-func (_c *QuotaItemCreate) SetNillableCreatedAt(v *time.Time) *QuotaItemCreate {
-	if v != nil {
-		_c.SetCreatedAt(*v)
-	}
-	return _c
-}
-
 // SetUpdatedBy sets the "updated_by" field.
 func (_c *QuotaItemCreate) SetUpdatedBy(v int) *QuotaItemCreate {
 	_c.mutation.SetUpdatedBy(v)
@@ -203,13 +195,6 @@ func (_c *QuotaItemCreate) ExecX(ctx context.Context) {
 
 // defaults sets the default values of the builder before save.
 func (_c *QuotaItemCreate) defaults() error {
-	if _, ok := _c.mutation.CreatedAt(); !ok {
-		if quotaitem.DefaultCreatedAt == nil {
-			return fmt.Errorf("ent: uninitialized quotaitem.DefaultCreatedAt (forgotten import ent/runtime?)")
-		}
-		v := quotaitem.DefaultCreatedAt()
-		_c.mutation.SetCreatedAt(v)
-	}
 	if _, ok := _c.mutation.Active(); !ok {
 		v := quotaitem.DefaultActive
 		_c.mutation.SetActive(v)
